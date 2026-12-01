@@ -8,6 +8,11 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+### Fixed
+
+- Build: a comment-only root `build.gradle.kts` is back so Dependabot's Gradle updates work again; Gradle never
+  evaluates it.
+
 ## [1.26.1] - 2026-12-01
 
 ### Changed
