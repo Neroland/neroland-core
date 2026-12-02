@@ -8,8 +8,17 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.26.2] - 2026-12-02
+
+### Changed
+
+- Build: the Gradle scripts now use the shared Neroland convention plugins (`za.co.neroland.*` from
+  [neroland-gradle](https://github.com/Neroland/neroland-gradle)), so they hold only what Core does differently.
+  The jars are unchanged apart from the fix below.
+
 ### Fixed
 
+- Fabric: on Minecraft 26.x, `fabric.mod.json` now asks for Java 25, which those versions need, instead of Java 21.
 - Build: a comment-only root `build.gradle.kts` is back so Dependabot's Gradle updates work again; Gradle never
   evaluates it.
 
