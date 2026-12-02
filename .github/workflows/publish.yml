@@ -171,6 +171,9 @@ jobs:
           MC: ${{ matrix.mc }}
           SUFFIX: ${{ matrix.suffix }}
           VERSION: ${{ needs.detect.outputs.version }}
+          # The build reads the Neroland convention plugins from GitHub Packages, which needs a token.
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mod="$(grep -E '^mod_id=' gradle.properties | cut -d= -f2)"
           group="$(grep -E '^mod_group_id=' gradle.properties | cut -d= -f2)"
