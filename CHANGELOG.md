@@ -8,6 +8,11 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+### Fixed
+
+- Build: the Fabric, NeoForge, Forge and Stonecutter mavens are searched before the Gradle plugin portal, so
+  plugin downloads no longer fail when the portal is under load. The jars are unchanged.
+
 ## [1.26.2] - 2026-12-02
 
 ### Changed
