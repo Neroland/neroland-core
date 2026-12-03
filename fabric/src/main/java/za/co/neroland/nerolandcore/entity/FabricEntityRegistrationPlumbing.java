@@ -2,9 +2,11 @@ package za.co.neroland.nerolandcore.entity;
 
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.SpawnPlacementType;
 import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
@@ -30,7 +32,21 @@ public final class FabricEntityRegistrationPlumbing implements EntityRegistratio
 
     @Override
     public void onRegistrationAdded() {
-        EntityRegistrationSupport.flushAttributes(FabricDefaultAttributeRegistry::register);
+        EntityRegistrationSupport.flushAttributes(FabricEntityRegistrationPlumbing::registerAttributes);
         EntityRegistrationSupport.flushSpawnPlacements(PLACEMENT_SINK);
+    }
+
+    /**
+     * Hands the attributes to Fabric API, or to {@link FabricAttributeFallback} when another mod
+     * has made the vanilla map read-only (Fabric's {@code register} then throws
+     * {@link UnsupportedOperationException} and the entity would have no attributes at all).
+     */
+    private static void registerAttributes(EntityType<? extends LivingEntity> type, AttributeSupplier.Builder builder) {
+        AttributeSupplier supplier = builder.build();
+        try {
+            FabricDefaultAttributeRegistry.register(type, supplier);
+        } catch (UnsupportedOperationException e) {
+            FabricAttributeFallback.put(type, supplier);
+        }
     }
 }
