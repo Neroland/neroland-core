@@ -8,6 +8,10 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+### Changed
+
+- The GitHub wiki copy of each page now opens with a link to the same page on nerolandmc.net (wiki publish workflow only; the mod is unchanged).
+
 ### Fixed
 
 - Build: the Fabric, NeoForge, Forge and Stonecutter mavens are searched before the Gradle plugin portal, so
