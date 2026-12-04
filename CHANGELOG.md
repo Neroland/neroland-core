@@ -8,6 +8,16 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.26.4] - 2026-12-03
+
+### Fixed
+
+- Fabric: mods that declare entity attributes through `EntityRegistrationSupport` no longer lose them when
+  another mod in the pack has made the vanilla default-attribute map read-only. Fabric API's `register` threw
+  `UnsupportedOperationException` for every entity (seen with NeroCreatures and NeroRuins in a 225-mod pack),
+  so those entities had no attributes. Core now keeps such attributes in its own fallback and answers
+  `DefaultAttributes.getSupplier`/`hasSupplier` from it, and logs one warning instead of an error per entity.
+
 ## [1.26.3] - 2026-12-03
 
 ### Changed
