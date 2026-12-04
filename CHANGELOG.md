@@ -8,6 +8,19 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+### Added
+
+- Optional Create recipes (data only, loaded only when Create is installed; Create ships for Forge 1.20.1,
+  Fabric 1.20.1 and NeoForge 1.21.1): crushing for every Nero ore (one drop, 75% a second, 75% an Experience
+  Nugget, 12.5% the vanilla host stone), milling Void Crystal into Void Crystal Dust, and pressing Nero Alloy and
+  Starsteel ingots into plates. See `wiki/Create-Compatibility.md`.
+
+### Changed
+
+- Build: newer loader patches on the same Minecraft lines: NeoForge 21.1.268, 26.1.2.130, 26.2.0.95 and
+  26.3.0.119; Forge 26.3-66.1.9; Fabric API 0.92.13+1.20.1, 0.116.19+1.21.1, 0.141.7+1.21.11, 0.155.4+26.1.2,
+  0.161.1+26.2 and 0.169.0+26.3.
+
 ## [1.26.4] - 2026-12-03
 
 ### Fixed
