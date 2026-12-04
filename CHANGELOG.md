@@ -8,8 +8,6 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
-## [1.27.0] - 2026-12-04
-
 ### Added
 
 - Optional Create recipes (data only, loaded only when Create is installed; Create ships for Forge 1.20.1,
