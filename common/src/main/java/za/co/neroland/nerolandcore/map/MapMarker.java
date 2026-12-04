@@ -30,9 +30,12 @@ import org.jetbrains.annotations.Nullable;
  * @param label     label, or {@code null}
  * @param argb      tint colour, or {@code 0} for the consumer's default
  * @param details   up to {@link #MAX_DETAILS} extra lines for a tooltip
+ * @param card      an optional link card shown when the marker is selected, or {@code null} (Core 1.27.0;
+ *                  see {@link MapCard})
  */
 public record MapMarker(String id, Identifier layer, ResourceKey<Level> dimension, int x, int y, int z,
-        @Nullable Identifier icon, @Nullable MapLabel label, int argb, List<MapLabel> details) {
+        @Nullable Identifier icon, @Nullable MapLabel label, int argb, List<MapLabel> details,
+        @Nullable MapCard card) {
 
     /** Marker and area ids. */
     public static final String ID_PATTERN = "[a-z0-9_.:/-]{1,64}";
@@ -43,6 +46,17 @@ public record MapMarker(String id, Identifier layer, ResourceKey<Level> dimensio
 
     public MapMarker {
         requireItem(id, layer, dimension, "marker");
+        details = cleanDetails(details);
+    }
+
+    /** The Core 1.19.0 constructor: a marker with no {@link MapCard}. */
+    public MapMarker(String id, Identifier layer, ResourceKey<Level> dimension, int x, int y, int z,
+            @Nullable Identifier icon, @Nullable MapLabel label, int argb, List<MapLabel> details) {
+        this(id, layer, dimension, x, y, z, icon, label, argb, details, null);
+    }
+
+    /** Null entries and anything beyond {@link #MAX_DETAILS} dropped; an immutable copy. */
+    static List<MapLabel> cleanDetails(@Nullable List<MapLabel> details) {
         List<MapLabel> clean = new ArrayList<>();
         if (details != null) {
             for (MapLabel detail : details) {
@@ -51,7 +65,7 @@ public record MapMarker(String id, Identifier layer, ResourceKey<Level> dimensio
                 }
             }
         }
-        details = List.copyOf(clean);
+        return List.copyOf(clean);
     }
 
     static void requireItem(String id, Identifier layer, ResourceKey<Level> dimension, String what) {
@@ -85,6 +99,7 @@ public record MapMarker(String id, Identifier layer, ResourceKey<Level> dimensio
         private @Nullable MapLabel label;
         private int argb;
         private final List<MapLabel> details = new ArrayList<>();
+        private @Nullable MapCard card;
 
         private Builder(String id, Identifier layer, ResourceKey<Level> dimension, int x, int y, int z) {
             this.id = id;
@@ -119,9 +134,15 @@ public record MapMarker(String id, Identifier layer, ResourceKey<Level> dimensio
             return this;
         }
 
+        /** A link card shown when the marker is selected; {@code null} for none (Core 1.27.0). */
+        public Builder card(@Nullable MapCard newCard) {
+            this.card = newCard;
+            return this;
+        }
+
         /** Build the marker; throws {@link IllegalArgumentException} for a bad id, layer or dimension. */
         public MapMarker build() {
-            return new MapMarker(id, layer, dimension, x, y, z, icon, label, argb, details);
+            return new MapMarker(id, layer, dimension, x, y, z, icon, label, argb, details, card);
         }
     }
 }

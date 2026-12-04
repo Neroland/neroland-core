@@ -26,6 +26,12 @@ import za.co.neroland.nerolandcore.event.ListenerGuard;
  * merely move (companions, creatures); the scheduled refresh picks those up. Fire on the server thread;
  * listeners only mark state dirty.
  *
+ * <p>Since Core 1.27.0 a second event, {@link FieldMeasured}, tells a consumer that a player took a reading
+ * of a {@linkplain MapFieldInfo field} with an in-game instrument (a Geiger counter, a survey tool). Core
+ * stores nothing; a map consumer may remember "this viewer measured here" to honour
+ * {@link MapFieldInfo#measuredOnly()}. Fire it only for the player who held the instrument, on the server
+ * thread.
+ *
  * <p>Events carry no content and are never logged.
  */
 public final class MapEvents {
@@ -56,7 +62,40 @@ public final class MapEvents {
         }
     }
 
+    /**
+     * One reading of a field (Core 1.27.0): {@code viewer} measured {@code field} around chunk
+     * {@code (chunkX, chunkZ)}. {@code radiusChunks} is clamped to {@code 0..MAX_MEASURE_RADIUS}.
+     *
+     * @param viewer       the player who took the reading; the only one whose map may learn of it
+     * @param field        the field measured
+     * @param dimension    where
+     * @param chunkX       the centre chunk's x
+     * @param chunkZ       the centre chunk's z
+     * @param radiusChunks how many chunks around the centre the reading covers
+     */
+    public record FieldMeasured(UUID viewer, Identifier field, ResourceKey<Level> dimension, int chunkX, int chunkZ,
+            int radiusChunks) {
+
+        public FieldMeasured {
+            if (viewer == null || field == null || dimension == null) {
+                throw new IllegalArgumentException("A field reading needs a viewer, a field and a dimension");
+            }
+            radiusChunks = Math.max(0, Math.min(MAX_MEASURE_RADIUS, radiusChunks));
+        }
+
+        /** Omits the viewer: a UUID is personal data. */
+        @Override
+        public String toString() {
+            return "FieldMeasured[field=" + field + ", dimension=" + dimension + ", chunkX=" + chunkX + ", chunkZ="
+                    + chunkZ + ", radiusChunks=" + radiusChunks + "]";
+        }
+    }
+
+    /** Widest reading, in chunks around the centre chunk (Core 1.27.0). */
+    public static final int MAX_MEASURE_RADIUS = 8;
+
     private static final List<Consumer<LayerChanged>> LISTENERS = new CopyOnWriteArrayList<>();
+    private static final List<Consumer<FieldMeasured>> MEASURED = new CopyOnWriteArrayList<>();
 
     private MapEvents() {
     }
@@ -93,5 +132,31 @@ public final class MapEvents {
             throw new IllegalArgumentException("fireFor needs an audience; use fire(..) for any viewer");
         }
         fire(new LayerChanged(layer, dimension, area, audience));
+    }
+
+    /** Register a field-reading listener (Core 1.27.0; server thread; record state only). */
+    public static void onFieldMeasured(Consumer<FieldMeasured> listener) {
+        if (listener != null) {
+            MEASURED.add(listener);
+        }
+    }
+
+    /** Remove a field-reading listener; {@code true} if it was registered (Core 1.27.0). */
+    public static boolean removeMeasuredListener(Consumer<FieldMeasured> listener) {
+        return MEASURED.remove(listener);
+    }
+
+    /** Publish a field reading (Core 1.27.0). Server thread only. */
+    public static void fireMeasured(FieldMeasured reading) {
+        if (reading == null || MEASURED.isEmpty()) {
+            return;
+        }
+        ListenerGuard.dispatch("MapEvents.measured", MEASURED, reading);
+    }
+
+    /** Publish that {@code viewer} measured {@code field} around a chunk (Core 1.27.0). Server thread only. */
+    public static void fireMeasured(UUID viewer, Identifier field, ResourceKey<Level> dimension, int chunkX,
+            int chunkZ, int radiusChunks) {
+        fireMeasured(new FieldMeasured(viewer, field, dimension, chunkX, chunkZ, radiusChunks));
     }
 }

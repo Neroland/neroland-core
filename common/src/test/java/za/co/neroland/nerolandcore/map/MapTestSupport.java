@@ -49,12 +49,23 @@ final class MapTestSupport {
         void query(MapViewer viewer, ResourceKey<Level> dimension, MapBounds bounds, MapLayerSink sink);
     }
 
+    /** What the fake provider does on a field query (Core 1.27.0). */
+    @FunctionalInterface
+    interface FieldFn {
+        void query(MapViewer viewer, Identifier field, ResourceKey<Level> dimension, MapBounds bounds,
+                MapFieldSink sink);
+    }
+
     /** A provider whose layers and behaviour are given by the test. */
     static final class FakeProvider implements MapLayerProvider {
         final String modId;
         final List<MapLayerInfo> layers;
         final QueryFn fn;
         Function<MapViewer, List<MapDimensionBadge>> badges = v -> List.of();
+        List<MapFieldInfo> fieldInfos = new ArrayList<>();
+        FieldFn fieldFn = (v, f, d, b, s) -> { };
+        Function<MapViewer, List<MapRange>> rangesFn = v -> List.of();
+        Function<MapViewer, MapSystem> systemFn = v -> MapSystem.empty();
         int layersCalls;
 
         FakeProvider(String modId, List<MapLayerInfo> layers, QueryFn fn) {
@@ -82,6 +93,27 @@ final class MapTestSupport {
         @Override
         public List<MapDimensionBadge> dimensionBadges(MapViewer viewer) {
             return badges.apply(viewer);
+        }
+
+        @Override
+        public List<MapFieldInfo> fields() {
+            return fieldInfos;
+        }
+
+        @Override
+        public void queryField(MapViewer viewer, Identifier field, ResourceKey<Level> dimension, MapBounds bounds,
+                MapFieldSink sink) {
+            fieldFn.query(viewer, field, dimension, bounds, sink);
+        }
+
+        @Override
+        public List<MapRange> ranges(MapViewer viewer) {
+            return rangesFn.apply(viewer);
+        }
+
+        @Override
+        public MapSystem system(MapViewer viewer) {
+            return systemFn.apply(viewer);
         }
     }
 

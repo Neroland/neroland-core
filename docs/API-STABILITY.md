@@ -16,6 +16,14 @@ Neroland Core follows semantic versioning on its **public API**:
 
 Downstream mods should depend on a Core major (e.g. `[1.0,2.0)`).
 
+### 1.27.0 — additive minor
+
+`1.27.0` extends the **map layer API** with lines, fields, travel ranges, area height bands, a system
+chart, marker cards and located alerts. All additive: every existing constructor, factory and method keeps
+its signature and behaviour. Where a record gained a component (`MapMarker.card`, `MapQueryResult.lines`,
+the height band on the `MapArea` shapes), the earlier constructor stays as a secondary constructor. New
+`MapLayerProvider` methods are defaults that return nothing.
+
 ### 1.19.0 — additive minor
 
 `1.19.0` adds the **map layer API** (`za.co.neroland.nerolandcore.map`), all additive: nothing
@@ -94,6 +102,9 @@ major:
   (+ `Reject`), `MapQueryResult`, `MapDimensionBadge`, `MapEvents` (+ `LayerChanged`) and the
   `MapLayerConformance` fixture (+ `Report`). `MapViewer.forTest` and `MapLayerRegistry.clearForTest`
   are `@ApiStatus.Internal`.
+  Added in 1.27.0: `MapLine` (+ `Builder`), `MapFlow`, `MapFieldInfo` (+ `Ramp`), `MapFieldSink`,
+  `MapFieldResult`, `MapEvents.FieldMeasured`, `MapRange` (+ `SafePoint`), `MapBody` (+ `Kind`),
+  `MapBodyLink`, `MapSystem`, `MapCard`, `MapAlert` and `MapAlerts` (+ `Cleared`).
 
 ## What is internal (may change any time)
 

@@ -47,6 +47,19 @@ import net.minecraft.world.level.Level;
  * either viewer's UUID, any {@link #forbiddenIds} (dashed or undashed) or any {@link #forbiddenText}, case
  * insensitively.
  *
+ * <p><b>Core 1.27.0 additions.</b> {@linkplain MapLine Lines} go through the same query path and count as
+ * items exactly like markers and areas (ids, caps, proximity by their bounds, G5 on id, label and details;
+ * a marker's {@link MapCard} parameters are checked for G5 too), plus the per-layer line-point budget. For
+ * every declared {@linkplain MapFieldInfo field}: the declarations are valid, the provider does not throw,
+ * the absent dimension yields nothing, and the stranger beside, the stranger offline and the entitled viewer
+ * offline get exactly the entitled viewer's chunks and values (a field describes the world, never a person).
+ * {@link MapLayerProvider#ranges} for both online viewers: no exception, at most
+ * {@link MapRange#MAX_PER_PROVIDER}, every id in the provider's namespace, every range in the viewer's own
+ * dimension, and G5 on labels. {@link MapLayerProvider#system} for every viewer: no exception, every body in
+ * the provider's namespace, G5 on labels and link ids, and neither stranger receives a
+ * {@link MapBody.Kind#STATION station} or a {@link MapBodyLink link} (they follow the scoping rule, and the
+ * stranger owns nothing). A provider that declares no layers but at least one field is accepted.
+ *
  * <p><b>Seed at least one entry owned by a third player and pass that player's name and id here</b> (with
  * {@link #forbiddenText} and {@link #forbiddenIds}), so the stranger and identity checks prove something.
  * Seed nothing the stranger owns, is a member of or has discovered: on {@code OWNER}, {@code MEMBERS} and
@@ -160,7 +173,17 @@ public final class MapLayerConformance {
             failures.add("layers() threw " + threw.getClass().getSimpleName());
             return new Report(failures, notes);
         }
-        if (layers.isEmpty()) {
+        List<MapFieldInfo> fields;
+        try {
+            fields = MapLayerRegistry.validateFields(provider);
+        } catch (IllegalArgumentException | NullPointerException bad) {
+            failures.add("field declarations are invalid: " + bad.getMessage());
+            return new Report(failures, notes);
+        } catch (RuntimeException threw) {
+            failures.add("fields() threw " + threw.getClass().getSimpleName());
+            return new Report(failures, notes);
+        }
+        if (layers.isEmpty() && fields.isEmpty()) {
             failures.add("the provider declares no layers");
             return new Report(failures, notes);
         }
@@ -251,6 +274,31 @@ public final class MapLayerConformance {
             }
         }
 
+        // Core 1.27.0: fields describe the world, so every viewer gets the same values.
+        for (MapFieldInfo field : fields) {
+            String tag = "field " + field.id();
+            Map<Long, Float> mine = fieldQuery(tag, "entitled", entitled, field, present, failures);
+            requireSameField(tag, "stranger beside",
+                    mine, fieldQuery(tag, "stranger beside", strangerBeside, field, present, failures), failures);
+            requireSameField(tag, "stranger offline",
+                    mine, fieldQuery(tag, "stranger offline", strangerOffline, field, present, failures), failures);
+            requireSameField(tag, "entitled offline",
+                    mine, fieldQuery(tag, "entitled offline", entitledOffline, field, present, failures), failures);
+            if (!fieldQuery(tag, "absent dimension", entitled, field, absent, failures).isEmpty()) {
+                failures.add(tag + ": the absent dimension returned values; must be none");
+            }
+        }
+
+        // Core 1.27.0: ranges are the viewer's own, in the viewer's own dimension.
+        checkRanges("entitled", entitled, failures);
+        checkRanges("stranger beside", strangerBeside, failures);
+
+        // Core 1.27.0: the system chart; stations and links follow the scoping rule.
+        checkSystem("entitled", entitled, false, failures);
+        checkSystem("entitled offline", entitledOffline, false, failures);
+        checkSystem("stranger beside", strangerBeside, true, failures);
+        checkSystem("stranger offline", strangerOffline, true, failures);
+
         // G5 on dimension badges, for every viewer the harness built.
         for (MapViewer v : List.of(entitled, strangerBeside, entitledOffline, strangerOffline)) {
             for (MapDimensionBadge badge : MapLayerRegistry.badges(provider, v)) {
@@ -318,7 +366,7 @@ public final class MapLayerConformance {
         Map<Identifier, int[]> totals = new LinkedHashMap<>();
         boolean leaked = false;
         for (MapMarker m : r.markers()) {
-            totals.computeIfAbsent(m.layer(), k -> new int[3])[0]++;
+            totals.computeIfAbsent(m.layer(), k -> new int[4])[0]++;
             MapLayerInfo info = byId.get(m.layer());
             if (info != null && info.scope() == MapScope.PROXIMITY
                     && !viewer.within(dimension, m.x(), m.z(), info.proximityRadius())) {
@@ -328,9 +376,14 @@ public final class MapLayerConformance {
             for (MapLabel d : m.details()) {
                 leaked |= leaks(d);
             }
+            if (m.card() != null) {
+                for (String v : m.card().params().values()) {
+                    leaked |= leaks(v);
+                }
+            }
         }
         for (MapArea a : r.areas()) {
-            int[] t = totals.computeIfAbsent(a.layer(), k -> new int[3]);
+            int[] t = totals.computeIfAbsent(a.layer(), k -> new int[4]);
             t[0]++;
             if (a instanceof MapArea.Chunks c) {
                 t[1] += c.size();
@@ -344,6 +397,20 @@ public final class MapLayerConformance {
             }
             leaked |= leaks(a.id()) || leaks(a.style().label());
         }
+        for (MapLine l : r.lines()) {
+            int[] t = totals.computeIfAbsent(l.layer(), k -> new int[4]);
+            t[0]++;
+            t[3] += l.points();
+            MapLayerInfo info = byId.get(l.layer());
+            if (info != null && info.scope() == MapScope.PROXIMITY
+                    && !viewer.within(dimension, l.bounds(), info.proximityRadius())) {
+                failures.add(at + "layer " + l.layer() + ": a line outside the proximity radius of this viewer (G1)");
+            }
+            leaked |= leaks(l.id()) || leaks(l.label());
+            for (MapLabel d : l.details()) {
+                leaked |= leaks(d);
+            }
+        }
         if (leaked) {
             failures.add(at + "an id, label or detail contains a player id or forbidden text (G5)");
         }
@@ -352,7 +419,8 @@ public final class MapLayerConformance {
             if (info != null && t.getValue()[0] > info.maxPerQuery()) {
                 failures.add(at + "layer " + t.getKey() + ": cap exceeded");
             }
-            if (t.getValue()[1] > MapLayerSink.MAX_CHUNKS_PER_LAYER || t.getValue()[2] > MapLayerSink.MAX_VERTICES_PER_LAYER) {
+            if (t.getValue()[1] > MapLayerSink.MAX_CHUNKS_PER_LAYER || t.getValue()[2] > MapLayerSink.MAX_VERTICES_PER_LAYER
+                    || t.getValue()[3] > MapLayerSink.MAX_LINE_POINTS_PER_LAYER) {
                 failures.add(at + "layer " + t.getKey() + ": payload budget exceeded");
             }
         }
@@ -371,7 +439,102 @@ public final class MapLayerConformance {
                 out.add(a.id());
             }
         }
+        for (MapLine l : r.lines()) {
+            if (l.layer().equals(layer)) {
+                out.add(l.id());
+            }
+        }
         return out;
+    }
+
+    private Map<Long, Float> fieldQuery(String tag, String who, MapViewer viewer, MapFieldInfo field,
+            ResourceKey<Level> dimension, List<String> failures) {
+        MapFieldResult r = MapLayerRegistry.runField(provider, field, viewer, dimension, bounds);
+        if (r.failed()) {
+            failures.add(tag + ": [" + who + "] the provider threw");
+        }
+        Map<Long, Float> out = new LinkedHashMap<>();
+        for (int i = 0; i < r.size(); i++) {
+            out.put(r.packed(i), r.value(i));
+        }
+        return out;
+    }
+
+    private static void requireSameField(String tag, String who, Map<Long, Float> expected, Map<Long, Float> got,
+            List<String> failures) {
+        if (!expected.equals(got)) {
+            failures.add(tag + ": " + who + " did not receive exactly the entitled viewer's values (a field describes"
+                    + " the world and is identical for every viewer)");
+        }
+    }
+
+    private void checkRanges(String who, MapViewer viewer, List<String> failures) {
+        String at = "ranges [" + who + "] ";
+        List<MapRange> raw;
+        try {
+            raw = provider.ranges(viewer);
+        } catch (RuntimeException threw) {
+            failures.add(at + "ranges() threw " + threw.getClass().getSimpleName());
+            return;
+        }
+        if (raw == null) {
+            return;
+        }
+        if (raw.size() > MapRange.MAX_PER_PROVIDER) {
+            failures.add(at + "more than " + MapRange.MAX_PER_PROVIDER + " ranges");
+        }
+        ResourceKey<Level> here = viewer.dimension().orElse(null);
+        boolean leaked = false;
+        for (MapRange range : raw) {
+            if (range == null) {
+                continue;
+            }
+            if (!provider.modId().equals(range.modId())) {
+                failures.add(at + "a range id outside the provider's namespace");
+            }
+            if (!range.dimension().equals(here)) {
+                failures.add(at + "a range for a dimension the viewer is not in");
+            }
+            leaked |= leaks(range.id().toString()) || leaks(range.label());
+        }
+        if (leaked) {
+            failures.add(at + "an id or label contains a player id or forbidden text (G5)");
+        }
+    }
+
+    private void checkSystem(String who, MapViewer viewer, boolean stranger, List<String> failures) {
+        String at = "system [" + who + "] ";
+        MapSystem raw;
+        try {
+            raw = provider.system(viewer);
+        } catch (RuntimeException threw) {
+            failures.add(at + "system() threw " + threw.getClass().getSimpleName());
+            return;
+        }
+        if (raw == null) {
+            return;
+        }
+        boolean leaked = false;
+        int scoped = 0;
+        for (MapBody body : raw.bodies()) {
+            if (!provider.modId().equals(body.modId())) {
+                failures.add(at + "a body id outside the provider's namespace");
+            }
+            if (body.kind() == MapBody.Kind.STATION) {
+                scoped++;
+            }
+            leaked |= leaks(body.id().toString()) || leaks(body.label());
+        }
+        for (MapBodyLink link : raw.links()) {
+            scoped++;
+            leaked |= leaks(link.id()) || leaks(link.label());
+        }
+        if (stranger && scoped > 0) {
+            failures.add(at + "received " + scoped + " station(s) or link(s); must be none");
+        }
+        if (leaked) {
+            failures.add(at + "an id or label contains a player id or forbidden text (G5)");
+        }
     }
 
     private static void requireNone(String tag, String who, Set<String> got, List<String> failures) {

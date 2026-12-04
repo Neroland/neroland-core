@@ -7,6 +7,7 @@ import static za.co.neroland.nerolandcore.map.MapTestSupport.MOON;
 import static za.co.neroland.nerolandcore.map.MapTestSupport.OVERWORLD;
 import static za.co.neroland.nerolandcore.map.MapTestSupport.id;
 
+import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
@@ -47,15 +48,21 @@ class MapLayerConformanceTest {
 
     /** Deliberate defects the fake provider can be told to commit. */
     enum Defect {
-        ROSTER, PROXIMITY_FROM_BOUNDS, MIXED_OWNER_LAYER, LABEL_LEAK, UUID_IN_ID, OWN_EMPTY, THROWS, IGNORES_DIMENSION
+        ROSTER, PROXIMITY_FROM_BOUNDS, MIXED_OWNER_LAYER, LABEL_LEAK, UUID_IN_ID, OWN_EMPTY, THROWS, IGNORES_DIMENSION,
+        FIELD_PER_VIEWER, FIELD_THROWS, RANGE_FOREIGN, RANGE_LEAK, STATION_FOR_EVERYONE, SYSTEM_THROWS
     }
+
+    private static final Identifier SMOG = id("fakemod", "smog");
+    private static final Identifier SUN = id("fakemod", "sun");
+    private static final Identifier HOME = id("fakemod", "home_station");
 
     private static MapLayerProvider provider(Set<Defect> defects) {
         List<MapLayerInfo> layers = List.of(
                 MapLayerInfo.of(OWN, "map.fakemod.own", ICON, MapScope.OWNER),
                 MapLayerInfo.proximityBuilt(PADS, "map.fakemod.pads", ICON),
                 MapLayerInfo.of(EVENTS, "map.fakemod.events", ICON, MapScope.PUBLIC));
-        return new MapTestSupport.FakeProvider("fakemod", layers, (viewer, dimension, bounds, sink) -> {
+        MapTestSupport.FakeProvider p = new MapTestSupport.FakeProvider("fakemod", layers,
+                (viewer, dimension, bounds, sink) -> {
             if (defects.contains(Defect.THROWS)) {
                 throw new IllegalStateException("bug");
             }
@@ -74,6 +81,8 @@ class MapLayerConformanceTest {
                             b.detail(MapLabel.translatable("map.fakemod.visited_by", "Trudy"));
                         }
                         sink.marker(b.build());
+                        sink.line(MapLine.builder(e.id() + ".route", OWN, e.dimension()).point(e.x(), e.z())
+                                .point(e.x() + 5, e.z()).flow(MapFlow.FLOWING).build());
                     }
                 } else {
                     boolean near = defects.contains(Defect.PROXIMITY_FROM_BOUNDS)
@@ -95,6 +104,40 @@ class MapLayerConformanceTest {
                         40, 24));
             }
         });
+        p.fieldInfos.add(MapFieldInfo.of(SMOG, "map.field.fakemod.smog", 0f, 10f, MapFieldInfo.Ramp.TOXIC));
+        p.fieldFn = (viewer, field, dimension, bounds, sink) -> {
+            if (defects.contains(Defect.FIELD_THROWS)) {
+                throw new IllegalStateException("bug");
+            }
+            if (dimension.equals(OVERWORLD)) {
+                boolean owner = ENTITLED.equals(viewer.id());
+                sink.chunk(0, 0, defects.contains(Defect.FIELD_PER_VIEWER) && owner ? 9f : 3f);
+                sink.chunk(1, 1, 4f);
+            }
+        };
+        p.rangesFn = viewer -> {
+            String ns = defects.contains(Defect.RANGE_FOREIGN) ? "other" : "fakemod";
+            MapRange o2 = MapRange.of(id(ns, "oxygen"), viewer.dimension().orElseThrow(), 300, 60, ICON);
+            if (defects.contains(Defect.RANGE_LEAK)) {
+                o2 = o2.withLabel(MapLabel.literal("Trudy's tank"));
+            }
+            return List.of(o2.withSafePoints(List.of(new MapRange.SafePoint(10, 10))));
+        };
+        p.systemFn = viewer -> {
+            if (defects.contains(Defect.SYSTEM_THROWS)) {
+                throw new IllegalStateException("bug");
+            }
+            List<MapBody> bodies = new ArrayList<>();
+            List<MapBodyLink> links = new ArrayList<>();
+            bodies.add(new MapBody(SUN, null, null, 0, 16, MapBody.Kind.STAR, ICON, null, false));
+            if (ENTITLED.equals(viewer.id()) || defects.contains(Defect.STATION_FOR_EVERYONE)) {
+                bodies.add(new MapBody(HOME, OVERWORLD, SUN, 3, 2, MapBody.Kind.STATION, ICON,
+                        MapLabel.literal("Home Base"), true));
+                links.add(new MapBodyLink("route.home", HOME, SUN, MapFlow.FLOWING, true, null, 0));
+            }
+            return new MapSystem(bodies, links);
+        };
+        return p;
     }
 
     private static MapLayerConformance harness(Set<Defect> defects) {
@@ -220,5 +263,45 @@ class MapLayerConformanceTest {
         assertTrue(mentions(MapLayerConformance.create(foreign).run(), "layer declarations are invalid"));
         MapLayerProvider none = new MapTestSupport.FakeProvider("fakemod", List.of(), (v, d, b, s) -> { });
         assertTrue(mentions(MapLayerConformance.create(none).run(), "declares no layers"));
+    }
+
+    @Test
+    void linesRunThroughTheLayerChecks() {
+        Report r = run(Defect.ROSTER);
+        assertTrue(r.failures().stream().anyMatch(f -> f.contains("stranger beside received 4 item(s)")),
+                () -> String.join("\n", r.failures()));
+    }
+
+    @Test
+    void aFieldThatDependsOnTheViewerFails() {
+        Report r = run(Defect.FIELD_PER_VIEWER);
+        assertFalse(r.passed());
+        assertTrue(mentions(r, "field " + SMOG + ": stranger beside did not receive exactly"));
+        assertTrue(mentions(run(Defect.FIELD_THROWS), "field " + SMOG + ": [entitled] the provider threw"));
+    }
+
+    @Test
+    void foreignOrLeakingRangesFail() {
+        assertTrue(mentions(run(Defect.RANGE_FOREIGN), "a range id outside the provider's namespace"));
+        assertTrue(mentions(run(Defect.RANGE_LEAK), "ranges [entitled] an id or label contains"));
+    }
+
+    @Test
+    void aStationShownToAStrangerFails() {
+        Report r = run(Defect.STATION_FOR_EVERYONE);
+        assertTrue(mentions(r, "system [stranger beside] received 2 station(s) or link(s)"));
+        assertTrue(mentions(r, "system [stranger offline]"));
+        assertTrue(mentions(run(Defect.SYSTEM_THROWS), "system() threw"));
+    }
+
+    @Test
+    void aFieldOnlyProviderIsAccepted() {
+        MapTestSupport.FakeProvider p = new MapTestSupport.FakeProvider("fakemod", List.of(), (v, d, b, s) -> { });
+        p.fieldInfos.add(MapFieldInfo.of(SMOG, "map.field.fakemod.smog", 0f, 10f, MapFieldInfo.Ramp.TOXIC));
+        Report r = MapLayerConformance.create(p)
+                .viewers(MapTestSupport.online(ENTITLED, OVERWORLD, 0, 0), MapTestSupport.online(STRANGER, OVERWORLD, 5, 0))
+                .dimensions(OVERWORLD, MOON).bounds(MapBounds.around(0, 0, 512))
+                .farBounds(MapBounds.around(20_000, 20_000, 256)).run();
+        assertTrue(r.passed(), () -> String.join("\n", r.failures()));
     }
 }
