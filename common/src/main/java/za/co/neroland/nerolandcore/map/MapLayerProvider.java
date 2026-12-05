@@ -2,6 +2,7 @@ package za.co.neroland.nerolandcore.map;
 
 import java.util.List;
 
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 
@@ -35,6 +36,12 @@ import net.minecraft.world.level.Level;
  * as {@code sink.isFull(layer)}. A dimension the mod knows nothing about returns nothing. Exceptions are caught
  * by {@link MapLayerRegistry#query}; the whole provider is skipped for that query.
  *
+ * <p><b>Beyond markers and areas (Core 1.27.0).</b> A provider may also emit {@link MapLine lines} through the
+ * same sink, and may override any of {@link #fields()} with {@link #queryField}, {@link #ranges} and
+ * {@link #system}. Every one defaults to "nothing", is called only by a consumer through
+ * {@link MapLayerRegistry}, and follows the same rules: the scoping rule above, in-memory state only, never a
+ * chunk load, never another player's name, UUID, position or online state.
+ *
  * <p>Test every provider with {@link MapLayerConformance}.
  */
 public interface MapLayerProvider {
@@ -60,5 +67,47 @@ public interface MapLayerProvider {
      */
     default List<MapDimensionBadge> dimensionBadges(MapViewer viewer) {
         return List.of();
+    }
+
+    /**
+     * The scalar fields this provider offers (Core 1.27.0), at most
+     * {@link MapLayerRegistry#MAX_FIELDS_PER_PROVIDER}; every id's namespace must equal {@link #modId()}.
+     * Read once, at registration, like {@link #layers()}. Default: none.
+     */
+    default List<MapFieldInfo> fields() {
+        return List.of();
+    }
+
+    /**
+     * Write {@code field}'s value for chunks in {@code dimension} within {@code bounds} into {@code sink}
+     * (Core 1.27.0). {@code field} is always one of this provider's registered fields.
+     *
+     * <p><b>A field describes the world.</b> Read existing in-memory state only, never load or generate a
+     * chunk, and never return a value that could be traced to one player's presence or activity: every viewer
+     * gets the same values, so the values must not depend on {@code viewer}. A dimension the mod knows nothing
+     * about returns nothing. Stop as soon as {@code sink.isFull()}. Exceptions are caught by
+     * {@link MapLayerRegistry#queryField}. Default: nothing.
+     */
+    default void queryField(MapViewer viewer, Identifier field, ResourceKey<Level> dimension, MapBounds bounds,
+            MapFieldSink sink) {
+    }
+
+    /**
+     * How far {@code viewer} can still travel on what this mod tracks (oxygen, battery, fuel) in their current
+     * dimension (Core 1.27.0). Only ever the viewer's own state; at most {@link MapRange#MAX_PER_PROVIDER}.
+     * Called only for an online viewer. Default: none.
+     */
+    default List<MapRange> ranges(MapViewer viewer) {
+        return List.of();
+    }
+
+    /**
+     * This provider's bodies and links for a system chart, for {@code viewer} (Core 1.27.0). Public world
+     * bodies may be listed for every viewer; {@link MapBody#visited()}, stations and links follow the scoping
+     * rule above (only the viewer's own or member things, never another player's station or route). Default:
+     * {@link MapSystem#empty()}.
+     */
+    default MapSystem system(MapViewer viewer) {
+        return MapSystem.empty();
     }
 }

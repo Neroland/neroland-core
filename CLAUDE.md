@@ -12,7 +12,7 @@
   build on it. Add shared content under `common/` and wire it through each loader entry point.
 - Mod id: **`nerolandcore`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerolandcore`. Author: **Neroland**.
-- Version: **1.18.0** — the V1 foundation is complete and additive 1.x APIs continue to land. Treat the
+- Version: **1.27.0** — the V1 foundation is complete and additive 1.x APIs continue to land. Treat the
   public API as **frozen between majors**; see [`docs/API-STABILITY.md`](docs/API-STABILITY.md).
 - Targets **MC 26.1.2, 26.2 AND 26.3** on **NeoForge, MinecraftForge/Forge, and Fabric** → the **"9 cells"**.
   **Java 25.** Mappings = official Mojang names (26.x ships de-obfuscated; no Parchment).
@@ -48,7 +48,9 @@ common code, flushed by per-loader plumbing); both in
 In 1.19.0 the **map layer API** (`map/` — `MapLayerProvider` SPI, `MapLayerRegistry` facade with the
 guarded `query`, `MapEvents`, and the `MapLayerConformance` fixture) lets mods offer viewer-scoped
 markers and areas to a map mod; Core renders and stores nothing. See the *Map layers* section of
-[`USING-CORE.md`](USING-CORE.md).
+[`USING-CORE.md`](USING-CORE.md). In 1.27.0 it also carries lines, per-chunk fields (with the
+`FieldMeasured` event), travel ranges, area height bands, a system chart, marker cards and transient located
+alerts (`MapAlerts`), all additive and still rendered and stored by nobody in Core.
 
 Cross-cutting: ServiceLoader platform seams (`platform/`, `network/`), a unified `event/CoreEvents`
 bus facade, and Sentry telemetry (`telemetry/`, opt-out via `telemetryEnabled`). Commands live under

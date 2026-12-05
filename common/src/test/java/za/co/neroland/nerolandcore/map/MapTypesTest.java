@@ -184,4 +184,58 @@ class MapTypesTest {
         assertEquals("MapViewer[offline]", off.toString());
         assertFalse(v.toString().contains(id.toString()));
     }
+
+    @Test
+    void areasCarryAnOptionalHeightBand() {
+        MapArea.Rect flat = new MapArea.Rect("r", LAYER, OVERWORLD, null, 0, 0, 10, 10);
+        assertFalse(flat.hasHeight());
+        assertEquals(Integer.MIN_VALUE, flat.minY());
+        assertEquals(Integer.MAX_VALUE, flat.maxY());
+        MapArea.Rect floor = flat.withHeight(64, 70);
+        assertTrue(floor.hasHeight());
+        assertEquals(64, floor.minY());
+        assertEquals(70, floor.maxY());
+        assertEquals(flat.bounds(), floor.bounds());
+        assertFalse(flat.equals(floor));
+        assertThrows(IllegalArgumentException.class, () -> flat.withHeight(70, 64));
+        assertEquals(flat, new MapArea.Rect("r", LAYER, OVERWORLD, null, 0, 0, 10, 10, false, 5, 6),
+                "without a band the y values are ignored");
+
+        MapArea circle = new MapArea.Circle("c", LAYER, OVERWORLD, null, 0, 0, 8).withHeight(-10, -10);
+        assertTrue(circle.hasHeight());
+        assertEquals(-10, circle.maxY());
+        MapArea.Chunks chunks = new MapArea.Chunks("c", LAYER, OVERWORLD, null, new long[] {MapArea.Chunks.pack(0, 0)});
+        assertEquals(chunks.withHeight(0, 5), chunks.withHeight(0, 5));
+        assertFalse(chunks.equals(chunks.withHeight(0, 5)));
+        assertEquals(1, chunks.withHeight(0, 5).size());
+        MapArea.Polygon polygon = new MapArea.Polygon("p", LAYER, OVERWORLD, null, new int[] {0, 0, 10, 0, 10, 10});
+        assertEquals(3, polygon.withHeight(1, 2).vertices());
+        assertTrue(polygon.withHeight(1, 2).toString().contains(", y=1..2"));
+        assertFalse(polygon.toString().contains(", y="));
+        assertThrows(IllegalArgumentException.class, () -> polygon.withHeight(3, 2));
+    }
+
+    @Test
+    void cardsAreValidatedAndMarkersKeepTheirOldConstructor() {
+        MapCard card = MapCard.of("fakemod", "controller").withParam("pos", "12,64,-3\n").withAction("toggle")
+                .withAction("toggle");
+        assertEquals("12,64,-3", card.params().get("pos"), "parameter values are sanitised");
+        assertEquals(List.of("toggle"), card.actions(), "a repeated action id is dropped");
+        assertThrows(UnsupportedOperationException.class, () -> card.params().put("x", "y"));
+        assertThrows(IllegalArgumentException.class, () -> MapCard.of("Bad Mod", "section"));
+        assertThrows(IllegalArgumentException.class, () -> MapCard.of("fakemod", "bad section"));
+        assertThrows(IllegalArgumentException.class, () -> card.withParam("Bad Key", "v"));
+        assertThrows(IllegalArgumentException.class, () -> card.withParam("k", null));
+        assertThrows(IllegalArgumentException.class, () -> card.withParam("a", "1").withParam("b", "2")
+                .withParam("c", "3").withParam("d", "4"));
+        assertThrows(IllegalArgumentException.class, () -> card.withAction("a").withAction("b").withAction("c")
+                .withAction("d"));
+        assertEquals(MapCard.MAX_PARAM_VALUE, card.withParam("long", "x".repeat(500)).params().get("long").length());
+
+        MapMarker old = new MapMarker("m", LAYER, OVERWORLD, 1, 2, 3, ICON, null, 0, null);
+        assertEquals(null, old.card());
+        assertEquals(old, MapMarker.builder("m", LAYER, OVERWORLD, 1, 2, 3).icon(ICON).build());
+        MapMarker withCard = MapMarker.builder("m", LAYER, OVERWORLD, 1, 2, 3).card(card).build();
+        assertEquals(card, withCard.card());
+    }
 }

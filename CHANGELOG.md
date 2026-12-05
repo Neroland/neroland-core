@@ -8,8 +8,30 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.27.0] - 2026-12-04
+
 ### Added
 
+- Map layer API: providers can draw lines (`MapLine`, offered through `MapLayerSink.line`) with a direction and a
+  flow state (`MapFlow`). Lines share each layer's id space and cap with markers and areas, and each layer may
+  return up to 2 048 line points per query. `MapQueryResult` gains a `lines` list.
+- Map layer API: fields, a value per chunk for heat maps such as pollution or radiation. A provider declares
+  them with `MapLayerProvider.fields()` (`MapFieldInfo`) and fills a capped `MapFieldSink` from `queryField`; a
+  consumer calls `MapLayerRegistry.queryField`, guarded like `query`. A field describes the world, so every
+  viewer gets the same values. `MapEvents.fireMeasured` tells a map consumer that a player took a reading with
+  an instrument; Core stores nothing.
+- Map layer API: travel ranges (`MapRange`, from `MapLayerProvider.ranges`), so a map can show how far a player
+  can still go on oxygen or battery and where they can top up. Only the viewer's own ranges, only while online.
+- Map layer API: every area shape can carry an optional height band (`withHeight`, `hasHeight`, `minY`, `maxY`),
+  so a map can show one floor of a structure.
+- Map layer API: a system chart (`MapBody`, `MapBodyLink`, `MapSystem`, from `MapLayerProvider.system`) for a
+  solar-system view of worlds, stations and routes.
+- Map layer API: a marker can point at a NeroLink module section with `MapCard`; a consumer fetches it through the
+  link registry as the viewer, so the card adds no data path of its own.
+- Map layer API: located, transient alerts (`MapAlert`, `MapAlerts`) for the owner or members of a thing. Nothing
+  is stored or logged.
+- `MapLayerConformance` also checks lines, fields, ranges and the system chart.
+- Every existing constructor, factory and method of the map API is unchanged.
 - Optional Create recipes (data only, loaded only when Create is installed; Create ships for Forge 1.20.1,
   Fabric 1.20.1 and NeoForge 1.21.1): crushing for every Nero ore (one drop, 75% a second, 75% an Experience
   Nugget, 12.5% the vanilla host stone), milling Void Crystal into Void Crystal Dust, and pressing Nero Alloy and

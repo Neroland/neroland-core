@@ -113,6 +113,7 @@ floor loads happily against a Core that is too old and then fails at runtime):
 | Demo worlds API (`za.co.neroland.nerolandcore.demo`) | `1.20.0` |
 | Nero ores (`ore.CoreOres`, `ore.OreBehaviours`), Ore Reclaimer, `registry.LegacyIds` | `1.25.0` |
 | Titan ore (`CoreOres.CLATHRATE_ORE`, `CoreOres.METHANE_CLATHRATE`) | `1.26.0` |
+| Map lines, fields, ranges, height bands, system chart, marker cards, located alerts | `1.27.0` |
 
 ## Map layers
 
@@ -185,6 +186,63 @@ colour. Read in-memory state only: never load a chunk or touch disk in `query`.
 (default 128, hard cap 512) and 8 192 chunks / 2 048 polygon vertices across its areas; areas span at
 most 16 384 blocks per axis. Programmer errors (bad ids, keys, vertex or chunk counts) throw
 `IllegalArgumentException`; data-derived values (label length, extra details, circle radius) clamp.
+
+### More than markers and areas (1.27.0)
+
+Pin `nerolandcore_version=1.27.0` or later for any of these. Every one is additive and optional: the new
+`MapLayerProvider` methods default to nothing, a consumer reaches each through `MapLayerRegistry` (guarded
+like `query`), and the scoping rule above still applies.
+
+- **Lines** (`MapLine`): a polyline of 2 to 64 points with a `directed` flag and a `MapFlow`
+  (`FLOWING`, `IDLE`, `STALLED`), for ducts, power lines and routes. Offer them with `sink.line(..)`; they
+  share the layer's id space and `maxPerQuery` with markers and areas, must intersect the bounds, and a layer
+  holds at most 2 048 line points per query. `MapQueryResult.lines()` returns them.
+- **Fields** (`MapFieldInfo`, from `fields()`, at most 8): a value per chunk for a heat map (pollution,
+  radiation, ore richness, terraform stage) with a range, a unit key and a colour ramp. `queryField` writes
+  into a `MapFieldSink` (at most 4 096 chunks; NaN, out-of-bounds and duplicate chunks are refused, values
+  are clamped). A field describes the world: every viewer gets the same values, nothing traceable to one
+  player's presence or activity, in-memory state only. An instrument fires
+  `MapEvents.fireMeasured(player, field, dim, chunkX, chunkZ, radius)` when its holder takes a reading;
+  Core stores nothing, and a map honours `measuredOnly` with it.
+- **Ranges** (`MapRange`, from `ranges(viewer)`, at most 4): how far the viewer can still travel on oxygen,
+  battery or fuel, in their current dimension, with up to 8 safe points they are already entitled to see.
+  `reachBlocks` is the total remaining distance, so a there-and-back ring is drawn at half. Nothing for an
+  offline viewer.
+- **Height bands**: every `MapArea` shape has `withHeight(minY, maxY)`, so a map can show one floor.
+- **System chart** (`MapBody`, `MapBodyLink`, `MapSystem`, from `system(viewer)`): worlds as bodies with
+  parents, orbits and sizes, plus links between them. Public world bodies may be listed for everyone;
+  `visited`, stations and links follow the scoping rule.
+- **Marker cards** (`MapCard`, `MapMarker.Builder.card(..)`): point a marker at a link module section, with up
+  to 4 parameters and 4 action ids. The consumer asks `NeroLinkRegistry` as the viewer, so a card adds no data
+  path, and every action still runs the handler's own checks.
+- **Located alerts** (`MapAlert`, `MapAlerts.raise(player, alert)` / `clear(..)`): a transient pin with a
+  severity and a time to live of 5 to 600 seconds, raised only to the owner or a member of the thing, at the
+  thing's position. Core stores and logs nothing; with no listener a raise does nothing.
+
+```java
+sink.line(MapLine.builder("duct.7", DUCTS, dim)
+        .point(10, 10).point(40, 10).point(40, 60)
+        .directed(true).flow(MapFlow.FLOWING).build());
+```
+
+```java
+static final MapFieldInfo SMOG = MapFieldInfo.of(Identifier.fromNamespaceAndPath("mymod", "smog"),
+        "map.field.mymod.smog", 0f, 100f, MapFieldInfo.Ramp.TOXIC);
+
+@Override public List<MapFieldInfo> fields() { return List.of(SMOG); }
+
+@Override public void queryField(MapViewer viewer, Identifier field, ResourceKey<Level> dim, MapBounds bounds,
+        MapFieldSink sink) {
+    for (SmogCell c : store().cellsIn(dim, bounds)) {                  // loaded, in-memory state only
+        if (sink.isFull()) break;
+        sink.chunk(c.chunkX(), c.chunkZ(), c.level());
+    }
+}
+```
+
+`MapLayerConformance` runs lines through the same checks as markers and areas, checks that every field
+gives every viewer the same values, that ranges stay in the viewer's namespace and dimension, and that a
+stranger receives no station or link on the system chart.
 
 **Icon ids.** Name an icon id; NeroMaps draws it from its shared atlas and falls back to
 `neromaps:generic`, so your mod ships no map art. Ids the atlas carries for 0.1.0: `neromaps:generic`,
