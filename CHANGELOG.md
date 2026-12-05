@@ -8,6 +8,20 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.28.0] - 2026-12-05
+
+### Added
+
+- HUD notifications: one shared, client-only notification stack for every Nero mod (`client.notify`). A mod
+  posts a card with `NeroNotifications.post(HudNotification)` (title, optional second line, item icon, accent
+  colour, duration, and an optional painter for a card with its own look); Core draws them in one corner, top
+  left by default, so notifications from different mods stack instead of overlapping. Up to three cards show at
+  once and the rest wait their turn; cards from one mod that share a collapse key fold into one "+N more" card;
+  nothing moves while the HUD is hidden (F1) or the debug screen is open (F3). A mod with a steady panel in a
+  corner calls `NeroNotifications.reserve` so cards stack below it.
+- Client config: `hudNotificationsEnabled`, `hudNotificationsMaxVisible` (1 to 5, default 3) and
+  `hudNotificationsCorner` (`TOP_LEFT` or `TOP_RIGHT`).
+
 ## [1.27.0] - 2026-12-04
 
 ### Added

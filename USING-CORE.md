@@ -114,6 +114,7 @@ floor loads happily against a Core that is too old and then fails at runtime):
 | Nero ores (`ore.CoreOres`, `ore.OreBehaviours`), Ore Reclaimer, `registry.LegacyIds` | `1.25.0` |
 | Titan ore (`CoreOres.CLATHRATE_ORE`, `CoreOres.METHANE_CLATHRATE`) | `1.26.0` |
 | Map lines, fields, ranges, height bands, system chart, marker cards, located alerts | `1.27.0` |
+| HUD notification stack (`za.co.neroland.nerolandcore.client.notify`) | `1.28.0` |
 
 ## Map layers
 
@@ -350,6 +351,32 @@ award. The provider fires `TrophyEvents.fireCollectionCompleted` / `fireRecordEr
 inert while no real provider is bound). Core registers no trophy eraser: the provider stores the
 player data, so it must register its own `PlayerDataEraser` and cover the data in its privacy notice.
 To notice a `/reload`, poll `TrophyApi.definitions(server).generation()`.
+
+## HUD notifications
+
+Since 1.28.0 Core draws one stack of on-screen notifications for every Nero mod, top left by default, so cards
+from different mods stack instead of overlapping. Post to it from client code instead of adding a vanilla toast
+or a corner card of your own:
+
+```java
+NeroNotifications.post(HudNotification.builder(MOD_ID)
+        .title(Component.translatable("hud.mymod.unlocked"))
+        .body(Component.translatable(thing.titleKey()))
+        .icon(new ItemStack(MyItems.THING.get()))
+        .accent(0xFF52D9F2)
+        .duration(4000)
+        .collapseKey("unlocked") // a burst folds into one "+N more" card
+        .build());
+```
+
+- A card with its own look: `.painter(width, height, (graphics, font, ageMs, more) -> ...)`. The graphics are
+  translated so the card's top-left is (0, 0); Core still places, slides and times the card.
+- A steady panel in a corner (a needs list, a status strip): call
+  `NeroNotifications.reserve(id, Corner.TOP_LEFT, () -> panelBottomY)` once, and return 0 while the panel is
+  hidden. Cards then start below it.
+- Play your own sound. Core draws nothing on a dedicated server, stores nothing and logs no card text.
+- Players choose `hudNotificationsEnabled`, `hudNotificationsMaxVisible` and `hudNotificationsCorner` in
+  `config/nerolandcore.properties`; a card posted while notifications are off is dropped.
 
 ## Ores
 
