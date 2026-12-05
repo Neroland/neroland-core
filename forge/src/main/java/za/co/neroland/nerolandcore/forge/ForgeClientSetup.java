@@ -22,15 +22,42 @@ public final class ForgeClientSetup {
     private ForgeClientSetup() {
     }
 
-    //? if >=1.21.6 {
+    //? if >=1.21.9 {
     public static void init(BusGroup modBusGroup) {
         FMLClientSetupEvent.getBus(modBusGroup).addListener(ForgeClientSetup::onClientSetup);
+        registerNotifications(() -> ForgeNotificationHud.register());
     }
-    //?} else {
+    //?} else if >=1.21.6 {
+    /*public static void init(BusGroup modBusGroup) {
+        FMLClientSetupEvent.getBus(modBusGroup).addListener(ForgeClientSetup::onClientSetup);
+        registerNotifications(() -> ForgeNotificationHud.register(modBusGroup));
+    }
+    *///?} else if >=1.20.5 {
     /*public static void init(IEventBus modEventBus) {
         modEventBus.addListener(ForgeClientSetup::onClientSetup);
+        registerNotifications(() -> ForgeNotificationHud.register(modEventBus));
+    }
+    *///?} else {
+    /*public static void init(IEventBus modEventBus) {
+        modEventBus.addListener(ForgeClientSetup::onClientSetup);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
+                (net.minecraftforge.client.event.RenderGuiEvent.Post event) ->
+                        za.co.neroland.nerolandcore.client.notify.NotificationHud.render(event.getGuiGraphics()));
     }
     *///?}
+
+    //? if >=1.20.5 {
+    /** The shared HUD notification stack (1.28.0), unless this Forge build predates the overlay-layer event. */
+    private static void registerNotifications(Runnable register) {
+        try {
+            Class.forName(ForgeNotificationHud.EVENT_CLASS, false, ForgeClientSetup.class.getClassLoader());
+            register.run();
+        } catch (ClassNotFoundException | LinkageError e) {
+            NerolandCoreCommon.LOGGER.warn("[Neroland Core] This Forge build has no GUI overlay layer event; Nero "
+                    + "mods' HUD notifications are off. Update Forge to the latest build for your version.");
+        }
+    }
+    //?}
 
     private static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(ForgeClientSetup::registerScreens);

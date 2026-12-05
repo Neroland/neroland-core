@@ -181,5 +181,6 @@
   "item.nerolandcore.pallurite_dust": "Pallurite Dust",
   "block.nerolandcore.embedded_meteor_ore": "Embedded Meteor Ore",
   "block.nerolandcore.embedded_meteor_ore.tooltip": "Meteor rock with raw material caught inside. Mine it.",
-  "item.nerolandcore.embedded_meteor_ore": "Embedded Meteor Ore"
+  "item.nerolandcore.embedded_meteor_ore": "Embedded Meteor Ore",
+  "hud.nerolandcore.notification.more": "+%s more"
 }

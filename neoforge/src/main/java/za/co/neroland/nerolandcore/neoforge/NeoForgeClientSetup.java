@@ -18,9 +18,26 @@ public final class NeoForgeClientSetup {
     private NeoForgeClientSetup() {
     }
 
+    /** The shared HUD notification stack every Nero mod posts to (1.28.0), above every vanilla layer. */
+    private static void registerNotifications(IEventBus modEventBus) {
+        //? if >=1.20.5 {
+        modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterGuiLayersEvent event) ->
+                event.registerAboveAll(net.minecraft.resources.Identifier.fromNamespaceAndPath(
+                        za.co.neroland.nerolandcore.NerolandCoreCommon.MOD_ID, "notifications"),
+                        (graphics, delta) -> za.co.neroland.nerolandcore.client.notify.NotificationHud.render(graphics)));
+        //?} else {
+        /*modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterGuiOverlaysEvent event) ->
+                event.registerAboveAll(net.minecraft.resources.Identifier.fromNamespaceAndPath(
+                        za.co.neroland.nerolandcore.NerolandCoreCommon.MOD_ID, "notifications"),
+                        (gui, graphics, delta, width, height) ->
+                                za.co.neroland.nerolandcore.client.notify.NotificationHud.render(graphics)));
+        *///?}
+    }
+
     //? if >=1.20.4 {
     public static void init(IEventBus modEventBus) {
         modEventBus.addListener(NeoForgeClientSetup::onRegisterScreens);
+        registerNotifications(modEventBus);
         // Nero Mods Demo (26.3+): the button on the singleplayer world list.
         //? if >=26.3 {
         /*net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
@@ -35,6 +52,7 @@ public final class NeoForgeClientSetup {
     }
     //?} else {
     /*public static void init(IEventBus modEventBus) {
+        registerNotifications(modEventBus);
         modEventBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) ->
                 event.enqueueWork(() -> {
                     net.minecraft.client.gui.screens.MenuScreens.register(ModMenuTypes.TRASH_CAN.get(), TrashCanScreen::new);

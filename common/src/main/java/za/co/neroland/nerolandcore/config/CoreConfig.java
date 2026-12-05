@@ -106,6 +106,18 @@ public final class CoreConfig {
             "demoButtonEnabled", true, false,
             "Show the Nero Mods Demo button on the singleplayer world list (client-side).");
 
+    // --- HUD notifications (client-side, local-only) ---------------------------
+    // Core 1.28.0: the shared notification stack every Nero mod posts to (client/notify).
+    public static final ConfigValue<Boolean> HUD_NOTIFICATIONS_ENABLED = SCHEMA.bool(
+            "hudNotificationsEnabled", true, false,
+            "Show Nero mods' on-screen notifications (trophies, unlocked quests and similar) in one stack (client-side).");
+    public static final ConfigValue<Integer> HUD_NOTIFICATIONS_MAX_VISIBLE = SCHEMA.intRange(
+            "hudNotificationsMaxVisible", 3, 1, 5, false,
+            "Most notifications on screen at once; the rest wait their turn.");
+    public static final ConfigValue<String> HUD_NOTIFICATIONS_CORNER = SCHEMA.string(
+            "hudNotificationsCorner", "TOP_LEFT", false,
+            "Where the notifications stack: TOP_LEFT or TOP_RIGHT.");
+
     // --- Local-only toggles -------------------------------------------------
     public static final ConfigValue<Boolean> DEBUG_LOGGING = SCHEMA.bool(
             "debugLogging", false, false,
