@@ -97,6 +97,24 @@
     "nerolandcore:brine_salt_ore",
     "nerolandcore:pallurite_dust",
     "nerolandcore:clathrate_ore",
-    "nerolandcore:methane_clathrate"
+    "nerolandcore:methane_clathrate",
+    "nerolandcore:cinnabar_ore",
+    "nerolandcore:raw_cinnabar",
+    "nerolandcore:tesserite_ore",
+    "nerolandcore:raw_tesserite",
+    "nerolandcore:jovium_ore",
+    "nerolandcore:raw_jovium",
+    "nerolandcore:cronium_ore",
+    "nerolandcore:raw_cronium",
+    "nerolandcore:caelite_ore",
+    "nerolandcore:raw_caelite",
+    "nerolandcore:abyssite_ore",
+    "nerolandcore:raw_abyssite",
+    "nerolandcore:charonite_ore",
+    "nerolandcore:raw_charonite",
+    "nerolandcore:ganymedite_ore",
+    "nerolandcore:raw_ganymedite",
+    "nerolandcore:callistite_ore",
+    "nerolandcore:raw_callistite"
   ]
 }

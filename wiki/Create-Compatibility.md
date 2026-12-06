@@ -29,6 +29,15 @@ Every Nero ore can be crushed. Like Create's own ores, each gives one of its dro
 | Vent Sulfide Ore | Raw Vent Sulfide | — |
 | Europium Ore | Raw Europium | — |
 | Clathrate Ore | Methane Clathrate | — |
+| Cinnabar Ore | Raw Cinnabar | — |
+| Tesserite Ore | Raw Tesserite | — |
+| Jovium Ore | Raw Jovium | — |
+| Cronium Ore | Raw Cronium | — |
+| Caelite Ore | Raw Caelite | — |
+| Abyssite Ore | Raw Abyssite | — |
+| Charonite Ore | Raw Charonite | — |
+| Ganymedite Ore | Raw Ganymedite | — |
+| Callistite Ore | Raw Callistite | — |
 | Embedded Meteor Ore | Nero Alloy Dust (75%) and Starsteel Dust (75%) | — |
 
 ## Milling

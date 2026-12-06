@@ -33,6 +33,15 @@
     "nerolandcore:europium_ore",
     "nerolandcore:ore_reclaimer",
     "nerolandcore:embedded_meteor_ore",
-    "nerolandcore:clathrate_ore"
+    "nerolandcore:clathrate_ore",
+    "nerolandcore:cinnabar_ore",
+    "nerolandcore:tesserite_ore",
+    "nerolandcore:jovium_ore",
+    "nerolandcore:cronium_ore",
+    "nerolandcore:caelite_ore",
+    "nerolandcore:abyssite_ore",
+    "nerolandcore:charonite_ore",
+    "nerolandcore:ganymedite_ore",
+    "nerolandcore:callistite_ore"
   ]
 }
