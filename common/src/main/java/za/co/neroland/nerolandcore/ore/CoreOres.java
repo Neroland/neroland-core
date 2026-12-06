@@ -101,6 +101,35 @@ public final class CoreOres {
     public static final RegistryEntry<NeroOreBlock> CLATHRATE_ORE = ore("clathrate_ore", "nerospace",
             p -> p.mapColor(MapColor.ICE).strength(3.0F, 3.0F).sound(SoundType.GLASS));
 
+    // --- Nerospace: the solar system (since 1.29.0) ------------------------------------------------------
+    /** Cinnabar Ore: Mercury's ore. */
+    public static final RegistryEntry<NeroOreBlock> CINNABAR_ORE = ore("cinnabar_ore", "nerospace",
+            p -> p.mapColor(MapColor.COLOR_RED).strength(3.0F, 3.0F).sound(SoundType.STONE));
+    /** Tesserite Ore: Venus's ore. */
+    public static final RegistryEntry<NeroOreBlock> TESSERITE_ORE = ore("tesserite_ore", "nerospace",
+            p -> p.mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 3.0F).sound(SoundType.STONE));
+    /** Jovium Ore: Jupiter's ore. */
+    public static final RegistryEntry<NeroOreBlock> JOVIUM_ORE = ore("jovium_ore", "nerospace",
+            p -> p.mapColor(MapColor.TERRACOTTA_ORANGE).strength(3.0F, 3.0F).sound(SoundType.STONE));
+    /** Cronium Ore: Saturn's ore. */
+    public static final RegistryEntry<NeroOreBlock> CRONIUM_ORE = ore("cronium_ore", "nerospace",
+            p -> p.mapColor(MapColor.TERRACOTTA_YELLOW).strength(3.0F, 3.0F).sound(SoundType.STONE));
+    /** Caelite Ore: Uranus's ore. */
+    public static final RegistryEntry<NeroOreBlock> CAELITE_ORE = ore("caelite_ore", "nerospace",
+            p -> p.mapColor(MapColor.COLOR_CYAN).strength(3.0F, 3.0F).sound(SoundType.STONE));
+    /** Abyssite Ore: Neptune's ore. */
+    public static final RegistryEntry<NeroOreBlock> ABYSSITE_ORE = ore("abyssite_ore", "nerospace",
+            p -> p.mapColor(MapColor.COLOR_BLUE).strength(3.0F, 3.0F).sound(SoundType.STONE));
+    /** Charonite Ore: Pluto's ore. */
+    public static final RegistryEntry<NeroOreBlock> CHARONITE_ORE = ore("charonite_ore", "nerospace",
+            p -> p.mapColor(MapColor.COLOR_PURPLE).strength(3.0F, 3.0F).sound(SoundType.STONE));
+    /** Ganymedite Ore: Ganymede's ore. */
+    public static final RegistryEntry<NeroOreBlock> GANYMEDITE_ORE = ore("ganymedite_ore", "nerospace",
+            p -> p.mapColor(MapColor.COLOR_GRAY).strength(3.0F, 3.0F).sound(SoundType.STONE));
+    /** Callistite Ore: Callisto's ore. */
+    public static final RegistryEntry<NeroOreBlock> CALLISTITE_ORE = ore("callistite_ore", "nerospace",
+            p -> p.mapColor(MapColor.COLOR_BROWN).strength(3.0F, 3.0F).sound(SoundType.STONE));
+
     // --- Block items (creative order follows the blocks above) ------------------------------------------
     public static final RegistryEntry<BlockItem> NEROSIUM_ORE_ITEM = blockItem("nerosium_ore", NEROSIUM_ORE);
     public static final RegistryEntry<BlockItem> DEEPSLATE_NEROSIUM_ORE_ITEM =
@@ -121,6 +150,15 @@ public final class CoreOres {
     public static final RegistryEntry<BlockItem> EMBEDDED_METEOR_ORE_ITEM =
             blockItem("embedded_meteor_ore", EMBEDDED_METEOR_ORE);
     public static final RegistryEntry<BlockItem> CLATHRATE_ORE_ITEM = blockItem("clathrate_ore", CLATHRATE_ORE);
+    public static final RegistryEntry<BlockItem> CINNABAR_ORE_ITEM = blockItem("cinnabar_ore", CINNABAR_ORE);
+    public static final RegistryEntry<BlockItem> TESSERITE_ORE_ITEM = blockItem("tesserite_ore", TESSERITE_ORE);
+    public static final RegistryEntry<BlockItem> JOVIUM_ORE_ITEM = blockItem("jovium_ore", JOVIUM_ORE);
+    public static final RegistryEntry<BlockItem> CRONIUM_ORE_ITEM = blockItem("cronium_ore", CRONIUM_ORE);
+    public static final RegistryEntry<BlockItem> CAELITE_ORE_ITEM = blockItem("caelite_ore", CAELITE_ORE);
+    public static final RegistryEntry<BlockItem> ABYSSITE_ORE_ITEM = blockItem("abyssite_ore", ABYSSITE_ORE);
+    public static final RegistryEntry<BlockItem> CHARONITE_ORE_ITEM = blockItem("charonite_ore", CHARONITE_ORE);
+    public static final RegistryEntry<BlockItem> GANYMEDITE_ORE_ITEM = blockItem("ganymedite_ore", GANYMEDITE_ORE);
+    public static final RegistryEntry<BlockItem> CALLISTITE_ORE_ITEM = blockItem("callistite_ore", CALLISTITE_ORE);
 
     // --- Raw materials -----------------------------------------------------------------------------------
     public static final RegistryEntry<Item> RAW_NEROSIUM = item("raw_nerosium", "nerospace");
@@ -150,6 +188,15 @@ public final class CoreOres {
     public static final RegistryEntry<Item> PALLURITE_DUST = item("pallurite_dust", "neropower");
     /** Methane Clathrate: Titan's raw drop, a chunk of methane-laden ice. */
     public static final RegistryEntry<Item> METHANE_CLATHRATE = item("methane_clathrate", "nerospace");
+    public static final RegistryEntry<Item> RAW_CINNABAR = item("raw_cinnabar", "nerospace");
+    public static final RegistryEntry<Item> RAW_TESSERITE = item("raw_tesserite", "nerospace");
+    public static final RegistryEntry<Item> RAW_JOVIUM = item("raw_jovium", "nerospace");
+    public static final RegistryEntry<Item> RAW_CRONIUM = item("raw_cronium", "nerospace");
+    public static final RegistryEntry<Item> RAW_CAELITE = item("raw_caelite", "nerospace");
+    public static final RegistryEntry<Item> RAW_ABYSSITE = item("raw_abyssite", "nerospace");
+    public static final RegistryEntry<Item> RAW_CHARONITE = item("raw_charonite", "nerospace");
+    public static final RegistryEntry<Item> RAW_GANYMEDITE = item("raw_ganymedite", "nerospace");
+    public static final RegistryEntry<Item> RAW_CALLISTITE = item("raw_callistite", "nerospace");
 
     static {
         HOME_MODS.put("moon_cheese", "nerospace");
@@ -169,6 +216,15 @@ public final class CoreOres {
         CREATIVE.add(RAW_EUROPIUM);
         CREATIVE.add(PALLURITE_DUST);
         CREATIVE.add(METHANE_CLATHRATE);
+        CREATIVE.add(RAW_CINNABAR);
+        CREATIVE.add(RAW_TESSERITE);
+        CREATIVE.add(RAW_JOVIUM);
+        CREATIVE.add(RAW_CRONIUM);
+        CREATIVE.add(RAW_CAELITE);
+        CREATIVE.add(RAW_ABYSSITE);
+        CREATIVE.add(RAW_CHARONITE);
+        CREATIVE.add(RAW_GANYMEDITE);
+        CREATIVE.add(RAW_CALLISTITE);
     }
 
     private CoreOres() {

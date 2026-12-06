@@ -20,6 +20,15 @@ use `nerolandcore:` ids and appear in Core's creative tab. Core does **not** gen
 | Vent Sulfide Ore | Raw Vent Sulfide | Nerospace | Europa |
 | Europium Ore | Raw Europium | Nerospace | Europa |
 | Clathrate Ore (since 1.26.0) | Methane Clathrate | Nerospace | Titan |
+| Cinnabar Ore (since 1.29.0) | Raw Cinnabar | Nerospace | Mercury |
+| Tesserite Ore (since 1.29.0) | Raw Tesserite | Nerospace | Venus |
+| Jovium Ore (since 1.29.0) | Raw Jovium | Nerospace | Jupiter |
+| Cronium Ore (since 1.29.0) | Raw Cronium | Nerospace | Saturn |
+| Caelite Ore (since 1.29.0) | Raw Caelite | Nerospace | Uranus |
+| Abyssite Ore (since 1.29.0) | Raw Abyssite | Nerospace | Neptune |
+| Charonite Ore (since 1.29.0) | Raw Charonite | Nerospace | Pluto |
+| Ganymedite Ore (since 1.29.0) | Raw Ganymedite | Nerospace | Ganymede |
+| Callistite Ore (since 1.29.0) | Raw Callistite | Nerospace | Callisto |
 | Embedded Meteor Ore | Nero Alloy Dust or Starsteel Dust | NeroEvents | meteor craters |
 
 Also moved: the **Block of Raw Nerosium** (with its two compaction recipes) and NeroPower's

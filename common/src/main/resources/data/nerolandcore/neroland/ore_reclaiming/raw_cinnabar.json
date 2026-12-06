@@ -1,0 +1,11 @@
+{
+  "input": "nerolandcore:raw_cinnabar",
+  "result": {
+    "id": "minecraft:redstone",
+    "count": 2
+  },
+  "time": 800,
+  "when_absent": [
+    "nerospace"
+  ]
+}

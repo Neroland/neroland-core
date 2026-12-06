@@ -8,6 +8,28 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.29.0] - 2026-12-06
+
+### Added
+
+- Nine solar-system ores for Nerospace, each needing an iron pickaxe and dropping its raw material (more with
+  Fortune; Silk Touch keeps the ore block): Cinnabar Ore (Mercury), Tesserite Ore (Venus), Jovium Ore (Jupiter),
+  Cronium Ore (Saturn), Caelite Ore (Uranus), Abyssite Ore (Neptune), Charonite Ore (Pluto), Ganymedite Ore
+  (Ganymede) and Callistite Ore (Callisto), with Raw Cinnabar, Raw Tesserite, Raw Jovium, Raw Cronium, Raw Caelite,
+  Raw Abyssite, Raw Charonite, Raw Ganymedite and Raw Callistite. Nerospace generates them on those worlds; Core
+  places none in the world. All appear in Core's creative tab and carry the `c:ores/<material>` and
+  `c:raw_materials/<material>` tags.
+- Without Nerospace, the Ore Reclaimer turns them into vanilla materials: Cinnabar into Redstone Ore and 2 Redstone
+  Dust, Tesserite and Cronium into Gold Ore and Raw Gold, Jovium and Ganymedite into Iron Ore and Raw Iron, Caelite
+  and Abyssite into Lapis Lazuli Ore and 3 Lapis Lazuli, Charonite into a Block of Amethyst and 2 Amethyst Shards,
+  and Callistite into Copper Ore and Raw Copper.
+- Optional Create crushing recipes for the nine ores, like the other Nero ores.
+
+### Dependencies
+
+- Updated JEI (Minecraft 26.1.2) from 29.53.0.115 to 29.54.0.123.
+- Updated JEI (Minecraft 26.3) from 31.17.0.113 to 31.25.0.136.
+
 ## [1.28.0] - 2026-12-05
 
 ### Added

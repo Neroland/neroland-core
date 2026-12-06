@@ -6,6 +6,15 @@
     "nerolandcore:raw_hematite",
     "nerolandcore:raw_vent_sulfide",
     "nerolandcore:raw_europium",
-    "nerolandcore:methane_clathrate"
+    "nerolandcore:methane_clathrate",
+    "nerolandcore:raw_cinnabar",
+    "nerolandcore:raw_tesserite",
+    "nerolandcore:raw_jovium",
+    "nerolandcore:raw_cronium",
+    "nerolandcore:raw_caelite",
+    "nerolandcore:raw_abyssite",
+    "nerolandcore:raw_charonite",
+    "nerolandcore:raw_ganymedite",
+    "nerolandcore:raw_callistite"
   ]
 }
