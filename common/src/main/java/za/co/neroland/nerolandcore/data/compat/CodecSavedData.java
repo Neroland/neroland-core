@@ -48,10 +48,13 @@ public abstract class CodecSavedData extends net.minecraft.world.level.saveddata
         }
         Tag encoded = codec.encodeStart(SavedDataCompat.nbtOps(registries), this).result()
                 .orElseThrow(() -> new IllegalStateException("Saved data could not be encoded"));
-        if (!(encoded instanceof CompoundTag compound)) {
-            throw new IllegalStateException(getClass().getName() + " codec must encode to a compound tag");
+        if (encoded instanceof CompoundTag compound) {
+            tag.merge(compound);
+        } else {
+            // 1.21.5+ vanilla stores any tag under "data"; here the file's "data" entry must be a compound,
+            // so a store whose codec encodes to a list or a value goes under WRAPPED_KEY instead.
+            tag.put(SavedDataType.WRAPPED_KEY, encoded);
         }
-        tag.merge(compound);
         return tag;
     }
 }

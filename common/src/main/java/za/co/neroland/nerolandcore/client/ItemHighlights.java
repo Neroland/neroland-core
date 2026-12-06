@@ -66,8 +66,15 @@ public final class ItemHighlights {
      * the slot edge — and fade towards the top (bottom edge strongest).
      */
     public static void extractSlotHighlight(GuiGraphicsExtractor graphics, Slot slot) {
-        ItemStack stack = slot.getItem();
-        if (stack.isEmpty() || !CoreConfig.ITEM_HIGHLIGHTS_ENABLED.get()) {
+        ItemStack stack;
+        try {
+            stack = slot.getItem();
+        } catch (RuntimeException e) {
+            // Another mod's slot failed to answer (seen with a backpack slot reading past its inventory).
+            // The highlight is cosmetic: skip it and let the screen's own draw decide what happens.
+            return;
+        }
+        if (stack == null || stack.isEmpty() || !CoreConfig.ITEM_HIGHLIGHTS_ENABLED.get()) {
             return;
         }
         int rgb = colorOf(stack);
