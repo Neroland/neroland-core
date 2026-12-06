@@ -19,6 +19,9 @@ import za.co.neroland.nerolandcore.data.SavedDataCompat;
 public record SavedDataType<T extends SavedData>(String id, Supplier<T> constructor, Codec<T> codec,
         DataFixTypes dataFixType) {
 
+    // The key CodecSavedData writes a non-compound encoding under (a store whose codec is a list, say).
+    static final String WRAPPED_KEY = "nerolandcore:value";
+
     // The vanilla factory for this store: new instances and loaded ones both get the codec bound, so
     // CodecSavedData.save can write them. A decode failure throws; vanilla logs it and hands back a fresh
     // store, which SavedDataRecovery's first-access check then catches and restores from backup.
@@ -44,7 +47,8 @@ public record SavedDataType<T extends SavedData>(String id, Supplier<T> construc
 *///?}
 //? if <1.21.5 {
 /*    private T decode(CompoundTag tag, HolderLookup.Provider registries) {
-        return codec.parse(SavedDataCompat.nbtOps(registries), tag).result()
+        net.minecraft.nbt.Tag input = tag.contains(WRAPPED_KEY) ? tag.get(WRAPPED_KEY) : tag;
+        return codec.parse(SavedDataCompat.nbtOps(registries), input).result()
                 .orElseThrow(() -> new IllegalStateException("Saved data could not be decoded"));
     }
 

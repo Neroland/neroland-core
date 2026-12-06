@@ -8,6 +8,16 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.28.1] - 2026-12-06
+
+### Fixed
+
+- Minecraft 1.20 to 1.21.4: a saved-data store whose codec encodes to a list or a single value (not a compound)
+  could not be saved, so every autosave failed for it (seen with NeroCompanion's incubator store). Such stores
+  are now written under a `nerolandcore:value` entry and read back from it; compound stores are unchanged.
+- Item highlights no longer crash a screen when another mod's inventory slot throws while being read; the
+  highlight for that slot is skipped.
+
 ## [1.28.0] - 2026-12-05
 
 ### Added
