@@ -8,6 +8,17 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.29.1] - 2026-12-07
+
+### Fixed
+
+- Crash reporting could crash the game. When another mod logged an error whose exception chain loops back on
+  itself (an exception suppressed by its own cause), Core's log listener followed the loop until the stack
+  overflowed, and the logging call that should only have reported the error threw instead (seen with Flywheel's
+  shader warm-up on Fabric 26.3). The listener now walks each chain once, stops after 64 exceptions, and never lets
+  a failure of its own reach the code that was logging.
+- The check that skips other mods' mixin failures stops after 32 causes, so a looping cause chain cannot hang it.
+
 ## [1.29.0] - 2026-12-06
 
 ### Added
