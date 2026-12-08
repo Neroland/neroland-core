@@ -8,6 +8,18 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.30.0] - 2026-12-08
+
+### Added
+
+- Minecraft 26.4 on NeoForge (26.4.0.0-beta) and Fabric (Fabric API 0.169.2+26.4). Forge has no 26.4 release yet,
+  so there is no Forge 26.4 jar; the Forge 26.3 jar stays limited to 26.3.
+
+### Changed
+
+- Build: the Neroland convention plugins 0.3.0 (ModDevGradle 2.0.150, Fabric Loom 1.19.7, ForgeGradle 7.0.41).
+- Dependencies: Forge 26.2-65.1.7 and 26.3-66.1.11.
+
 ## [1.29.0] - 2026-12-06
 
 ### Added

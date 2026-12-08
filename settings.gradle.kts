@@ -27,10 +27,11 @@ pluginManagement {
     }
 }
 
-// The Stonecutter version tree (:<loader>:<mc> for every mc_versions entry; NeoForge from 1.20.2, Forge without
-// 1.20.5), foojay, and the plugin versions every node uses all come from za.co.neroland.settings.
+// The Stonecutter version tree (:<loader>:<mc> for every mc_versions entry; NeoForge and Forge only where
+// neo_version_<mc> / forge_version_<mc> is pinned, so NeoForge from 1.20.2 and Forge without
+// 1.20.5 or 26.4), foojay, and the plugin versions every node uses all come from za.co.neroland.settings.
 plugins {
-    id("za.co.neroland.settings") version "0.2.0"
+    id("za.co.neroland.settings") version "0.3.0"
 }
 
 rootProject.name = "nerolandcore"
