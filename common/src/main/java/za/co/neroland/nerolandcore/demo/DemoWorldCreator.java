@@ -122,8 +122,14 @@ public final class DemoWorldCreator {
             if (child instanceof Button button
                     && button.getMessage().getContents() instanceof TranslatableContents key
                     && "selectWorld.create".equals(key.getKey())) {
-                button.onPress(new KeyEvent(KEY_ENTER, 0, 0));
-                return true;
+*///?}
+                //? if >=26.4 {
+                /*button.onPress(new KeyEvent(KEY_ENTER, 0, 0, false));
+                *///?} else if >=26.3 {
+                /*button.onPress(new KeyEvent(KEY_ENTER, 0, 0));
+                *///?}
+//? if >=26.3 {
+/*                return true;
             }
         }
         return false;

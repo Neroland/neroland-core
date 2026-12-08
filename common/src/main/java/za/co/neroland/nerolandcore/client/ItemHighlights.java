@@ -66,6 +66,11 @@ public final class ItemHighlights {
      * the slot edge — and fade towards the top (bottom edge strongest).
      */
     public static void extractSlotHighlight(GuiGraphicsExtractor graphics, Slot slot) {
+        extractSlotHighlight(graphics, slot, slot.x, slot.y);
+    }
+
+    /** As {@link #extractSlotHighlight(GuiGraphicsExtractor, Slot)}, with the item's top-left corner given. */
+    public static void extractSlotHighlight(GuiGraphicsExtractor graphics, Slot slot, int x, int y) {
         ItemStack stack;
         try {
             stack = slot.getItem();
@@ -89,8 +94,6 @@ public final class ItemHighlights {
         int alphaTop = alphaBottom / 2;
         int thickness = CoreConfig.ITEM_HIGHLIGHT_THICKNESS.get();
 
-        int x = slot.x;
-        int y = slot.y;
         for (int i = 0; i < thickness; i++) {
             float fade = (thickness - i) / (float) thickness;
             int aTop = Math.round(alphaTop * fade);

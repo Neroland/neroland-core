@@ -14,6 +14,9 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 - Minecraft 26.4 on NeoForge (26.4.0.0-beta) and Fabric (Fabric API 0.169.2+26.4). Forge has no 26.4 release yet,
   so there is no Forge 26.4 jar; the Forge 26.3 jar stays limited to 26.3.
+- The 26.4 jars follow Minecraft 26.4's changes: block sounds use the new sound sets, menu slots declare their
+  section, the Trash Can and Ore Reclaimer screens register through the new menu-screen registry, the shared HUD
+  notification stack uses the new layer callback, and the item-highlight border is drawn by each slot widget.
 
 ### Changed
 

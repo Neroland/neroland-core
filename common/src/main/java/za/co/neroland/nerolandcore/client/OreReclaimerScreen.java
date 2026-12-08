@@ -35,7 +35,10 @@ public class OreReclaimerScreen extends AbstractContainerScreen<OreReclaimerMenu
         super(menu, playerInventory, title);
     }
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractContents(GuiGraphicsExtractor g) {
+    *///?} else if >=26.1 {
     @Override
     public void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
     //?} else {
@@ -78,7 +81,9 @@ public class OreReclaimerScreen extends AbstractContainerScreen<OreReclaimerMenu
                 || this.menu.state() == OreReclaimerBlockEntity.STATE_IDLE ? TEXT : WARN;
         g.text(this.font, status, x + (w - this.font.width(status)) / 2, y + STATUS_Y, color, false);
 
-        //? if >=26.1 {
+        //? if >=26.4 {
+        /*super.extractContents(g);
+        *///?} else if >=26.1 {
         super.extractContents(g, mouseX, mouseY, partialTick);
         //?}
     }

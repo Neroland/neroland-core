@@ -28,7 +28,10 @@ public class TrashCanScreen extends AbstractContainerScreen<TrashCanMenu> {
         super(menu, playerInventory, title);
     }
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractContents(GuiGraphicsExtractor extractor) {
+    *///?} else if >=26.1 {
     @Override
     public void extractContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
     //?} else {
@@ -62,7 +65,9 @@ public class TrashCanScreen extends AbstractContainerScreen<TrashCanMenu> {
             extractor.fill(sx, sy, sx + 16, sy + 16, CELL_FILL);
         }
 
-        //? if >=26.1 {
+        //? if >=26.4 {
+        /*super.extractContents(extractor);
+        *///?} else if >=26.1 {
         super.extractContents(extractor, mouseX, mouseY, partialTick);
         //?}
     }

@@ -100,9 +100,16 @@ public final class DemoPickerScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+*///?}
+    //? if >=26.4 {
+    /*public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+    *///?} else if >=26.3 {
+    /*public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
         super.extractRenderState(graphics, mouseX, mouseY, a);
-        graphics.centeredText(this.font, this.title, this.width / 2, 14, 0xFFFFFFFF);
+    *///?}
+//? if >=26.3 {
+/*        graphics.centeredText(this.font, this.title, this.width / 2, 14, 0xFFFFFFFF);
         graphics.centeredText(this.font, Component.translatable("demo.nerolandcore.picker.subtitle"),
                 this.width / 2, 30, 0xFFA8A8A8);
         if (this.modules.isEmpty()) {
