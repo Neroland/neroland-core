@@ -21,7 +21,11 @@ import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 //?}
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+//? if >=26.4 {
+/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
+*///?} else {
 import net.minecraft.world.level.block.SoundType;
+//?}
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -53,82 +57,186 @@ public final class CoreOres {
 
     // --- Nerospace: Overworld and Greenxertz -----------------------------------------------------------
     public static final RegistryEntry<NeroOreBlock> NEROSIUM_ORE = ore("nerosium_ore", "nerospace",
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.STONE).strength(3.0F, 3.0F).sound(BlockSoundSets.STONE));
+            *///?} else {
             p -> p.mapColor(MapColor.STONE).strength(3.0F, 3.0F).sound(SoundType.STONE));
+            //?}
     public static final RegistryEntry<NeroOreBlock> DEEPSLATE_NEROSIUM_ORE = ore("deepslate_nerosium_ore", "nerospace",
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.DEEPSLATE).strength(4.5F, 3.0F).sound(BlockSoundSets.DEEPSLATE));
+            *///?} else {
             p -> p.mapColor(MapColor.DEEPSLATE).strength(4.5F, 3.0F).sound(SoundType.DEEPSLATE));
+            //?}
     public static final RegistryEntry<Block> RAW_NEROSIUM_BLOCK = block("raw_nerosium_block", "nerospace", Block::new,
             p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(5.0F, 6.0F).requiresCorrectToolForDrops()
+                    //? if >=26.4 {
+                    /*.sound(BlockSoundSets.METAL));
+                    *///?} else {
                     .sound(SoundType.METAL));
+                    //?}
     public static final RegistryEntry<NeroOreBlock> NEROSTEEL_ORE = ore("nerosteel_ore", "nerospace",
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.STONE).strength(3.0F, 3.0F).sound(BlockSoundSets.STONE));
+            *///?} else {
             p -> p.mapColor(MapColor.STONE).strength(3.0F, 3.0F).sound(SoundType.STONE));
+            //?}
     public static final RegistryEntry<NeroOreBlock> XERTZ_QUARTZ_ORE = ore("xertz_quartz_ore", "nerospace",
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.STONE).strength(3.0F, 3.0F).sound(BlockSoundSets.NETHER_ORE));
+            *///?} else {
             p -> p.mapColor(MapColor.STONE).strength(3.0F, 3.0F).sound(SoundType.NETHER_ORE));
+            //?}
     public static final RegistryEntry<DrippingOreBlock> AMBER_SAP_ORE = block("amber_sap_ore", "nerospace",
             DrippingOreBlock::new, p -> p.mapColor(MapColor.COLOR_ORANGE).strength(2.5F, 2.5F)
+                    //? if >=26.4 {
+                    /*.requiresCorrectToolForDrops().sound(BlockSoundSets.WOOD));
+                    *///?} else {
                     .requiresCorrectToolForDrops().sound(SoundType.WOOD));
+                    //?}
 
     // --- Nerospace: Luna ---------------------------------------------------------------------------------
     public static final RegistryEntry<NeroOreBlock> ILMENITE_ORE = ore("ilmenite_ore", "nerospace",
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.STONE).strength(3.0F, 3.0F).sound(BlockSoundSets.STONE));
+            *///?} else {
             p -> p.mapColor(MapColor.STONE).strength(3.0F, 3.0F).sound(SoundType.STONE));
+            //?}
     public static final RegistryEntry<NeroOreBlock> CHEESE_ORE = ore("cheese_ore", "nerospace",
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.STONE).strength(3.0F, 3.0F).sound(BlockSoundSets.STONE));
+            *///?} else {
             p -> p.mapColor(MapColor.STONE).strength(3.0F, 3.0F).sound(SoundType.STONE));
+            //?}
 
     // --- Nerospace: Mars ---------------------------------------------------------------------------------
     public static final RegistryEntry<NeroOreBlock> HEMATITE_ORE = ore("hematite_ore", "nerospace",
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.TERRACOTTA_RED).strength(3.0F, 3.0F).sound(BlockSoundSets.STONE));
+            *///?} else {
             p -> p.mapColor(MapColor.TERRACOTTA_RED).strength(3.0F, 3.0F).sound(SoundType.STONE));
+            //?}
 
     // --- Nerospace: Cindara, Glacira, Nyxara --------------------------------------------------------------
     public static final RegistryEntry<NeroOreBlock> CINDRITE_ORE = ore("cindrite_ore", "nerospace",
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.COLOR_BLACK).strength(3.5F, 3.0F).sound(BlockSoundSets.STONE));
+            *///?} else {
             p -> p.mapColor(MapColor.COLOR_BLACK).strength(3.5F, 3.0F).sound(SoundType.STONE));
+            //?}
     public static final RegistryEntry<NeroOreBlock> GLACITE_ORE = ore("glacite_ore", "nerospace",
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.ICE).strength(3.5F, 3.0F).sound(BlockSoundSets.STONE));
+            *///?} else {
             p -> p.mapColor(MapColor.ICE).strength(3.5F, 3.0F).sound(SoundType.STONE));
+            //?}
     public static final RegistryEntry<NeroOreBlock> VOIDGLASS_ORE = ore("voidglass_ore", "nerospace",
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.COLOR_PURPLE).strength(3.5F, 3.5F).sound(BlockSoundSets.STONE).lightLevel(s -> 1));
+            *///?} else {
             p -> p.mapColor(MapColor.COLOR_PURPLE).strength(3.5F, 3.5F).sound(SoundType.STONE).lightLevel(s -> 1));
+            //?}
 
     // --- Nerospace: Europa -------------------------------------------------------------------------------
     public static final RegistryEntry<NeroOreBlock> BRINE_SALT_ORE = ore("brine_salt_ore", "nerospace",
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.LAPIS).strength(3.0F, 3.0F).sound(BlockSoundSets.GLASS));
+            *///?} else {
             p -> p.mapColor(MapColor.LAPIS).strength(3.0F, 3.0F).sound(SoundType.GLASS));
+            //?}
     public static final RegistryEntry<NeroOreBlock> VENT_SULFIDE_ORE = ore("vent_sulfide_ore", "nerospace",
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.COLOR_BLACK).strength(3.5F, 3.5F).sound(BlockSoundSets.BASALT));
+            *///?} else {
             p -> p.mapColor(MapColor.COLOR_BLACK).strength(3.5F, 3.5F).sound(SoundType.BASALT));
+            //?}
     public static final RegistryEntry<NeroOreBlock> EUROPIUM_ORE = ore("europium_ore", "nerospace",
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.COLOR_BLACK).strength(3.0F, 3.0F).sound(BlockSoundSets.BASALT).lightLevel(s -> 2));
+            *///?} else {
             p -> p.mapColor(MapColor.COLOR_BLACK).strength(3.0F, 3.0F).sound(SoundType.BASALT).lightLevel(s -> 2));
+            //?}
 
     // --- NeroEvents: meteor craters ----------------------------------------------------------------------
     public static final RegistryEntry<NeroOreBlock> EMBEDDED_METEOR_ORE = ore("embedded_meteor_ore", "neroevents",
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.COLOR_BLACK).strength(3.0F, 6.0F).sound(BlockSoundSets.BASALT));
+            *///?} else {
             p -> p.mapColor(MapColor.COLOR_BLACK).strength(3.0F, 6.0F).sound(SoundType.BASALT));
+            //?}
 
     // --- Nerospace: Titan (since 1.26.0) ----------------------------------------------------------------
     public static final RegistryEntry<NeroOreBlock> CLATHRATE_ORE = ore("clathrate_ore", "nerospace",
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.ICE).strength(3.0F, 3.0F).sound(BlockSoundSets.GLASS));
+            *///?} else {
             p -> p.mapColor(MapColor.ICE).strength(3.0F, 3.0F).sound(SoundType.GLASS));
+            //?}
 
     // --- Nerospace: the solar system (since 1.29.0) ------------------------------------------------------
     /** Cinnabar Ore: Mercury's ore. */
     public static final RegistryEntry<NeroOreBlock> CINNABAR_ORE = ore("cinnabar_ore", "nerospace",
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.COLOR_RED).strength(3.0F, 3.0F).sound(BlockSoundSets.STONE));
+            *///?} else {
             p -> p.mapColor(MapColor.COLOR_RED).strength(3.0F, 3.0F).sound(SoundType.STONE));
+            //?}
     /** Tesserite Ore: Venus's ore. */
     public static final RegistryEntry<NeroOreBlock> TESSERITE_ORE = ore("tesserite_ore", "nerospace",
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 3.0F).sound(BlockSoundSets.STONE));
+            *///?} else {
             p -> p.mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 3.0F).sound(SoundType.STONE));
+            //?}
     /** Jovium Ore: Jupiter's ore. */
     public static final RegistryEntry<NeroOreBlock> JOVIUM_ORE = ore("jovium_ore", "nerospace",
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.TERRACOTTA_ORANGE).strength(3.0F, 3.0F).sound(BlockSoundSets.STONE));
+            *///?} else {
             p -> p.mapColor(MapColor.TERRACOTTA_ORANGE).strength(3.0F, 3.0F).sound(SoundType.STONE));
+            //?}
     /** Cronium Ore: Saturn's ore. */
     public static final RegistryEntry<NeroOreBlock> CRONIUM_ORE = ore("cronium_ore", "nerospace",
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.TERRACOTTA_YELLOW).strength(3.0F, 3.0F).sound(BlockSoundSets.STONE));
+            *///?} else {
             p -> p.mapColor(MapColor.TERRACOTTA_YELLOW).strength(3.0F, 3.0F).sound(SoundType.STONE));
+            //?}
     /** Caelite Ore: Uranus's ore. */
     public static final RegistryEntry<NeroOreBlock> CAELITE_ORE = ore("caelite_ore", "nerospace",
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.COLOR_CYAN).strength(3.0F, 3.0F).sound(BlockSoundSets.STONE));
+            *///?} else {
             p -> p.mapColor(MapColor.COLOR_CYAN).strength(3.0F, 3.0F).sound(SoundType.STONE));
+            //?}
     /** Abyssite Ore: Neptune's ore. */
     public static final RegistryEntry<NeroOreBlock> ABYSSITE_ORE = ore("abyssite_ore", "nerospace",
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.COLOR_BLUE).strength(3.0F, 3.0F).sound(BlockSoundSets.STONE));
+            *///?} else {
             p -> p.mapColor(MapColor.COLOR_BLUE).strength(3.0F, 3.0F).sound(SoundType.STONE));
+            //?}
     /** Charonite Ore: Pluto's ore. */
     public static final RegistryEntry<NeroOreBlock> CHARONITE_ORE = ore("charonite_ore", "nerospace",
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.COLOR_PURPLE).strength(3.0F, 3.0F).sound(BlockSoundSets.STONE));
+            *///?} else {
             p -> p.mapColor(MapColor.COLOR_PURPLE).strength(3.0F, 3.0F).sound(SoundType.STONE));
+            //?}
     /** Ganymedite Ore: Ganymede's ore. */
     public static final RegistryEntry<NeroOreBlock> GANYMEDITE_ORE = ore("ganymedite_ore", "nerospace",
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.COLOR_GRAY).strength(3.0F, 3.0F).sound(BlockSoundSets.STONE));
+            *///?} else {
             p -> p.mapColor(MapColor.COLOR_GRAY).strength(3.0F, 3.0F).sound(SoundType.STONE));
+            //?}
     /** Callistite Ore: Callisto's ore. */
     public static final RegistryEntry<NeroOreBlock> CALLISTITE_ORE = ore("callistite_ore", "nerospace",
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.COLOR_BROWN).strength(3.0F, 3.0F).sound(BlockSoundSets.STONE));
+            *///?} else {
             p -> p.mapColor(MapColor.COLOR_BROWN).strength(3.0F, 3.0F).sound(SoundType.STONE));
+            //?}
 
     // --- Block items (creative order follows the blocks above) ------------------------------------------
     public static final RegistryEntry<BlockItem> NEROSIUM_ORE_ITEM = blockItem("nerosium_ore", NEROSIUM_ORE);

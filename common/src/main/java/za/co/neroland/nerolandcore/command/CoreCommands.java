@@ -53,7 +53,12 @@ public final class CoreCommands {
     /** Requirement for the operator-only subcommands (permission level 2, "gamemasters"). */
     private static Predicate<CommandSourceStack> gamemasters() {
         //? if >=1.21.6 {
+        //? if >=26.4 {
+        /*return Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
+                net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER));
+        *///?} else {
         return Commands.hasPermission(Commands.LEVEL_GAMEMASTERS);
+        //?}
         //?} else {
         /*return source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS);
         *///?}
