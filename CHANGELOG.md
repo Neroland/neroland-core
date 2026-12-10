@@ -8,9 +8,20 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.32.0] - 2026-12-10
+
+### Added
+
+- `command/CommandArguments`: text, number and true/false command arguments (`word`, `string`, `greedyString`,
+  `integer`, `longArg`, `doubleArg`, `floatArg`, `bool`) that load on every Minecraft line. Minecraft 26.4 accepts
+  only its own argument types, so a raw Brigadier `StringArgumentType`, `IntegerArgumentType` and so on stops world
+  creation there; these return Minecraft's own types on 26.4 and Brigadier's before. Read the values back with
+  Brigadier's getters, as before.
+
 ### Changed
 
 - Release workflow: Maven uploads to GitHub Packages now retry on a transient server error (5xx) as they do on a rate limit.
+- Core's own `/neroland` commands use `CommandArguments`.
 
 ## [1.31.1] - 2026-12-10
 

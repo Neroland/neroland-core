@@ -22,6 +22,7 @@ Every system is reached through a small facade; per-loader wiring is Core's job.
 | ------------ | --- | ---- | ------------- |
 | Require a material by tag | `c:ingots/<m>` / `neroland:materials/<m>` | [Tags & Datapacks](Tags-and-Datapacks.md) | [TAGS-AND-DATAPACKS](../docs/TAGS-AND-DATAPACKS.md) |
 | Register your own config | `ConfigManager.register(schema)` | [Configuration](Configuration.md) | [CONFIG](../docs/CONFIG.md) |
+| Add a text, number or true/false command argument that works on 26.4 | `CommandArguments.word()` / `integer(min, max)` / `bool()` …, read back with Brigadier's getters | — | — |
 | Gate content on progress | `ProgressionGates.isOpen(player, gate)` | [Progression Gates](Progression-Gates.md) | [PROGRESSION](../docs/PROGRESSION.md) |
 | Read/move money | `CurrencyApi` | [Economy & Reputation](Economy-and-Reputation.md) | [ECONOMY-REPUTATION](../docs/ECONOMY-REPUTATION.md) |
 | Adjust faction standing | `ReputationApi` | [Economy & Reputation](Economy-and-Reputation.md) | [ECONOMY-REPUTATION](../docs/ECONOMY-REPUTATION.md) |
