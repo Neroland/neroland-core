@@ -59,7 +59,8 @@ public final class ForgeNetwork implements NetworkPlatform {
 
     @Override
     public void sendToPlayer(ServerPlayer player, CustomPacketPayload payload) {
-        if (channel != null) {
+        // A fake player with no connection is skipped; Core's common send path also catches any failure.
+        if (channel != null && player.connection != null) {
             channel.send(payload, PacketDistributor.PLAYER.with(player));
         }
     }

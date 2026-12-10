@@ -50,6 +50,12 @@ public final class NeoForgeNetwork implements NetworkPlatform {
 
     @Override
     public void sendToPlayer(ServerPlayer player, CustomPacketPayload payload) {
+        // Fake players (AI companions and the like) can sit in the player list with no Netty channel;
+        // NeoForge's channel lookup throws for them, so skip any player without a live connection.
+        if (player.connection == null || player.connection.getConnection() == null
+                || !player.connection.getConnection().isConnected()) {
+            return;
+        }
         if (NetworkRegistry.hasChannel(player.connection, payload.type().id())) {
             PacketDistributor.sendToPlayer(player, payload);
         }

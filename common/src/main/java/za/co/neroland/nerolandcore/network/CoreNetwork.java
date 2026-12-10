@@ -95,12 +95,12 @@ public final class CoreNetwork {
 
     /** Push the current server-authoritative config snapshot to one player. */
     public static void sendConfigTo(ServerPlayer player) {
-        Services.NETWORK.sendToPlayer(player, ConfigSyncPayload.of(ConfigManager.serverAuthoritativeSnapshot()));
+        PlayerSends.send(player, ConfigSyncPayload.of(ConfigManager.serverAuthoritativeSnapshot()));
     }
 
     /** Push the current snapshot to every online player (call after a reload). */
     public static void syncAll(MinecraftServer server) {
         ConfigSyncPayload payload = ConfigSyncPayload.of(ConfigManager.serverAuthoritativeSnapshot());
-        server.getPlayerList().getPlayers().forEach(player -> Services.NETWORK.sendToPlayer(player, payload));
+        PlayerSends.forEach(server.getPlayerList().getPlayers(), player -> PlayerSends.send(player, payload));
     }
 }

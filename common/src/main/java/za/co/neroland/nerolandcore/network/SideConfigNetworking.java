@@ -7,7 +7,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-import za.co.neroland.nerolandcore.platform.Services;
 import za.co.neroland.nerolandcore.sideconfig.Channel;
 import za.co.neroland.nerolandcore.sideconfig.ClientSideConfig;
 import za.co.neroland.nerolandcore.sideconfig.RelativeFace;
@@ -96,7 +95,7 @@ public final class SideConfigNetworking {
 
     /** Push an authoritative snapshot of one machine's config to a player. */
     public static void syncTo(ServerPlayer player, BlockPos pos, Map<Channel, Integer> packed) {
-        Services.NETWORK.sendToPlayer(player, new SideConfigSyncPayload(pos, packed));
+        PlayerSends.send(player, new SideConfigSyncPayload(pos, packed));
     }
 
     private static Channel boundedChannel(int ordinal) {

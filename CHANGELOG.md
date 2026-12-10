@@ -8,6 +8,18 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.31.1] - 2026-12-10
+
+### Fixed
+
+- Minecraft 26.4: loading a world crashed on Fabric, because the `/neroland gate` and `/neroland data` commands
+  used a text argument that Minecraft 26.4 no longer accepts. They now use Minecraft's own text argument, and the
+  commands work as before.
+- A progression gate opening or closing could crash the server when a fake player from another mod (such as an AI
+  companion) was in the player list, because Core tried to send that player the updated gates over a connection it
+  does not have (seen on NeoForge 26.3). Core now skips any player it cannot send to: the gate change is still
+  saved and every real player still gets the update. Config and material-milestone updates are sent the same way.
+
 ## [1.31.0] - 2026-12-10
 
 ### Added
