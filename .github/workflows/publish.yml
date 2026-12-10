@@ -374,13 +374,14 @@ jobs:
                 next_upload=$((SECONDS + 2))
                 break
               fi
-              if ! grep -Eiq 'status( code)?[[:space:]:=]+429|429[[:space:]:-]+too many requests' "$deploy_log" ||
+              # Retry rate limits (429) and GitHub Packages' transient server errors (5xx).
+              if ! grep -Eiq 'status( code)?[[:space:]:=]+(429|5[0-9][0-9])|429[[:space:]:-]+too many requests' "$deploy_log" ||
                   (( attempt == attempts )); then
                 echo "::error::GitHub Packages deployment failed for $artifact $VERSION (attempt $attempt/$attempts)"
                 exit 1
               fi
               delay=$((60 << (attempt - 1)))
-              echo "::warning::GitHub Packages rate limited $artifact $VERSION (HTTP 429). Retrying in $delay seconds."
+              echo "::warning::GitHub Packages refused $artifact $VERSION for now (429 or 5xx). Retrying in $delay seconds."
               sleep "$delay"
             done
           done <<< "$cells"
