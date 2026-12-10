@@ -8,6 +8,10 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+### Changed
+
+- Store page: the NeroLink app is out of beta, so the description now links to the app instead of the beta sign-up.
+
 ## [1.32.0] - 2026-12-10
 
 ### Added
