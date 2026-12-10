@@ -8,6 +8,10 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+### Changed
+
+- Release workflow: Maven uploads to GitHub Packages now retry on a transient server error (5xx) as they do on a rate limit.
+
 ## [1.31.1] - 2026-12-10
 
 ### Fixed
