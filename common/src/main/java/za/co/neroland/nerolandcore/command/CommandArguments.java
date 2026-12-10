@@ -132,6 +132,21 @@ public final class CommandArguments {
 
     //? if >=26.4 {
     /*@SuppressWarnings({"unchecked", "rawtypes"})
+    public static void adaptTree(com.mojang.brigadier.CommandDispatcher<CommandSourceStack> dispatcher) {
+        java.util.function.Predicate<CommandSourceStack> defaultRequirement = net.minecraft.commands.Commands.literal("_").getRequirement();
+        java.util.function.Predicate<CommandSourceStack> alwaysPass =
+                (java.util.function.Predicate) net.minecraft.server.permissions.PermissionProviderCheck.ALWAYS_PASS;
+        CommandTreeAdapter.adapt(dispatcher.getRoot(), CommandTreeAdapter.<CommandSourceStack>rules(
+                requirement -> requirement == defaultRequirement
+                        || requirement instanceof net.minecraft.server.permissions.PermissionProviderCheck,
+                alwaysPass,
+                provider -> provider instanceof net.minecraft.commands.suggestions.CustomSuggestion.BrigadierWrapper
+                        ? provider : suggest(provider)));
+    }
+    *///?}
+
+    //? if >=26.4 {
+    /*@SuppressWarnings({"unchecked", "rawtypes"})
     static com.mojang.brigadier.context.CommandContext<CommandSourceStack> withSourceStack(
             net.minecraft.server.MinecraftServer server, com.mojang.brigadier.context.CommandContext<?> context) {
         Object source = context.getSource();

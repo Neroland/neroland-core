@@ -4,6 +4,7 @@
   "package": "za.co.neroland.nerolandcore.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "CommandsMixin",
     "MappedRegistryLegacyAliasMixin"
   ],
   "client": [
