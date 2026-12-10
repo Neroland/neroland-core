@@ -32,6 +32,8 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 ### Changed
 
 - Release workflow: Maven uploads to GitHub Packages now retry on a transient server error (5xx) as they do on a rate limit.
+- Release workflow: a Maven upload that GitHub Packages left half done (the jar stored, the POM refused with 409) now
+  finishes on the next try by uploading the POM alone, instead of stopping the release.
 - Core's own `/neroland` commands use `CommandArguments`.
 
 ## [1.31.1] - 2026-12-10
