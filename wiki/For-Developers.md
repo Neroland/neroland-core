@@ -22,6 +22,9 @@ Every system is reached through a small facade; per-loader wiring is Core's job.
 | ------------ | --- | ---- | ------------- |
 | Require a material by tag | `c:ingots/<m>` / `neroland:materials/<m>` | [Tags & Datapacks](Tags-and-Datapacks.md) | [TAGS-AND-DATAPACKS](../docs/TAGS-AND-DATAPACKS.md) |
 | Register your own config | `ConfigManager.register(schema)` | [Configuration](Configuration.md) | [CONFIG](../docs/CONFIG.md) |
+| Add a text, number or true/false command argument that works on 26.4 | `CommandArguments.word()` / `integer(min, max)` / `bool()` …, read back with Brigadier's getters | — | — |
+| Add custom tab completion that works on 26.4 | `.suggests(CommandArguments.suggest((context, builder) -> ...))` | — | — |
+| Gate a command on something other than a permission on 26.4 | Keep `.requires(...)`: on 26.4 Core moves the check into the command (it still refuses, but shows in tab completion); prefer `Commands.hasPermission(...)` where a permission fits | — | — |
 | Gate content on progress | `ProgressionGates.isOpen(player, gate)` | [Progression Gates](Progression-Gates.md) | [PROGRESSION](../docs/PROGRESSION.md) |
 | Read/move money | `CurrencyApi` | [Economy & Reputation](Economy-and-Reputation.md) | [ECONOMY-REPUTATION](../docs/ECONOMY-REPUTATION.md) |
 | Adjust faction standing | `ReputationApi` | [Economy & Reputation](Economy-and-Reputation.md) | [ECONOMY-REPUTATION](../docs/ECONOMY-REPUTATION.md) |
