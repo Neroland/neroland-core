@@ -8,7 +8,7 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
-## [1.30.2] - 2026-12-10
+## [1.31.1] - 2026-12-10
 
 ### Fixed
 
@@ -20,9 +20,17 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
   does not have (seen on NeoForge 26.3). Core now skips any player it cannot send to: the gate change is still
   saved and every real player still gets the update. Config and material-milestone updates are sent the same way.
 
-### Dependencies
+## [1.31.0] - 2026-12-10
 
-- NeoForge 26.4.0.4-beta and Fabric API 0.169.3+26.4.
+### Added
+
+- Minecraft 26.4 on Forge (Forge 26.4-67.0.0), so Core now ships for 26.4 on all three loaders.
+
+### Changed
+
+- On Forge 26.4 the Trash Can and Ore Reclaimer screens are added to Minecraft's menu screen registry directly,
+  because Forge 26.4 does not offer a register event for the new client registries yet.
+- Dependencies: NeoForge 26.4.0.4-beta, Fabric API 0.169.3+26.4.
 
 ## [1.30.1] - 2026-12-08
 
