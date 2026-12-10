@@ -70,8 +70,13 @@ public final class ForgeClientSetup {
 
     private static void registerScreens() {
         try {
+            //? if >=26.4 {
+            /*screen(ModMenuTypes.TRASH_CAN.get(), TrashCanScreen::new);
+            screen(ModMenuTypes.ORE_RECLAIMER.get(), za.co.neroland.nerolandcore.client.OreReclaimerScreen::new);
+            *///?} else {
             MenuScreens.register(ModMenuTypes.TRASH_CAN.get(), TrashCanScreen::new);
             MenuScreens.register(ModMenuTypes.ORE_RECLAIMER.get(), za.co.neroland.nerolandcore.client.OreReclaimerScreen::new);
+            //?}
         } catch (NoClassDefFoundError | ExceptionInInitializerError brokenMenuScreens) {
             // MC-NEROLAND-CORE-8: vanilla's MenuScreens failed its static initialiser before we got here,
             // because another mod's mixin into a screen class it loads crashed (MixinTransformerError). The JVM
@@ -85,4 +90,27 @@ public final class ForgeClientSetup {
                     brokenMenuScreens);
         }
     }
+
+    //? if >=26.4 {
+    /*// 26.4 keeps menu screens in a client registry. Forge 26.4 freezes the client registries before mods load and
+    // fires no register event for them, so the registry is opened just long enough to add Core's two screens.
+    private static <M extends net.minecraft.world.inventory.AbstractContainerMenu,
+            U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>>
+            void screen(net.minecraft.world.inventory.MenuType<? extends M> type, MenuScreens.ScreenConstructor<M, U> ctor) {
+        registerClient(net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
+                net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), ctor);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <T> void registerClient(net.minecraft.core.Registry<T> registry,
+            net.minecraft.resources.Identifier id, T value) {
+        net.minecraft.core.MappedRegistry<T> mapped = (net.minecraft.core.MappedRegistry<T>) registry;
+        mapped.unfreeze();
+        try {
+            net.minecraft.core.Registry.register(mapped, id, value);
+        } finally {
+            mapped.freeze();
+        }
+    }
+    *///?}
 }

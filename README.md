@@ -10,7 +10,7 @@ testing is the recommended next step before tagging a release.
 
 ## Build targets
 
-- **Minecraft:** 1.20 through 26.4 (Forge: no 1.20.5, and no 26.4 until Forge releases it)
+- **Minecraft:** 1.20 through 26.4 (Forge: no 1.20.5)
 - **Loaders:** NeoForge, MinecraftForge/Forge, Fabric (the "9 cells")
 - **Java:** 25
 - **Minecraft 1.20–1.20.6:** Fabric covers every release in this range. Forge covers 1.20–1.20.4
