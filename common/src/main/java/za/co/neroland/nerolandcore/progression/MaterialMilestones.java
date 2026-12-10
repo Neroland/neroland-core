@@ -14,7 +14,7 @@ import net.minecraft.world.scores.Team;
 import org.jetbrains.annotations.Nullable;
 
 import za.co.neroland.nerolandcore.network.MaterialMilestoneSyncPayload;
-import za.co.neroland.nerolandcore.platform.Services;
+import za.co.neroland.nerolandcore.network.PlayerSends;
 import za.co.neroland.nerolandcore.progression.MaterialMilestoneEvents.Change;
 
 /** Public server-authoritative API for scoped, typed per-material milestones. */
@@ -72,11 +72,11 @@ public final class MaterialMilestones {
     }
 
     public static void syncTo(ServerPlayer player) {
-        Services.NETWORK.sendToPlayer(player, new MaterialMilestoneSyncPayload(resolved(player)));
+        PlayerSends.send(player, new MaterialMilestoneSyncPayload(resolved(player)));
     }
 
     public static void syncAll(MinecraftServer server) {
-        server.getPlayerList().getPlayers().forEach(MaterialMilestones::syncTo);
+        PlayerSends.forEach(server.getPlayerList().getPlayers(), MaterialMilestones::syncTo);
     }
 
     private static boolean set(ServerPlayer player, MaterialMilestone definition, Identifier material,

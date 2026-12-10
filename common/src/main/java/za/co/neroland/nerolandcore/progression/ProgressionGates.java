@@ -12,7 +12,7 @@ import net.minecraft.world.scores.Team;
 import org.jetbrains.annotations.Nullable;
 
 import za.co.neroland.nerolandcore.network.GateSyncPayload;
-import za.co.neroland.nerolandcore.platform.Services;
+import za.co.neroland.nerolandcore.network.PlayerSends;
 import za.co.neroland.nerolandcore.progression.GateEvents.GateChange;
 
 /**
@@ -224,12 +224,15 @@ public final class ProgressionGates {
 
     /** Push the receiving player's resolved gate set to their client (call on join + change). */
     public static void syncTo(ServerPlayer player) {
-        Services.NETWORK.sendToPlayer(player, new GateSyncPayload(resolvedOpenGates(player)));
+        PlayerSends.send(player, new GateSyncPayload(resolvedOpenGates(player)));
     }
 
-    /** Re-sync every online player (a gate change can affect server/team scopes broadly). */
+    /**
+     * Re-sync every online player (a gate change can affect server/team scopes broadly). A player whose sync
+     * fails (a fake player with no connection, say) is skipped; the gate change itself is already saved.
+     */
     public static void syncAll(MinecraftServer server) {
-        server.getPlayerList().getPlayers().forEach(ProgressionGates::syncTo);
+        PlayerSends.forEach(server.getPlayerList().getPlayers(), ProgressionGates::syncTo);
     }
 
     // --- helpers ------------------------------------------------------------

@@ -2,7 +2,7 @@ package za.co.neroland.nerolandcore.command;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 
 import net.minecraft.commands.CommandSourceStack;
@@ -64,6 +64,27 @@ public final class CoreCommands {
         *///?}
     }
 
+    /**
+     * A quotable string argument. Minecraft 26.4 accepts only its own serializable argument types, so a
+     * raw Brigadier {@code StringArgumentType} crashes the world load there; earlier lines keep Brigadier's.
+     */
+    private static ArgumentType<String> stringArgument() {
+        //? if >=26.4 {
+        /*return net.minecraft.commands.arguments.StringArgument.string();
+        *///?} else {
+        return com.mojang.brigadier.arguments.StringArgumentType.string();
+        //?}
+    }
+
+    /** Reads an argument built by {@link #stringArgument()}. */
+    private static String getString(CommandContext<CommandSourceStack> ctx, String name) {
+        //? if >=26.4 {
+        /*return net.minecraft.commands.arguments.StringArgument.getString(ctx, name);
+        *///?} else {
+        return com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, name);
+        //?}
+    }
+
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("neroland")
                 .then(Commands.literal("config")
@@ -91,11 +112,11 @@ public final class CoreCommands {
                                 }))
                         .then(Commands.literal("open")
                                 .requires(gamemasters())
-                                .then(Commands.argument("gate", StringArgumentType.string())
+                                .then(Commands.argument("gate", stringArgument())
                                         .executes(ctx -> setGate(ctx, true))))
                         .then(Commands.literal("close")
                                 .requires(gamemasters())
-                                .then(Commands.argument("gate", StringArgumentType.string())
+                                .then(Commands.argument("gate", stringArgument())
                                         .executes(ctx -> setGate(ctx, false)))))
                 .then(Commands.literal("data")
                         .then(Commands.literal("eraseme")
@@ -104,11 +125,11 @@ public final class CoreCommands {
                                 .executes(ctx -> exportSelf(ctx)))
                         .then(Commands.literal("export")
                                 .requires(gamemasters())
-                                .then(Commands.argument("uuid", StringArgumentType.string())
+                                .then(Commands.argument("uuid", stringArgument())
                                         .executes(ctx -> exportByUuid(ctx))))
                         .then(Commands.literal("erase")
                                 .requires(gamemasters())
-                                .then(Commands.argument("uuid", StringArgumentType.string())
+                                .then(Commands.argument("uuid", stringArgument())
                                         .executes(ctx -> eraseByUuid(ctx))))
                         .then(Commands.literal("purge-inactive")
                                 .requires(gamemasters())
@@ -183,7 +204,7 @@ public final class CoreCommands {
             ctx.getSource().sendFailure(Component.translatable("commands.nerolandcore.player_only"));
             return 0;
         }
-        Identifier gate = parseGateId(StringArgumentType.getString(ctx, "gate"));
+        Identifier gate = parseGateId(getString(ctx, "gate"));
         boolean changed = open ? ProgressionGates.open(player, gate) : ProgressionGates.close(player, gate);
         String gateKey = "commands.nerolandcore.gate." + (open ? "opened" : "closed") + (changed ? "" : ".unchanged");
         ctx.getSource().sendSuccess(() -> Component.translatable(gateKey, gate.toString()), true);
@@ -230,7 +251,7 @@ public final class CoreCommands {
         }
         UUID player;
         try {
-            player = UUID.fromString(StringArgumentType.getString(ctx, "uuid"));
+            player = UUID.fromString(getString(ctx, "uuid"));
         } catch (IllegalArgumentException e) {
             ctx.getSource().sendFailure(Component.translatable("commands.nerolandcore.data.invalid_uuid"));
             return 0;
@@ -269,7 +290,7 @@ public final class CoreCommands {
         MinecraftServer server = ctx.getSource().getServer();
         UUID player;
         try {
-            player = UUID.fromString(StringArgumentType.getString(ctx, "uuid"));
+            player = UUID.fromString(getString(ctx, "uuid"));
         } catch (IllegalArgumentException e) {
             ctx.getSource().sendFailure(Component.translatable("commands.nerolandcore.data.invalid_uuid"));
             return 0;

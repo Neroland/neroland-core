@@ -53,6 +53,10 @@ public final class FabricNetwork implements NetworkPlatform {
 
     @Override
     public void sendToPlayer(ServerPlayer player, CustomPacketPayload payload) {
+        // A fake player with no connection is skipped; Core's common send path also catches any failure.
+        if (player.connection == null) {
+            return;
+        }
         ServerPlayNetworking.send(player, payload);
     }
 
