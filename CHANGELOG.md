@@ -17,6 +17,9 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
   only its own argument types, so a raw Brigadier `StringArgumentType`, `IntegerArgumentType` and so on stops world
   creation there; these return Minecraft's own types on 26.4 and Brigadier's before. Read the values back with
   Brigadier's getters, as before.
+- `CommandArguments.suggest(provider)`: custom tab completion that loads on every line. Minecraft 26.4 also rejects
+  a plain Brigadier `SuggestionProvider` in the command tree; on 26.4 this runs the provider on the server with the
+  asking player's command source, and before 26.4 it returns the provider unchanged.
 
 ### Changed
 

@@ -1,12 +1,16 @@
 package za.co.neroland.nerolandcore.command;
 
 import com.mojang.brigadier.arguments.ArgumentType;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
+
+import net.minecraft.commands.CommandSourceStack;
 
 /**
  * Plain command arguments (text, numbers, booleans) that load on every Minecraft line. Minecraft 26.4 accepts only its
  * own serializable argument types, and a raw Brigadier {@code StringArgumentType}, {@code IntegerArgumentType} and so on
  * crash the world load there; earlier lines keep Brigadier's. Values are read back with Brigadier's own getters
- * ({@code StringArgumentType.getString}, {@code IntegerArgumentType.getInteger}, ...), which work on both.
+ * ({@code StringArgumentType.getString}, {@code IntegerArgumentType.getInteger}, ...), which work on both. The same goes
+ * for custom tab completion: wrap every {@code .suggests(...)} provider in {@link #suggest}.
  */
 public final class CommandArguments {
 
@@ -111,4 +115,34 @@ public final class CommandArguments {
         return com.mojang.brigadier.arguments.BoolArgumentType.bool();
         //?}
     }
+    /**
+     * A custom tab-completion provider that loads on every line. Minecraft 26.4 rejects a plain Brigadier
+     * {@code SuggestionProvider} when it builds the command tree, and runs suggestions against a suggestion context
+     * instead of a {@code CommandSourceStack}; there the provider runs on the server with the asking player's
+     * command source. Earlier lines get the provider unchanged.
+     */
+    public static SuggestionProvider<CommandSourceStack> suggest(SuggestionProvider<CommandSourceStack> provider) {
+        //? if >=26.4 {
+        /*return net.minecraft.commands.suggestions.SuggestionProviders.serverOnly(
+                (server, context, builder) -> provider.getSuggestions(withSourceStack(server, context), builder));
+        *///?} else {
+        return provider;
+        //?}
+    }
+
+    //? if >=26.4 {
+    /*@SuppressWarnings({"unchecked", "rawtypes"})
+    static com.mojang.brigadier.context.CommandContext<CommandSourceStack> withSourceStack(
+            net.minecraft.server.MinecraftServer server, com.mojang.brigadier.context.CommandContext<?> context) {
+        Object source = context.getSource();
+        if (source instanceof CommandSourceStack) {
+            return (com.mojang.brigadier.context.CommandContext<CommandSourceStack>) context;
+        }
+        CommandSourceStack stack = source instanceof net.minecraft.commands.suggestions.SuggestionContext suggestion
+                && suggestion.entity() instanceof net.minecraft.server.level.ServerPlayer player
+                ? player.createCommandSourceStack()
+                : server.createCommandSourceStack();
+        return ((com.mojang.brigadier.context.CommandContext) context).copyFor(stack);
+    }
+    *///?}
 }

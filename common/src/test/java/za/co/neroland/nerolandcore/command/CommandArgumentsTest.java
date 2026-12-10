@@ -1,10 +1,14 @@
 package za.co.neroland.nerolandcore.command;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.mojang.brigadier.StringReader;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
+
+import net.minecraft.commands.CommandSourceStack;
 
 import org.junit.jupiter.api.Test;
 
@@ -33,5 +37,18 @@ class CommandArgumentsTest {
         assertThrows(CommandSyntaxException.class, () -> CommandArguments.longArg(5L).parse(new StringReader("4")));
         assertThrows(CommandSyntaxException.class, () -> CommandArguments.doubleArg(0.0, 1.0).parse(new StringReader("1.5")));
         assertThrows(CommandSyntaxException.class, () -> CommandArguments.bool().parse(new StringReader("maybe")));
+    }
+    @Test
+    void suggestionProvidersAreAcceptedByTheCommandTree() {
+        SuggestionProvider<CommandSourceStack> raw = (context, builder) -> builder.buildFuture();
+        SuggestionProvider<CommandSourceStack> wrapped = CommandArguments.suggest(raw);
+        //? if >=26.4 {
+        /*assertThrows(UnsupportedOperationException.class,
+                () -> net.minecraft.commands.suggestions.CustomSuggestion.castOrThrow(raw));
+        assertSame(net.minecraft.commands.suggestions.AskServer.INSTANCE,
+                net.minecraft.commands.suggestions.CustomSuggestion.castOrThrow(wrapped).suggestion().serializable());
+        *///?} else {
+        assertSame(raw, wrapped);
+        //?}
     }
 }
