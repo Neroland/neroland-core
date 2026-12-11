@@ -1,7 +1,7 @@
 package za.co.neroland.nerolandcore.demo;
 
 //? if >=26.3 {
-/*import java.util.List;
+import java.util.List;
 import java.util.Optional;
 
 import net.minecraft.client.Minecraft;
@@ -122,24 +122,24 @@ public final class DemoWorldCreator {
             if (child instanceof Button button
                     && button.getMessage().getContents() instanceof TranslatableContents key
                     && "selectWorld.create".equals(key.getKey())) {
-*///?}
+//?}
                 //? if >=26.4 {
-                /*button.onPress(new KeyEvent(KEY_ENTER, 0, 0, false));
-                *///?} else if >=26.3 {
+                button.onPress(new KeyEvent(KEY_ENTER, 0, 0, false));
+                //?} else if >=26.3 {
                 /*button.onPress(new KeyEvent(KEY_ENTER, 0, 0));
                 *///?}
 //? if >=26.3 {
-/*                return true;
+                return true;
             }
         }
         return false;
     }
 }
-*///?} else {
-// The Nero Mods Demo needs Minecraft 26.3 or newer; on older lines this class is an empty placeholder.
+//?} else {
+/*// The Nero Mods Demo needs Minecraft 26.3 or newer; on older lines this class is an empty placeholder.
 public final class DemoWorldCreator {
 
     private DemoWorldCreator() {
     }
 }
-//?}
+*///?}

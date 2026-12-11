@@ -43,12 +43,12 @@ class CommandArgumentsTest {
         SuggestionProvider<CommandSourceStack> raw = (context, builder) -> builder.buildFuture();
         SuggestionProvider<CommandSourceStack> wrapped = CommandArguments.suggest(raw);
         //? if >=26.4 {
-        /*assertThrows(UnsupportedOperationException.class,
+        assertThrows(UnsupportedOperationException.class,
                 () -> net.minecraft.commands.suggestions.CustomSuggestion.castOrThrow(raw));
         assertSame(net.minecraft.commands.suggestions.AskServer.INSTANCE,
                 net.minecraft.commands.suggestions.CustomSuggestion.castOrThrow(wrapped).suggestion().serializable());
-        *///?} else {
-        assertSame(raw, wrapped);
-        //?}
+        //?} else {
+        /*assertSame(raw, wrapped);
+        *///?}
     }
 }

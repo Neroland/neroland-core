@@ -20,28 +20,28 @@ public final class CommandArguments {
     /** One unquoted word. */
     public static ArgumentType<String> word() {
         //? if >=26.4 {
-        /*return net.minecraft.commands.arguments.StringArgument.word();
-        *///?} else {
-        return com.mojang.brigadier.arguments.StringArgumentType.word();
-        //?}
+        return net.minecraft.commands.arguments.StringArgument.word();
+        //?} else {
+        /*return com.mojang.brigadier.arguments.StringArgumentType.word();
+        *///?}
     }
 
     /** One word, or a quoted phrase. */
     public static ArgumentType<String> string() {
         //? if >=26.4 {
-        /*return net.minecraft.commands.arguments.StringArgument.string();
-        *///?} else {
-        return com.mojang.brigadier.arguments.StringArgumentType.string();
-        //?}
+        return net.minecraft.commands.arguments.StringArgument.string();
+        //?} else {
+        /*return com.mojang.brigadier.arguments.StringArgumentType.string();
+        *///?}
     }
 
     /** The rest of the command line. */
     public static ArgumentType<String> greedyString() {
         //? if >=26.4 {
-        /*return net.minecraft.commands.arguments.StringArgument.greedyString();
-        *///?} else {
-        return com.mojang.brigadier.arguments.StringArgumentType.greedyString();
-        //?}
+        return net.minecraft.commands.arguments.StringArgument.greedyString();
+        //?} else {
+        /*return com.mojang.brigadier.arguments.StringArgumentType.greedyString();
+        *///?}
     }
 
     public static ArgumentType<Integer> integer() {
@@ -54,10 +54,10 @@ public final class CommandArguments {
 
     public static ArgumentType<Integer> integer(int min, int max) {
         //? if >=26.4 {
-        /*return net.minecraft.commands.arguments.IntegerArgument.integer(min, max);
-        *///?} else {
-        return com.mojang.brigadier.arguments.IntegerArgumentType.integer(min, max);
-        //?}
+        return net.minecraft.commands.arguments.IntegerArgument.integer(min, max);
+        //?} else {
+        /*return com.mojang.brigadier.arguments.IntegerArgumentType.integer(min, max);
+        *///?}
     }
 
     public static ArgumentType<Long> longArg() {
@@ -70,10 +70,10 @@ public final class CommandArguments {
 
     public static ArgumentType<Long> longArg(long min, long max) {
         //? if >=26.4 {
-        /*return net.minecraft.commands.arguments.LongArgument.longArg(min, max);
-        *///?} else {
-        return com.mojang.brigadier.arguments.LongArgumentType.longArg(min, max);
-        //?}
+        return net.minecraft.commands.arguments.LongArgument.longArg(min, max);
+        //?} else {
+        /*return com.mojang.brigadier.arguments.LongArgumentType.longArg(min, max);
+        *///?}
     }
 
     public static ArgumentType<Double> doubleArg() {
@@ -86,10 +86,10 @@ public final class CommandArguments {
 
     public static ArgumentType<Double> doubleArg(double min, double max) {
         //? if >=26.4 {
-        /*return net.minecraft.commands.arguments.DoubleArgument.doubleArg(min, max);
-        *///?} else {
-        return com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg(min, max);
-        //?}
+        return net.minecraft.commands.arguments.DoubleArgument.doubleArg(min, max);
+        //?} else {
+        /*return com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg(min, max);
+        *///?}
     }
 
     public static ArgumentType<Float> floatArg() {
@@ -102,18 +102,18 @@ public final class CommandArguments {
 
     public static ArgumentType<Float> floatArg(float min, float max) {
         //? if >=26.4 {
-        /*return net.minecraft.commands.arguments.FloatArgument.floatArg(min, max);
-        *///?} else {
-        return com.mojang.brigadier.arguments.FloatArgumentType.floatArg(min, max);
-        //?}
+        return net.minecraft.commands.arguments.FloatArgument.floatArg(min, max);
+        //?} else {
+        /*return com.mojang.brigadier.arguments.FloatArgumentType.floatArg(min, max);
+        *///?}
     }
 
     public static ArgumentType<Boolean> bool() {
         //? if >=26.4 {
-        /*return net.minecraft.commands.arguments.BooleanArgument.bool();
-        *///?} else {
-        return com.mojang.brigadier.arguments.BoolArgumentType.bool();
-        //?}
+        return net.minecraft.commands.arguments.BooleanArgument.bool();
+        //?} else {
+        /*return com.mojang.brigadier.arguments.BoolArgumentType.bool();
+        *///?}
     }
     /**
      * A custom tab-completion provider that loads on every line. Minecraft 26.4 rejects a plain Brigadier
@@ -123,15 +123,15 @@ public final class CommandArguments {
      */
     public static SuggestionProvider<CommandSourceStack> suggest(SuggestionProvider<CommandSourceStack> provider) {
         //? if >=26.4 {
-        /*return net.minecraft.commands.suggestions.SuggestionProviders.serverOnly(
+        return net.minecraft.commands.suggestions.SuggestionProviders.serverOnly(
                 (server, context, builder) -> provider.getSuggestions(withSourceStack(server, context), builder));
-        *///?} else {
-        return provider;
-        //?}
+        //?} else {
+        /*return provider;
+        *///?}
     }
 
     //? if >=26.4 {
-    /*@SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({"unchecked", "rawtypes"})
     public static void adaptTree(com.mojang.brigadier.CommandDispatcher<CommandSourceStack> dispatcher) {
         java.util.function.Predicate<CommandSourceStack> defaultRequirement = net.minecraft.commands.Commands.literal("_").getRequirement();
         java.util.function.Predicate<CommandSourceStack> alwaysPass =
@@ -143,10 +143,10 @@ public final class CommandArguments {
                 provider -> provider instanceof net.minecraft.commands.suggestions.CustomSuggestion.BrigadierWrapper
                         ? provider : suggest(provider)));
     }
-    *///?}
+    //?}
 
     //? if >=26.4 {
-    /*@SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({"unchecked", "rawtypes"})
     static com.mojang.brigadier.context.CommandContext<CommandSourceStack> withSourceStack(
             net.minecraft.server.MinecraftServer server, com.mojang.brigadier.context.CommandContext<?> context) {
         Object source = context.getSource();
@@ -159,5 +159,5 @@ public final class CommandArguments {
                 : server.createCommandSourceStack();
         return ((com.mojang.brigadier.context.CommandContext) context).copyFor(stack);
     }
-    *///?}
+    //?}
 }

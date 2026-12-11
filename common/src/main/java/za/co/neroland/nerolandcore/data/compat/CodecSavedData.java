@@ -24,12 +24,12 @@ public abstract class CodecSavedData extends net.minecraft.world.level.saveddata
 
 *///?}
 //? if >=1.20.5 && <1.21.5 {
-/*    @Override
+    /*@Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         return encode(tag, registries);
     }
 *///?} else if <1.20.5 {
-/*    private HolderLookup.Provider registries;
+    /*private HolderLookup.Provider registries;
 
     void bindRegistries(HolderLookup.Provider registries) {
         this.registries = registries;
@@ -41,7 +41,7 @@ public abstract class CodecSavedData extends net.minecraft.world.level.saveddata
     }
 *///?}
 //? if <1.21.5 {
-/*    private CompoundTag encode(CompoundTag tag, HolderLookup.Provider registries) {
+    /*private CompoundTag encode(CompoundTag tag, HolderLookup.Provider registries) {
         if (codec == null) {
             throw new IllegalStateException(getClass().getName()
                     + " was not created through SavedDataCompat, so it has no codec to save with");

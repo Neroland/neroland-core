@@ -63,20 +63,20 @@ public final class ForgeClientSetup {
         event.enqueueWork(ForgeClientSetup::registerScreens);
         // Nero Mods Demo (26.3+): the button on the singleplayer world list.
         //? if >=26.3 {
-        /*net.minecraftforge.client.event.ScreenEvent.Init.Post.BUS.addListener(e ->
+        net.minecraftforge.client.event.ScreenEvent.Init.Post.BUS.addListener(e ->
                 za.co.neroland.nerolandcore.demo.DemoClient.afterScreenInit(e.getScreen(), e::addListener));
-        *///?}
+        //?}
     }
 
     private static void registerScreens() {
         try {
             //? if >=26.4 {
-            /*screen(ModMenuTypes.TRASH_CAN.get(), TrashCanScreen::new);
+            screen(ModMenuTypes.TRASH_CAN.get(), TrashCanScreen::new);
             screen(ModMenuTypes.ORE_RECLAIMER.get(), za.co.neroland.nerolandcore.client.OreReclaimerScreen::new);
-            *///?} else {
-            MenuScreens.register(ModMenuTypes.TRASH_CAN.get(), TrashCanScreen::new);
+            //?} else {
+            /*MenuScreens.register(ModMenuTypes.TRASH_CAN.get(), TrashCanScreen::new);
             MenuScreens.register(ModMenuTypes.ORE_RECLAIMER.get(), za.co.neroland.nerolandcore.client.OreReclaimerScreen::new);
-            //?}
+            *///?}
         } catch (NoClassDefFoundError | ExceptionInInitializerError brokenMenuScreens) {
             // MC-NEROLAND-CORE-8: vanilla's MenuScreens failed its static initialiser before we got here,
             // because another mod's mixin into a screen class it loads crashed (MixinTransformerError). The JVM
@@ -92,7 +92,7 @@ public final class ForgeClientSetup {
     }
 
     //? if >=26.4 {
-    /*// 26.4 keeps menu screens in a client registry. Forge 26.4 freezes the client registries before mods load and
+    // 26.4 keeps menu screens in a client registry. Forge 26.4 freezes the client registries before mods load and
     // fires no register event for them, so the registry is opened just long enough to add Core's two screens.
     private static <M extends net.minecraft.world.inventory.AbstractContainerMenu,
             U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>>
@@ -112,5 +112,5 @@ public final class ForgeClientSetup {
             mapped.freeze();
         }
     }
-    *///?}
+    //?}
 }

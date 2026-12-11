@@ -29,12 +29,12 @@ public class TrashCanScreen extends AbstractContainerScreen<TrashCanMenu> {
     }
 
     //? if >=26.4 {
-    /*@Override
-    public void extractContents(GuiGraphicsExtractor extractor) {
-    *///?} else if >=26.1 {
     @Override
+    public void extractContents(GuiGraphicsExtractor extractor) {
+    //?} else if >=26.1 {
+    /*@Override
     public void extractContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
-    //?} else {
+    *///?} else {
     /*@Override
     public void render(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
         // Before 26.1 AbstractContainerScreen.render does not draw the hovered-slot tooltip itself.
@@ -66,9 +66,9 @@ public class TrashCanScreen extends AbstractContainerScreen<TrashCanMenu> {
         }
 
         //? if >=26.4 {
-        /*super.extractContents(extractor);
-        *///?} else if >=26.1 {
-        super.extractContents(extractor, mouseX, mouseY, partialTick);
-        //?}
+        super.extractContents(extractor);
+        //?} else if >=26.1 {
+        /*super.extractContents(extractor, mouseX, mouseY, partialTick);
+        *///?}
     }
 }

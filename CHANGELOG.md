@@ -20,6 +20,7 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 - Store page: the NeroLink app is out of beta, so the description now links to the app instead of the beta sign-up.
 - Dependencies: NeoForge 26.4.0.16-beta, Forge 26.4-67.0.2.
+- Build: the main development target is now Minecraft 26.4 (settings plugin 0.4.0); older lines are backports.
 
 ## [1.32.0] - 2026-12-10
 

@@ -311,8 +311,8 @@ public final class NeoForgeFluidHandlers {
         //? if >=1.20.4 {
         return source.copyWithAmount(amount);
         //?} else {
-        return new FluidStack(source, amount);
-        //?}
+        /^return new FluidStack(source, amount);
+        ^///?}
     }
 
    // Expose a Nero tank on NeoForge's standard fluid capability, ungated.

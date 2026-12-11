@@ -1,7 +1,7 @@
 package za.co.neroland.nerolandcore.demo;
 
 //? if >=26.3 {
-/*import java.util.ArrayList;
+import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -100,16 +100,16 @@ public final class DemoPickerScreen extends Screen {
     }
 
     @Override
-*///?}
+//?}
     //? if >=26.4 {
-    /*public void extractRenderState(GuiGraphicsExtractor graphics) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         super.extractRenderState(graphics);
-    *///?} else if >=26.3 {
+    //?} else if >=26.3 {
     /*public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
         super.extractRenderState(graphics, mouseX, mouseY, a);
     *///?}
 //? if >=26.3 {
-/*        graphics.centeredText(this.font, this.title, this.width / 2, 14, 0xFFFFFFFF);
+        graphics.centeredText(this.font, this.title, this.width / 2, 14, 0xFFFFFFFF);
         graphics.centeredText(this.font, Component.translatable("demo.nerolandcore.picker.subtitle"),
                 this.width / 2, 30, 0xFFA8A8A8);
         if (this.modules.isEmpty()) {
@@ -132,11 +132,11 @@ public final class DemoPickerScreen extends Screen {
         this.minecraft.gui.setScreen(this.parent);
     }
 }
-*///?} else {
-// The Nero Mods Demo needs Minecraft 26.3 or newer; on older lines this class is an empty placeholder.
+//?} else {
+/*// The Nero Mods Demo needs Minecraft 26.3 or newer; on older lines this class is an empty placeholder.
 public final class DemoPickerScreen {
 
     private DemoPickerScreen() {
     }
 }
-//?}
+*///?}
