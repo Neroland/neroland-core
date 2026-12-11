@@ -24,6 +24,8 @@ public final class CoreRegistries {
         za.co.neroland.nerolandcore.ore.CoreOres.init();
         ModBlockEntities.init();
         ModMenuTypes.init();
+        // Item data components (1.33.0) before the items whose stacks carry them.
+        ModDataComponents.init();
         ModItems.init();
         CoreCreativeTab.init();
         ModItems.addToCreativeTab();

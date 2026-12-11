@@ -48,13 +48,49 @@ class LegacyIdsTest {
     }
 
     @Test
+    void sharedMachineToolsMoveFromEveryHomeMod() {
+        for (String path : Set.of("configurator", "speed_module", "efficiency_module", "range_module",
+                "capacity_module")) {
+            assertEquals(path, LegacyIds.blockOrItem("nerotech", path), path);
+        }
+        for (String path : Set.of("speed_module", "efficiency_module", "range_module", "capacity_module")) {
+            assertEquals(path, LegacyIds.blockOrItem("nerocolonies", path), path);
+        }
+        assertEquals("speed_module", LegacyIds.blockOrItem("neroagriculture", "speed_module"));
+        assertEquals("efficiency_module", LegacyIds.blockOrItem("neroagriculture", "efficiency_module"));
+        assertNull(LegacyIds.blockOrItem("neroagriculture", "range_module"));
+        for (String path : Set.of("configurator", "speed_module", "efficiency_module", "sentry_test")) {
+            assertEquals(path, LegacyIds.blockOrItem("nerospace", path), path);
+        }
+        assertNull(LegacyIds.blockOrItem("nerospace", "range_module"));
+        assertEquals("configurator", LegacyIds.blockOrItem("nerologistics", "configurator"));
+        assertEquals("range_module", LegacyIds.blockOrItem("nerosecurity", "range_module"));
+        assertNull(LegacyIds.blockOrItem("nerosecurity", "configurator"));
+        // Items only: no block entity moved with them.
+        assertNull(LegacyIds.blockEntityType("nerotech", "configurator"));
+    }
+
+    @Test
+    void sharedMachineToolsAreNotOres() {
+        org.junit.jupiter.api.Assertions.assertFalse(LegacyIds.movedOre("nerotech", "configurator"));
+        org.junit.jupiter.api.Assertions.assertFalse(LegacyIds.movedOre("nerospace", "configurator"));
+        org.junit.jupiter.api.Assertions.assertFalse(LegacyIds.movedOre("nerospace", "speed_module"));
+        org.junit.jupiter.api.Assertions.assertFalse(LegacyIds.movedOre("nerospace", "sentry_test"));
+        org.junit.jupiter.api.Assertions.assertFalse(LegacyIds.movedOre("nerocolonies", "capacity_module"));
+        org.junit.jupiter.api.Assertions.assertFalse(LegacyIds.movedOre("nerosecurity", "range_module"));
+    }
+
+    @Test
     void tableCoversThirtyOreIds() {
         int ores = 0;
         for (Set<String> paths : LegacyIds.blocksAndItems().values()) {
             ores += paths.size();
         }
-        // 9 storage ids + 28 Nerospace ore ids + NeroEvents' meteor ore + NeroPower's Pallurite Dust.
-        assertEquals(39, ores);
-        assertTrue(LegacyIds.blocksAndItems().keySet().containsAll(Set.of("nerospace", "neroevents", "neropower")));
+        // 9 storage ids + 28 Nerospace ore ids + NeroEvents' meteor ore + NeroPower's Pallurite Dust, then the
+        // 1.33.0 machine tools: Nerospace 4, NeroTech 5, NeroColonies 4, NeroAgriculture 2, NeroLogistics 1,
+        // NeroSecurity 1.
+        assertEquals(39 + 17, ores);
+        assertTrue(LegacyIds.blocksAndItems().keySet().containsAll(Set.of("nerospace", "neroevents", "neropower",
+                "nerotech", "nerocolonies", "neroagriculture", "nerologistics", "nerosecurity")));
     }
 }

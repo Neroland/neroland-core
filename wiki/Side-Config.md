@@ -46,10 +46,10 @@ setting), a **reset** button to return to the machine's default layout, and
 
 ## The Configurator
 
-Some content mods (such as Nerotech) add a wrench-style **Configurator** item: right-
-click a machine face in the world to cycle that side's mode without opening the GUI,
-sneak-right-click to read the current mode, and copy/paste a whole layout between
-machines.
+Core ships a wrench-style **Configurator** item (since 1.33.0) that works on every
+Nero mod's machines: right-click a machine face in the world to cycle that side's mode
+without opening the GUI, sneak-right-click to read the current mode, and copy/paste a
+whole layout between machines. See [Configurator](Configurator.md).
 
 ## For pack makers
 
@@ -64,6 +64,6 @@ Side configuration is saved with the machine (block) in the world. It records on
 how a machine routes resources — never anything about you — so it falls outside
 Core's player-data handling. See [Privacy & Data](Privacy-and-Data.md).
 
-The Configurators from NeroTech, NeroLogistics and Nerospace share basic machine controls.
-On conduits and pipes, sneak-use opens the face panel. On machines that expose a power reading,
+Mods can add their own behaviour to the Configurator on their blocks. On conduits and
+pipes, sneak-use opens the face panel. On machines that expose a power reading,
 sneak-use shows their recent energy rate.

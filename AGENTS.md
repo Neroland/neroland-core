@@ -12,7 +12,7 @@
   build on it. Add shared content under `common/` and wire it through each loader entry point.
 - Mod id: **`nerolandcore`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerolandcore`. Author: **Neroland**.
-- Version: **1.32.1** — the V1 foundation is complete and additive 1.x APIs continue to land. Treat the
+- Version: **1.33.0** — the V1 foundation is complete and additive 1.x APIs continue to land. Treat the
   public API as **frozen between majors**; see [`docs/API-STABILITY.md`](docs/API-STABILITY.md).
 - Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge, MinecraftForge/Forge, and Fabric** (NeoForge from 1.20.2;
   Forge without 1.20.5) → **57 cells**.
@@ -57,6 +57,11 @@ In 1.28.0 the **HUD notification stack** (`client/notify/` — `NeroNotification
 `reserve` for steady corner panels, drawn by `NotificationHud`, timing in the pure `NotificationStack`) gives
 every Nero mod one shared, client-only place for on-screen notifications, so cards stack in one corner (top
 left by default) instead of overlapping. Mods post to it; they do not add their own toasts or corner cards.
+
+In 1.33.0 Core ships the **Configurator** (`sideconfig/ConfiguratorItem`, `nerolandcore:configurator`, state in the
+`nerolandcore:configurator_state` data component, hook `ConfiguratorTool.Tunable`) and the four **upgrade modules**
+(`upgrade/UpgradeModuleItem`, `upgrade/UpgradeModules.CLASSIFIER`, item tags `neroland:upgrades/*`) that the content
+mods used to register themselves; their old ids load as the Core items (`registry/LegacyIds`).
 
 Cross-cutting: ServiceLoader platform seams (`platform/`, `network/`), a unified `event/CoreEvents`
 bus facade, and Sentry telemetry (`telemetry/`, opt-out via `telemetryEnabled`). Commands live under

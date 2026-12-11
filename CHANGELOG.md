@@ -8,6 +8,38 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.33.0] - 2026-12-11
+
+### Added
+
+- The **Configurator** (`nerolandcore:configurator`, `sideconfig.ConfiguratorItem`): one wrench for side configuration
+  on every Nero mod's machines. Right-click a machine face to cycle its mode, sneak + right-click to read it; in
+  copy/paste mode right-click copies a machine's side config and sneak + right-click pastes it onto any machine (only
+  the channels the target has). Right-click the air to choose the channel (automatic, items, fluids, gas, power);
+  sneak + right-click the air to switch modes. Shaped recipe from iron and a Nero Alloy Ingot.
+- `ConfiguratorTool.Tunable`: a block entity's extra setting (such as NeroTech's overclock preset) that the
+  Configurator copies and pastes along with the side config.
+- `ConfiguratorItem` helpers for other mods' `ConfiguratorTool.Target` hooks: `state`, `setState`,
+  `selectedChannel`, `linkSource`, `setLinkSource`, `tell` and `channelName`. `sideconfig.ConfiguratorState` holds the
+  tool's mode, channel, clipboard and pending link source in the new `nerolandcore:configurator_state` data component
+  (stack NBT before Minecraft 1.20.5).
+- The **Speed, Efficiency, Range and Capacity Modules** (`nerolandcore:speed_module`, `efficiency_module`,
+  `range_module`, `capacity_module`, `upgrade.UpgradeModuleItem`), each with a tooltip and a shaped recipe from
+  vanilla items and a Nero Alloy Ingot.
+- `upgrade.UpgradeModules.CLASSIFIER`: the upgrade classifier every machine should hand to its `UpgradeContainer`. It
+  accepts Core's modules and any item in the new item tags `neroland:upgrades/speed`, `neroland:upgrades/efficiency`,
+  `neroland:upgrades/range` and `neroland:upgrades/capacity`.
+- The five items are in Core's creative tab, the Configurator in `neroland:highlight/tools` and the modules in
+  `neroland:highlight/upgrades`.
+- Wiki pages *Configurator* and *Upgrade Modules*.
+
+### Changed
+
+- Old worlds keep their tools: the Configurators and modules NeroTech, NeroColonies, NeroAgriculture, Nerospace,
+  NeroLogistics and NeroSecurity registered (and Nerospace's `sentry_test` block) load as the Core items
+  (`registry/LegacyIds`) once those mods stop registering them.
+- Dependencies: checked; every loader and library pin was already the newest patch release.
+
 ## [1.32.1] - 2026-12-11
 
 ### Fixed

@@ -24,7 +24,9 @@ uses exactly the same configured ratio as before.
 ## Upgrade modules
 
 Machines accept upgrade modules that change how they run. The module **types**
-are fixed by Core; the **items** are supplied by downstream mods.
+are fixed by Core, and since 1.33.0 Core also ships the four module items (Speed,
+Efficiency, Range and Capacity Module), so every Nero mod's machines take the same
+cards. See [Upgrade Modules](Upgrade-Modules.md).
 
 | Upgrade type | Effect |
 | --- | --- |
@@ -36,7 +38,8 @@ are fixed by Core; the **items** are supplied by downstream mods.
 How it fits together:
 
 - a machine has an `UpgradeContainer` of slots
-- a Classifier maps an item stack to a type, usually via a tag check
+- a Classifier maps an item stack to a type: Core's shared one accepts its own
+  module cards and anything in the `neroland:upgrades/*` item tags
 - `UpgradeModifiers` turns module counts into multipliers
 
 Because every machine across every Nero mod uses the **one** resolver, modules
@@ -47,8 +50,8 @@ are interchangeable and balance is tuned in a single place — the config:
 - `upgradeModuleSlotCap` clamps the slot count
 - hard caps bound the resulting multipliers
 
-Core does **not** ship module items; a downstream mod defines the items and the
-stack-to-type mapping.
+A mod or data pack can make another item count as a module by adding it to one of
+the four `neroland:upgrades/*` tags.
 
 ## Fluid and gas storage
 

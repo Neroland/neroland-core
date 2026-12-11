@@ -1,4 +1,21 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    {
+      "id": "nerolandcore:speed_module",
+      "required": false
+    },
+    {
+      "id": "nerolandcore:efficiency_module",
+      "required": false
+    },
+    {
+      "id": "nerolandcore:range_module",
+      "required": false
+    },
+    {
+      "id": "nerolandcore:capacity_module",
+      "required": false
+    }
+  ]
 }
