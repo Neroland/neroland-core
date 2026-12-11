@@ -8,9 +8,18 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.32.1] - 2026-12-11
+
+### Fixed
+
+- NeoForge 26.4: the game no longer crashes at startup on current NeoForge 26.4 builds. NeoForge renamed its HUD
+  layer classes (gui layers became hud layers) during the 26.4 beta, and the shared HUD notification stack was
+  registered through the old name.
+
 ### Changed
 
 - Store page: the NeroLink app is out of beta, so the description now links to the app instead of the beta sign-up.
+- Dependencies: NeoForge 26.4.0.16-beta, Forge 26.4-67.0.2.
 
 ## [1.32.0] - 2026-12-10
 

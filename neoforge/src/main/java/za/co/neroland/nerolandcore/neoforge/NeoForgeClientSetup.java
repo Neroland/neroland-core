@@ -20,15 +20,17 @@ public final class NeoForgeClientSetup {
 
     /** The shared HUD notification stack every Nero mod posts to (1.28.0), above every vanilla layer. */
     private static void registerNotifications(IEventBus modEventBus) {
-        //? if >=1.20.5 {
+        //? if >=26.4 {
+        /*// NeoForge renamed gui layers to hud layers during the 26.4 beta (26.4.0.6-beta).
+        modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterHudLayersEvent event) ->
+                event.registerAboveAll(net.minecraft.resources.Identifier.fromNamespaceAndPath(
+                        za.co.neroland.nerolandcore.NerolandCoreCommon.MOD_ID, "notifications"),
+                        graphics -> za.co.neroland.nerolandcore.client.notify.NotificationHud.render(graphics)));
+        *///?} else if >=1.20.5 {
         modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterGuiLayersEvent event) ->
                 event.registerAboveAll(net.minecraft.resources.Identifier.fromNamespaceAndPath(
                         za.co.neroland.nerolandcore.NerolandCoreCommon.MOD_ID, "notifications"),
-                        //? if >=26.4 {
-                        /*graphics -> za.co.neroland.nerolandcore.client.notify.NotificationHud.render(graphics)));
-                        *///?} else {
                         (graphics, delta) -> za.co.neroland.nerolandcore.client.notify.NotificationHud.render(graphics)));
-                        //?}
         //?} else {
         /*modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterGuiOverlaysEvent event) ->
                 event.registerAboveAll(net.minecraft.resources.Identifier.fromNamespaceAndPath(
