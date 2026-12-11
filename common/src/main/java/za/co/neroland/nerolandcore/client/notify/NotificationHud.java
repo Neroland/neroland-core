@@ -64,10 +64,6 @@ public final class NotificationHud {
             STACK.clear();
             NeroNotifications.drain();
         }
-        if (mc.player != null && !hidden(mc)) {
-            // Core's stamina bar (1.34.0) shares this layer, so no loader needs a second one.
-            za.co.neroland.nerolandcore.client.veinmine.StaminaHud.render(graphics, mc);
-        }
         if (!NeroNotifications.enabled()) {
             STACK.clear();
             NeroNotifications.drain();

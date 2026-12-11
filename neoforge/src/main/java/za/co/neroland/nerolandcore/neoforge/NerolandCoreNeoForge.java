@@ -66,7 +66,7 @@ public final class NerolandCoreNeoForge {
                 CoreNetwork.onPlayerJoin(serverPlayer);
             }
         });
-        // End of every server tick: data-retention housekeeping, vein mining and stamina.
+        // End of every server tick: data-retention housekeeping, vein mining.
         //? if >=1.20.5 {
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) ->
                 za.co.neroland.nerolandcore.CoreServerTick.onServerTick(event.getServer()));

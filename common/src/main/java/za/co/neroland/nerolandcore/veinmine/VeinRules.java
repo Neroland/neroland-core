@@ -48,8 +48,8 @@ public final class VeinRules {
         return Math.max(1, (int) Math.round(atFirst + (atMax - atFirst) * progress(level, maxLevel)));
     }
 
-    /** Stamina one extra block costs at {@code level} (never negative). */
-    public static float staminaCost(int level, int maxLevel, double atFirst, double atMax) {
+    /** Food exhaustion one extra block costs at {@code level} (never negative; 4 exhaustion = 1 hunger point). */
+    public static float hungerCost(int level, int maxLevel, double atFirst, double atMax) {
         return (float) Math.max(0.0D, atFirst + (atMax - atFirst) * progress(level, maxLevel));
     }
 }

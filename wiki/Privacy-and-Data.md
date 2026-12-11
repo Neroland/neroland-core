@@ -13,7 +13,7 @@ Keyed by player UUID, gameplay state only:
 - material milestones (which materials you have discovered)
 - last-login timestamp (for retention)
 - NeroLink alerts (module id, severity, a short non-personal message)
-- your [vein mining](Vein-Mining.md) XP (one number; your stamina is never saved)
+- your [vein mining](Vein-Mining.md) XP (one number)
 
 Core does **not** store balances or reputation itself — those are
 [NeroEconomy and NeroFactions contracts](Economy-and-Reputation.md). Core never

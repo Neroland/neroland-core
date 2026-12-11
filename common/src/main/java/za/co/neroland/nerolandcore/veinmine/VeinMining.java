@@ -19,17 +19,16 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import za.co.neroland.nerolandcore.config.CoreConfig;
 import za.co.neroland.nerolandcore.network.CoreNetwork;
-import za.co.neroland.nerolandcore.stamina.Stamina;
 
 /**
  * Vein mining: a player holding the Vein Mine key who breaks a block in {@link VeinMineTags#VEIN_MINEABLE} starts
  * a vein. The touching blocks of the same kind then break one at a time, every few ticks, through the player's own
  * {@code ServerPlayerGameMode.destroyBlock}, so tool wear, drops, statistics, hunger and every loader's and claim
- * mod's break checks apply to each block exactly as if the player broke it by hand. Each extra block costs stamina
- * ({@link Stamina}) and gives one XP; the player's level (from {@link VeinMineState}) sets how large, fast and cheap
+ * mod's break checks apply to each block exactly as if the player broke it by hand. Each extra block costs food
+ * exhaustion (the hunger bar) and gives one XP; the player's level (from {@link VeinMineState}) sets how large, fast and cheap
  * a vein is ({@link VeinRules}).
  *
- * <p>A vein stops when the player lets go of the key, runs out of stamina, changes dimension or walks away, when
+ * <p>A vein stops when the player lets go of the key, gets too hungry (food at or below {@code veinMiningMinFoodLevel}), changes dimension or walks away, when
  * the tool would break on the next block, or when a block is no longer there. Server thread only.
  *
  * <p><b>Privacy (POPIA/GDPR):</b> who holds the key and the running veins live in memory only; nothing here is
@@ -115,9 +114,9 @@ public final class VeinMining {
         MinecraftServer server = level.getServer();
         int maxLevel = CoreConfig.VEIN_MINING_MAX_LEVEL.get();
         int lvl = level(server, player.getUUID());
-        float cost = VeinRules.staminaCost(lvl, maxLevel, CoreConfig.VEIN_MINING_STAMINA_COST_AT_FIRST_LEVEL.get(),
-                CoreConfig.VEIN_MINING_STAMINA_COST_AT_MAX_LEVEL.get());
-        if (!Stamina.has(player, cost)) {
+        float cost = VeinRules.hungerCost(lvl, maxLevel, CoreConfig.VEIN_MINING_HUNGER_COST_AT_FIRST_LEVEL.get(),
+                CoreConfig.VEIN_MINING_HUNGER_COST_AT_MAX_LEVEL.get());
+        if (!fedEnough(player)) {
             return;
         }
         Block block = state.getBlock();
@@ -131,7 +130,11 @@ public final class VeinMining {
         int interval = VeinRules.ticksPerBlock(lvl, maxLevel, CoreConfig.VEIN_MINING_TICKS_PER_BLOCK_AT_FIRST_LEVEL.get(),
                 CoreConfig.VEIN_MINING_TICKS_PER_BLOCK_AT_MAX_LEVEL.get());
         JOBS.put(player.getUUID(), new Job(level, block, positions, interval, cost, lvl));
-        Stamina.exert(player);
+    }
+
+    /** The player is above the configured food level, so the vein may go on. */
+    private static boolean fedEnough(ServerPlayer player) {
+        return player.getFoodData().getFoodLevel() > CoreConfig.VEIN_MINING_MIN_FOOD_LEVEL.get();
     }
 
     /** Whether a vein may start from and spread through {@code state}. */
@@ -178,7 +181,6 @@ public final class VeinMining {
                 || player.level() != job.level || player.isCreative() || player.isSpectator()) {
             return false;
         }
-        Stamina.exert(player);
         if (--job.wait > 0) {
             return true;
         }
@@ -193,7 +195,7 @@ public final class VeinMining {
                 continue;
             }
             if (player.distanceToSqr(pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D) > MAX_DISTANCE_SQR
-                    || !toolFits(player.getMainHandItem(), state) || !Stamina.trySpend(player, job.cost)) {
+                    || !toolFits(player.getMainHandItem(), state) || !fedEnough(player)) {
                 return false;
             }
             boolean broken;
@@ -205,6 +207,7 @@ public final class VeinMining {
             }
             if (broken) {
                 job.mined++;
+                player.causeFoodExhaustion(job.cost);
                 VeinMineState.get(job.level.getServer()).addXp(player.getUUID(), 1L);
             }
             return job.next < job.positions.size();

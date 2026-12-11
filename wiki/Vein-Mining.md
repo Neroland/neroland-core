@@ -18,32 +18,30 @@ same block as the one you broke (iron ore spreads to iron ore, not to deepslate 
 Each block of a vein is broken as if you broke it yourself: your tool wears, drops and experience
 fall where the block was, Fortune and Silk Touch apply, and claims or protection mods can refuse it.
 
-A vein stops when you let go of the key, run out of stamina, walk more than 24 blocks away, change
+A vein stops when you let go of the key, get too hungry, walk more than 24 blocks away, change
 dimension, or when your tool would break on the next block. It never starts in Creative mode.
 
-## Stamina
+## Hunger
 
-Vein mining costs **stamina**. The small bar just right of your hotbar shows it while it is not full
-or while you hold the Vein Mine key; it turns red below a quarter.
+Vein mining uses your **hunger bar**, like sprinting does.
 
-- Every player has 100 stamina.
-- Each block a vein breaks after the first costs 2 stamina at level 1, down to 1.25 at level 30.
-- Stamina refills at 10 per second once you have not spent any for 2 seconds. It does not refill
-  while a vein is running.
-
-Stamina is Core's own pool, so other Nero mods may use it too.
+- Each block a vein breaks after the first adds 0.3 food exhaustion at level 1, down to 0.15 at
+  level 30 (4 exhaustion is one hunger point, used from saturation first). A full level 30 vein of
+  64 blocks costs about two and a half hunger points on top of normal mining.
+- A vein will not start, and stops, once your food is at 6 (three drumsticks) or lower, the point
+  where you can no longer sprint. Eat to keep going.
 
 ## Levels
 
 You start at level 1 and gain one vein mining XP for every extra block a vein breaks. Going from
 level N to N+1 takes 20 × N XP, so level 30 takes about 8,700 blocks in all.
 
-| Level | Most blocks per vein | Time between blocks | Stamina per block |
+| Level | Most blocks per vein | Time between blocks | Exhaustion per block |
 |-------|----------------------|---------------------|-------------------|
-| 1     | 6                    | 0.20 s              | 2.0               |
-| 10    | 24                   | 0.15 s              | 1.77              |
-| 20    | 44                   | 0.15 s              | 1.51              |
-| 30    | 64                   | 0.10 s              | 1.25              |
+| 1     | 6                    | 0.20 s              | 0.30                 |
+| 10    | 24                   | 0.15 s              | 0.25                 |
+| 20    | 44                   | 0.15 s              | 0.20                 |
+| 30    | 64                   | 0.10 s              | 0.15                 |
 
 The "most blocks" count includes the block you broke yourself. You see a message above the hotbar
 when you reach a new level, and `/neroland veinmine` shows your level and the XP to the next one.
@@ -80,11 +78,9 @@ All of these are in `config/nerolandcore.properties` and set by the server
 | `veinMiningBlocksAtMaxLevel` | `64` | Most blocks per vein at the highest level. |
 | `veinMiningTicksPerBlockAtFirstLevel` | `4` | Ticks between blocks at level 1 (20 ticks = 1 second). |
 | `veinMiningTicksPerBlockAtMaxLevel` | `2` | Ticks between blocks at the highest level. |
-| `veinMiningStaminaCostAtFirstLevel` | `2.0` | Stamina per extra block at level 1. |
-| `veinMiningStaminaCostAtMaxLevel` | `1.25` | Stamina per extra block at the highest level. |
-| `staminaMax` | `100` | Size of every player's stamina pool. |
-| `staminaRegenPerSecond` | `10.0` | Stamina regained per second while resting. |
-| `staminaRegenDelayTicks` | `40` | Rest needed before stamina refills (20 ticks = 1 second). |
+| `veinMiningHungerCostAtFirstLevel` | `0.3` | Food exhaustion per extra block at level 1 (4 = one hunger point). |
+| `veinMiningHungerCostAtMaxLevel` | `0.15` | Food exhaustion per extra block at the highest level. |
+| `veinMiningMinFoodLevel` | `6` | No vein at or below this food level (0 to 19). |
 
 ## Commands
 
@@ -96,5 +92,5 @@ All of these are in `config/nerolandcore.properties` and set by the server
 ## Your data
 
 Core saves one number per player who has vein mined: their vein mining XP. It is part of your data
-export (`/neroland data exportme`) and is deleted by `/neroland data eraseme`. Stamina and whether
-you hold the key are never saved. See [Privacy & Data](Privacy-and-Data.md).
+export (`/neroland data exportme`) and is deleted by `/neroland data eraseme`. Whether you hold the
+key is never saved. See [Privacy & Data](Privacy-and-Data.md).

@@ -49,9 +49,8 @@ public final class CoreData {
         PlayerDataErasure.register(PlayerActivity::eraseFor);
         PlayerDataErasure.register(LinkAlerts::eraseFor);
         PlayerDataErasure.register(za.co.neroland.nerolandcore.veinmine.VeinMineState::eraseFor);
-        // Memory-only state: the stamina pool, the Vein Mine key state and any running vein.
+        // Memory-only state: the Vein Mine key state and any running vein.
         PlayerDataErasure.register((server, uuid) -> {
-            za.co.neroland.nerolandcore.stamina.Stamina.forget(uuid);
             za.co.neroland.nerolandcore.veinmine.VeinMining.forget(uuid);
         });
         PlayerDataExport.register("nerolandcore", CoreData::export);

@@ -116,7 +116,7 @@ floor loads happily against a Core that is too old and then fails at runtime):
 | Map lines, fields, ranges, height bands, system chart, marker cards, located alerts | `1.27.0` |
 | HUD notification stack (`za.co.neroland.nerolandcore.client.notify`) | `1.28.0` |
 | Configurator and upgrade modules (`sideconfig.ConfiguratorItem`, `ConfiguratorTool.Tunable`, `upgrade.UpgradeModules`) | `1.33.0` |
-| Stamina (`stamina.Stamina`) and vein mining (`veinmine`, tag `nerolandcore:vein_mineable`) | `1.34.0` |
+| Vein mining (`veinmine`, tag `nerolandcore:vein_mineable`) | `1.34.0` |
 
 ## Map layers
 
@@ -397,12 +397,9 @@ OreBehaviours.register(CoreOres.HEMATITE_ORE.id(), new MyOreBehaviour()); // mod
 Add an Ore Reclaimer conversion for a new ore with a datapack file in `data/<namespace>/neroland/ore_reclaiming/`
 (see the wiki's *Ore Reclaimer* page).
 
-## Stamina and vein mining
+## Vein mining
 
-Since **1.34.0** every player has a stamina pool (`stamina.Stamina`, server side, memory only). Core's vein mining
-spends it; your mod may too: `Stamina.trySpend(player, amount)` takes the amount only if the player has all of it
-and restarts the rest delay, `Stamina.has(player, amount)` checks without spending, and the HUD bar shows the pool
-to the player. Never save or log it.
+Since **1.34.0** Core vein mines ores and logs; each extra block costs the player food exhaustion (the hunger bar).
 
 To make your ores vein mineable, add them to the block tag `nerolandcore:vein_mineable` (blocks in `c:ores` are
 already in it). Blocks with a block entity are never vein mined.

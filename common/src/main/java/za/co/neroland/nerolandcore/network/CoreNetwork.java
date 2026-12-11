@@ -74,15 +74,18 @@ public final class CoreNetwork {
     /** Called from common init so the payload lists exist before each loader registers them. */
     public static void init() {
         clientbound(ConfigSyncPayload.TYPE, ConfigSyncPayload.STREAM_CODEC,
-                payload -> ConfigManager.applyServerValues(payload.values()));
+                payload -> {
+                    ConfigManager.applyServerValues(payload.values());
+                    // Proof the server runs Core: the vein mine key is sent only after this (1.34.0).
+                    za.co.neroland.nerolandcore.veinmine.VeinMineSession.markCoreServer();
+                });
         clientbound(GateSyncPayload.TYPE, GateSyncPayload.STREAM_CODEC,
                 payload -> ClientGates.accept(payload.gates()));
         clientbound(MaterialMilestoneSyncPayload.TYPE, MaterialMilestoneSyncPayload.STREAM_CODEC,
                 payload -> ClientMaterialMilestones.accept(payload.values()));
         // Universal machine side configuration: serverbound intents + clientbound snapshot.
         SideConfigNetworking.register();
-        // Stamina (clientbound pool value) and vein mining (serverbound key state), 1.34.0.
-        za.co.neroland.nerolandcore.stamina.Stamina.registerPayloads();
+        // Vein mining (serverbound key state), 1.34.0.
         za.co.neroland.nerolandcore.veinmine.VeinMining.registerPayloads();
     }
 
@@ -91,7 +94,6 @@ public final class CoreNetwork {
         sendConfigTo(player);
         ProgressionGates.syncTo(player);
         MaterialMilestones.syncTo(player);
-        za.co.neroland.nerolandcore.stamina.Stamina.onJoin(player);
         if (player.level().getServer() != null) {
             PlayerActivity.get(player.level().getServer()).touch(player.getUUID());
         }

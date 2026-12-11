@@ -63,12 +63,12 @@ In 1.33.0 Core ships the **Configurator** (`sideconfig/ConfiguratorItem`, `nerol
 (`upgrade/UpgradeModuleItem`, `upgrade/UpgradeModules.CLASSIFIER`, item tags `neroland:upgrades/*`) that the content
 mods used to register themselves; their old ids load as the Core items (`registry/LegacyIds`).
 
-In 1.34.0 Core adds **stamina** (`stamina/Stamina`: one memory-only pool per player, synced to its owner, drawn as a
-bar beside the hotbar from the notification HUD layer) and **vein mining** (`veinmine/`: hold the Vein Mine key,
+In 1.34.0 Core adds **vein mining** (`veinmine/`: hold the Vein Mine key,
 `client/veinmine/VeinMineKeys`, while breaking a block in `nerolandcore:vein_mineable`; `ServerPlayerGameModeMixin`
 starts the vein and `VeinMining` breaks it one block at a time through `destroyBlock`; levels from XP in
-`VeinMineState`, `nerolandcore:vein_mining`, erased and exported; pure rules in `VeinRules`/`VeinScan`/
-`StaminaRules`). Each loader's server tick calls `CoreServerTick`.
+`VeinMineState`, `nerolandcore:vein_mining`, erased and exported; pure rules in `VeinRules`/`VeinScan`;
+each extra block adds food exhaustion and a vein stops at `veinMiningMinFoodLevel`; the client sends the key only
+after Core's config sync, `VeinMineSession`). Each loader's server tick calls `CoreServerTick`.
 
 Cross-cutting: ServiceLoader platform seams (`platform/`, `network/`), a unified `event/CoreEvents`
 bus facade, and Sentry telemetry (`telemetry/`, opt-out via `telemetryEnabled`). Commands live under

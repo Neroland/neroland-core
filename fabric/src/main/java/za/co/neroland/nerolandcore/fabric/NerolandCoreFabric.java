@@ -37,7 +37,7 @@ public final class NerolandCoreFabric implements ModInitializer {
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
                 CoreNetwork.onPlayerJoin(handler.player));
 
-        // End of every server tick: data-retention housekeeping, vein mining and stamina.
+        // End of every server tick: data-retention housekeeping, vein mining.
         ServerTickEvents.END_SERVER_TICK.register(za.co.neroland.nerolandcore.CoreServerTick::onServerTick);
 
         // Nero Mods Demo (26.3+): build a new demo world's hub and exhibits once the server has started.

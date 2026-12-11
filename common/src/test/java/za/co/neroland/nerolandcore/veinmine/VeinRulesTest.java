@@ -41,8 +41,8 @@ class VeinRulesTest {
     void speedAndCostImproveWithLevel() {
         assertEquals(4, VeinRules.ticksPerBlock(1, 30, 4, 2));
         assertEquals(2, VeinRules.ticksPerBlock(30, 30, 4, 2));
-        assertEquals(2.0F, VeinRules.staminaCost(1, 30, 2.0D, 1.25D), 1.0E-6F);
-        assertEquals(1.25F, VeinRules.staminaCost(30, 30, 2.0D, 1.25D), 1.0E-6F);
+        assertEquals(0.3F, VeinRules.hungerCost(1, 30, 0.3D, 0.15D), 1.0E-6F);
+        assertEquals(0.15F, VeinRules.hungerCost(30, 30, 0.3D, 0.15D), 1.0E-6F);
         assertEquals(1, VeinRules.ticksPerBlock(1, 1, 0, 0), "never faster than one block a tick");
     }
 
