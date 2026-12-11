@@ -12,7 +12,7 @@
   build on it. Add shared content under `common/` and wire it through each loader entry point.
 - Mod id: **`nerolandcore`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerolandcore`. Author: **Neroland**.
-- Version: **1.33.0** — the V1 foundation is complete and additive 1.x APIs continue to land. Treat the
+- Version: **1.34.0** — the V1 foundation is complete and additive 1.x APIs continue to land. Treat the
   public API as **frozen between majors**; see [`docs/API-STABILITY.md`](docs/API-STABILITY.md).
 - Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge, MinecraftForge/Forge, and Fabric** (NeoForge from 1.20.2;
   Forge without 1.20.5) → **57 cells**.
@@ -62,6 +62,13 @@ In 1.33.0 Core ships the **Configurator** (`sideconfig/ConfiguratorItem`, `nerol
 `nerolandcore:configurator_state` data component, hook `ConfiguratorTool.Tunable`) and the four **upgrade modules**
 (`upgrade/UpgradeModuleItem`, `upgrade/UpgradeModules.CLASSIFIER`, item tags `neroland:upgrades/*`) that the content
 mods used to register themselves; their old ids load as the Core items (`registry/LegacyIds`).
+
+In 1.34.0 Core adds **stamina** (`stamina/Stamina`: one memory-only pool per player, synced to its owner, drawn as a
+bar beside the hotbar from the notification HUD layer) and **vein mining** (`veinmine/`: hold the Vein Mine key,
+`client/veinmine/VeinMineKeys`, while breaking a block in `nerolandcore:vein_mineable`; `ServerPlayerGameModeMixin`
+starts the vein and `VeinMining` breaks it one block at a time through `destroyBlock`; levels from XP in
+`VeinMineState`, `nerolandcore:vein_mining`, erased and exported; pure rules in `VeinRules`/`VeinScan`/
+`StaminaRules`). Each loader's server tick calls `CoreServerTick`.
 
 Cross-cutting: ServiceLoader platform seams (`platform/`, `network/`), a unified `event/CoreEvents`
 bus facade, and Sentry telemetry (`telemetry/`, opt-out via `telemetryEnabled`). Commands live under

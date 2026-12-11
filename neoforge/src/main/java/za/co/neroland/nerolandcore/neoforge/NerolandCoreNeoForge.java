@@ -20,7 +20,6 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 import za.co.neroland.nerolandcore.NerolandCoreCommon;
 import za.co.neroland.nerolandcore.command.CoreCommands;
-import za.co.neroland.nerolandcore.data.RetentionSchedule;
 import za.co.neroland.nerolandcore.entity.NeoForgeEntityRegistrationPlumbing;
 import za.co.neroland.nerolandcore.network.CoreNetwork;
 //? if >=1.21.4 {
@@ -67,14 +66,14 @@ public final class NerolandCoreNeoForge {
                 CoreNetwork.onPlayerJoin(serverPlayer);
             }
         });
-        // Scheduled data-retention housekeeping (server start, then daily).
+        // End of every server tick: data-retention housekeeping, vein mining and stamina.
         //? if >=1.20.5 {
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) ->
-                RetentionSchedule.onServerTick(event.getServer()));
+                za.co.neroland.nerolandcore.CoreServerTick.onServerTick(event.getServer()));
         //?} else {
         /*NeoForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent event) -> {
             if (event.phase == TickEvent.Phase.END) {
-                RetentionSchedule.onServerTick(event.getServer());
+                za.co.neroland.nerolandcore.CoreServerTick.onServerTick(event.getServer());
             }
         });
         *///?}

@@ -17,7 +17,6 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
 
 import za.co.neroland.nerolandcore.NerolandCoreCommon;
 import za.co.neroland.nerolandcore.command.CoreCommands;
-import za.co.neroland.nerolandcore.data.RetentionSchedule;
 import za.co.neroland.nerolandcore.entity.ForgeEntityRegistrationPlumbing;
 import za.co.neroland.nerolandcore.network.CoreNetwork;
 import za.co.neroland.nerolandcore.registry.ForgeRegistrationFactory;
@@ -88,19 +87,19 @@ public final class NerolandCoreForge {
         //?}
     }
 
-    /** End-of-server-tick hook for {@link RetentionSchedule}; the tick event's shape differs by Forge line. */
+    /** End-of-server-tick hook ({@link za.co.neroland.nerolandcore.CoreServerTick}); the tick event's shape differs by Forge line. */
     private static void registerRetentionTick() {
         //? if >=1.21.9 {
-        TickEvent.ServerTickEvent.Post.BUS.addListener(event -> RetentionSchedule.onServerTick(event.server()));
+        TickEvent.ServerTickEvent.Post.BUS.addListener(event -> za.co.neroland.nerolandcore.CoreServerTick.onServerTick(event.server()));
         //?} else if >=1.21.6 {
-        /*TickEvent.ServerTickEvent.Post.BUS.addListener(event -> RetentionSchedule.onServerTick(event.getServer()));
+        /*TickEvent.ServerTickEvent.Post.BUS.addListener(event -> za.co.neroland.nerolandcore.CoreServerTick.onServerTick(event.getServer()));
         *///?} else if >=1.20.5 {
         /*MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent.Post event) ->
-                RetentionSchedule.onServerTick(event.getServer()));
+                za.co.neroland.nerolandcore.CoreServerTick.onServerTick(event.getServer()));
         *///?} else {
         /*MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent event) -> {
             if (event.phase == TickEvent.Phase.END) {
-                RetentionSchedule.onServerTick(event.getServer());
+                za.co.neroland.nerolandcore.CoreServerTick.onServerTick(event.getServer());
             }
         });
         *///?}

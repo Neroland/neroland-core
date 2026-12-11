@@ -31,6 +31,8 @@ A bare id such as `reached_orbit` is treated as `nerolandcore:reached_orbit`. Se
 | `/neroland data eraseme` | any | Erases **your own** Neroland data across every system (opt-out / reset). |
 | `/neroland data erase <uuid>` | op 2 | Erases a specific player's Neroland data. |
 | `/neroland data purge-inactive` | op 2 | Erases data for every player inactive past the `dataRetentionDays` threshold. |
+| `/neroland veinmine` | any | Shows your [vein mining](Vein-Mining.md) level, vein size and XP to the next level. |
+| `/neroland veinmine setlevel <level>` | op 2 | Sets your own vein mining level (for testing). |
 
 See [Privacy & Data](Privacy-and-Data.md).
 
