@@ -71,6 +71,12 @@ It is never logged, never listed, and appears in your own data export at most as
 basis: complying with your erasure request (GDPR art. 6(1)(c) with art. 17; POPIA s 11(1)(c) with
 s 24). It is removed if you play again and a mod records a new pet for you.
 
+**Vein mining (1.34.0).** Core saves one number per player who has vein mined: their vein
+mining XP, keyed by UUID in `vein_mining.dat` (and its backup). It is in your data export, deleted by
+`/neroland data eraseme` and by the inactivity sweep, and never logged. Whether you hold the
+Vein Mine key and any vein in progress are kept in memory only and never saved. The client sends only
+"key down" or "key up".
+
 **Map layers (1.19.0).** Core holds no map data. The map layer API (`map` package) is a contract only:
 Core renders nothing, stores nothing, logs nothing about a map query and never calls a map provider on
 its own. Mods that offer map layers answer each query from data they already hold, scoped to the

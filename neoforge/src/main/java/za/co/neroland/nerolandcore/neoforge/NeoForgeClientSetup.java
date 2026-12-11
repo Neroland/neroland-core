@@ -40,10 +40,29 @@ public final class NeoForgeClientSetup {
         *///?}
     }
 
+    /** Vein mining (1.34.0): the Vein Mine key and the client tick that reports it. */
+    private static void registerVeinMining(IEventBus modEventBus) {
+        modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent event) ->
+                za.co.neroland.nerolandcore.client.veinmine.VeinMineKeys.all().forEach(event::register));
+        //? if >=1.20.5 {
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                (net.neoforged.neoforge.client.event.ClientTickEvent.Post event) ->
+                        za.co.neroland.nerolandcore.client.veinmine.VeinMineClient.tick());
+        //?} else {
+        /*net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                (net.neoforged.neoforge.event.TickEvent.ClientTickEvent event) -> {
+                    if (event.phase == net.neoforged.neoforge.event.TickEvent.Phase.END) {
+                        za.co.neroland.nerolandcore.client.veinmine.VeinMineClient.tick();
+                    }
+                });
+        *///?}
+    }
+
     //? if >=1.20.4 {
     public static void init(IEventBus modEventBus) {
         modEventBus.addListener(NeoForgeClientSetup::onRegisterScreens);
         registerNotifications(modEventBus);
+        registerVeinMining(modEventBus);
         // Nero Mods Demo (26.3+): the button on the singleplayer world list.
         //? if >=26.3 {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
@@ -78,6 +97,7 @@ public final class NeoForgeClientSetup {
     //?} else {
     /*public static void init(IEventBus modEventBus) {
         registerNotifications(modEventBus);
+        registerVeinMining(modEventBus);
         modEventBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) ->
                 event.enqueueWork(() -> {
                     net.minecraft.client.gui.screens.MenuScreens.register(ModMenuTypes.TRASH_CAN.get(), TrashCanScreen::new);

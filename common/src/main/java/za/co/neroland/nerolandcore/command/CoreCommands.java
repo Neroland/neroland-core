@@ -113,6 +113,12 @@ public final class CoreCommands {
                         .then(Commands.literal("purge-inactive")
                                 .requires(gamemasters())
                                 .executes(ctx -> purgeInactive(ctx))))
+                .then(Commands.literal("veinmine")
+                        .executes(ctx -> veinMineInfo(ctx))
+                        .then(Commands.literal("setlevel")
+                                .requires(gamemasters())
+                                .then(Commands.argument("level", CommandArguments.integer(1, 100))
+                                        .executes(ctx -> veinMineSetLevel(ctx)))))
                 .then(Commands.literal("meteor")
                         .then(Commands.literal("list")
                                 .executes(ctx -> {
@@ -211,6 +217,50 @@ public final class CoreCommands {
         }
         ctx.getSource().sendSuccess(
                 () -> Component.translatable("commands.nerolandcore.data.erased_self"), false);
+        return Command.SINGLE_SUCCESS;
+    }
+
+    /** {@code /neroland veinmine}: the caller's own vein mining level (1.34.0). */
+    private static int veinMineInfo(CommandContext<CommandSourceStack> ctx) {
+        ServerPlayer player = ctx.getSource().getPlayer();
+        if (player == null) {
+            ctx.getSource().sendFailure(Component.translatable("commands.nerolandcore.player_only"));
+            return 0;
+        }
+        if (!za.co.neroland.nerolandcore.config.CoreConfig.VEIN_MINING_ENABLED.get()) {
+            ctx.getSource().sendFailure(Component.translatable("commands.nerolandcore.veinmine.disabled"));
+            return 0;
+        }
+        MinecraftServer server = ctx.getSource().getServer();
+        int maxLevel = za.co.neroland.nerolandcore.config.CoreConfig.VEIN_MINING_MAX_LEVEL.get();
+        int xpPerLevel = za.co.neroland.nerolandcore.config.CoreConfig.VEIN_MINING_XP_PER_LEVEL.get();
+        int level = za.co.neroland.nerolandcore.veinmine.VeinMining.level(server, player.getUUID());
+        int blocks = za.co.neroland.nerolandcore.veinmine.VeinMining.maxBlocks(level);
+        if (level >= maxLevel) {
+            ctx.getSource().sendSuccess(() -> Component.translatable("commands.nerolandcore.veinmine.info_max",
+                    level, blocks), false);
+        } else {
+            long xp = za.co.neroland.nerolandcore.veinmine.VeinMineState.get(server).xp(player.getUUID());
+            long toNext = za.co.neroland.nerolandcore.veinmine.VeinRules.xpToReach(level + 1, xpPerLevel) - xp;
+            ctx.getSource().sendSuccess(() -> Component.translatable("commands.nerolandcore.veinmine.info",
+                    level, maxLevel, blocks, Math.max(0L, toNext)), false);
+        }
+        return Command.SINGLE_SUCCESS;
+    }
+
+    /** {@code /neroland veinmine setlevel <level>} (operators): set the caller's own level, for testing. */
+    private static int veinMineSetLevel(CommandContext<CommandSourceStack> ctx) {
+        ServerPlayer player = ctx.getSource().getPlayer();
+        if (player == null) {
+            ctx.getSource().sendFailure(Component.translatable("commands.nerolandcore.player_only"));
+            return 0;
+        }
+        int maxLevel = za.co.neroland.nerolandcore.config.CoreConfig.VEIN_MINING_MAX_LEVEL.get();
+        int level = Math.max(1, Math.min(maxLevel, ctx.getArgument("level", Integer.class)));
+        long xp = za.co.neroland.nerolandcore.veinmine.VeinRules.xpToReach(level,
+                za.co.neroland.nerolandcore.config.CoreConfig.VEIN_MINING_XP_PER_LEVEL.get());
+        za.co.neroland.nerolandcore.veinmine.VeinMineState.get(ctx.getSource().getServer()).setXp(player.getUUID(), xp);
+        ctx.getSource().sendSuccess(() -> Component.translatable("commands.nerolandcore.veinmine.set", level), false);
         return Command.SINGLE_SUCCESS;
     }
 

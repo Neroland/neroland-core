@@ -48,12 +48,17 @@ public final class CoreData {
         registerProviderErasers();
         PlayerDataErasure.register(PlayerActivity::eraseFor);
         PlayerDataErasure.register(LinkAlerts::eraseFor);
+        PlayerDataErasure.register(za.co.neroland.nerolandcore.veinmine.VeinMineState::eraseFor);
+        // Memory-only state: the Vein Mine key state and any running vein.
+        PlayerDataErasure.register((server, uuid) -> {
+            za.co.neroland.nerolandcore.veinmine.VeinMining.forget(uuid);
+        });
         PlayerDataExport.register("nerolandcore", CoreData::export);
     }
 
     /**
      * Core's own section of a player's data export: their per-player gates and material milestones,
-     * when they were last seen (the retention clock) and their NeroLink alerts. Currency and reputation
+     * when they were last seen (the retention clock) and their NeroLink alerts and their vein mining XP. Currency and reputation
      * are owned by their provider mods, which export them in their own sections.
      */
     static JsonElement export(MinecraftServer server, UUID player) {
@@ -88,7 +93,15 @@ public final class CoreData {
             alerts.add(row);
         }
         out.add("linkAlerts", alerts);
-        if (gates.isEmpty() && milestones.size() == 0 && seen == null && alerts.isEmpty()) {
+        za.co.neroland.nerolandcore.veinmine.VeinMineState veins = za.co.neroland.nerolandcore.veinmine.VeinMineState.get(server);
+        boolean vein = veins.hasRecord(player);
+        if (vein) {
+            JsonObject veinMining = new JsonObject();
+            veinMining.addProperty("xp", veins.xp(player));
+            veinMining.addProperty("level", za.co.neroland.nerolandcore.veinmine.VeinMining.level(server, player));
+            out.add("veinMining", veinMining);
+        }
+        if (gates.isEmpty() && milestones.size() == 0 && seen == null && alerts.isEmpty() && !vein) {
             return null;
         }
         return out;

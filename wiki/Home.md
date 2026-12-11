@@ -25,6 +25,7 @@ Built for **Minecraft 26.1.2 and 26.2** on **NeoForge, Forge, and Fabric**.
 - [Side Configuration](Side-Config.md) — the per-face input/output/power/disabled control every machine shares.
 - [Configurator](Configurator.md) — the one wrench every Nero mod's machines answer to (1.33.0).
 - [Upgrade Modules](Upgrade-Modules.md) — the Speed, Efficiency, Range and Capacity Modules every machine accepts (1.33.0).
+- [Vein Mining](Vein-Mining.md) — hold a key to break a whole ore vein or tree, costing hunger, with levels (1.34.0).
 - Storage blocks — passive endpoints Core ships: [Battery](Battery.md), [Fluid Tank](Fluid-Tank.md),
   [Gas Tank](Gas-Tank.md), [Item Store](Item-Store.md), [Trash Can](Trash-Can.md), and the [Creative Source Blocks](Creative-Source-Blocks.md).
 - [Ores](Ores.md) — every Nero ore and its raw material, owned by Core since 1.25.0.

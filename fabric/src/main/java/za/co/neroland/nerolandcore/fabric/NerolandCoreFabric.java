@@ -13,7 +13,6 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 
 import za.co.neroland.nerolandcore.NerolandCoreCommon;
 import za.co.neroland.nerolandcore.command.CoreCommands;
-import za.co.neroland.nerolandcore.data.RetentionSchedule;
 import za.co.neroland.nerolandcore.network.CoreNetwork;
 import za.co.neroland.nerolandcore.recipe.RecipeViewerSync;
 import za.co.neroland.nerolandcore.telemetry.NerolandCoreTelemetry;
@@ -38,8 +37,8 @@ public final class NerolandCoreFabric implements ModInitializer {
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
                 CoreNetwork.onPlayerJoin(handler.player));
 
-        // Scheduled data-retention housekeeping (server start, then daily).
-        ServerTickEvents.END_SERVER_TICK.register(RetentionSchedule::onServerTick);
+        // End of every server tick: data-retention housekeeping, vein mining.
+        ServerTickEvents.END_SERVER_TICK.register(za.co.neroland.nerolandcore.CoreServerTick::onServerTick);
 
         // Nero Mods Demo (26.3+): build a new demo world's hub and exhibits once the server has started.
         //? if >=26.3 {

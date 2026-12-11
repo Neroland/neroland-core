@@ -8,6 +8,32 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.34.0] - 2026-12-11
+
+### Added
+
+- **Vein mining.** Hold the new Vein Mine key (default the grave accent key, rebindable under Neroland) while
+  breaking an ore or a log, and the touching blocks of the same kind break one after another, each as if broken by
+  hand (tool wear, drops, Fortune and Silk Touch, protection checks). A vein stops when the key is let go, the player
+  is too hungry, the player walks away or changes dimension, or the tool would break. Never in Creative.
+- Vein mining **levels** 1 to 30: one XP per extra block; level N to N+1 takes 20 x N XP. Veins grow from 6 blocks at
+  level 1 to 64 at level 30 and speed up from 5 to 10 blocks a second. A message shows each new level.
+- Vein mining uses the **hunger bar**: each extra block adds 0.3 food exhaustion at level 1, down to 0.15 at level 30,
+  and no vein starts or continues at food level 6 or lower.
+- Block tag `nerolandcore:vein_mineable`: every vanilla ore, Nether quartz ore, Ancient Debris, every log and
+  `c:ores`.
+- `/neroland veinmine` (your level) and `/neroland veinmine setlevel <level>` (operators).
+- Config keys `veinMiningEnabled`, `veinMiningAnyBlock`, `veinMiningMaxLevel`, `veinMiningXpPerLevel`,
+  `veinMiningBlocksAtFirstLevel`, `veinMiningBlocksAtMaxLevel`, `veinMiningTicksPerBlockAtFirstLevel`,
+  `veinMiningTicksPerBlockAtMaxLevel`, `veinMiningHungerCostAtFirstLevel`, `veinMiningHungerCostAtMaxLevel` and
+  `veinMiningMinFoodLevel`, all set by the server.
+- Wiki page *Vein Mining*.
+
+### Changed
+
+- Vein mining XP is stored per player in `vein_mining.dat`, included in data exports and removed on erasure.
+- NeoForge 26.4 updated to 26.4.0.19-beta.
+
 ## [1.33.0] - 2026-12-11
 
 ### Added

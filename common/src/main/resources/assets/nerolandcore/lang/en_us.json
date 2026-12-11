@@ -234,5 +234,12 @@
   "block.nerolandcore.embedded_meteor_ore": "Embedded Meteor Ore",
   "block.nerolandcore.embedded_meteor_ore.tooltip": "Meteor rock with raw material caught inside. Mine it.",
   "item.nerolandcore.embedded_meteor_ore": "Embedded Meteor Ore",
-  "hud.nerolandcore.notification.more": "+%s more"
+  "hud.nerolandcore.notification.more": "+%s more",
+  "key.category.nerolandcore.nerolandcore": "Neroland",
+  "key.nerolandcore.vein_mine": "Vein Mine (hold)",
+  "message.nerolandcore.vein_mining.level_up": "Vein mining level %s: veins of up to %s blocks",
+  "commands.nerolandcore.veinmine.info": "Vein mining level %s of %s: veins of up to %s blocks, %s XP to the next level",
+  "commands.nerolandcore.veinmine.info_max": "Vein mining level %s (highest): veins of up to %s blocks",
+  "commands.nerolandcore.veinmine.disabled": "Vein mining is turned off on this server",
+  "commands.nerolandcore.veinmine.set": "Your vein mining level is now %s"
 }

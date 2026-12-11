@@ -118,6 +118,43 @@ public final class CoreConfig {
             "hudNotificationsCorner", "TOP_LEFT", false,
             "Where the notifications stack: TOP_LEFT or TOP_RIGHT.");
 
+    // --- Vein mining (server-authoritative) ---------------------------------------
+    // Core 1.34.0: hold the Vein Mine key while breaking a block in the nerolandcore:vein_mineable tag and the
+    // touching blocks of the same kind break one after another. Levels are saved per player (veinmine/).
+    public static final ConfigValue<Boolean> VEIN_MINING_ENABLED = SCHEMA.bool(
+            "veinMiningEnabled", true, true,
+            "Allow vein mining (hold the Vein Mine key while breaking an ore or log).");
+    public static final ConfigValue<Boolean> VEIN_MINING_ANY_BLOCK = SCHEMA.bool(
+            "veinMiningAnyBlock", false, true,
+            "Vein mine any block, not only those in the nerolandcore:vein_mineable tag (block entities never).");
+    public static final ConfigValue<Integer> VEIN_MINING_MAX_LEVEL = SCHEMA.intRange(
+            "veinMiningMaxLevel", 30, 1, 100, true,
+            "Highest vein mining level.");
+    public static final ConfigValue<Integer> VEIN_MINING_XP_PER_LEVEL = SCHEMA.intRange(
+            "veinMiningXpPerLevel", 20, 1, 100000, true,
+            "Vein mining XP for level N to N+1 is this times N. One XP per extra block a vein breaks.");
+    public static final ConfigValue<Integer> VEIN_MINING_BLOCKS_AT_FIRST_LEVEL = SCHEMA.intRange(
+            "veinMiningBlocksAtFirstLevel", 6, 2, 1024, true,
+            "Most blocks one vein breaks at level 1, the first block included.");
+    public static final ConfigValue<Integer> VEIN_MINING_BLOCKS_AT_MAX_LEVEL = SCHEMA.intRange(
+            "veinMiningBlocksAtMaxLevel", 64, 2, 1024, true,
+            "Most blocks one vein breaks at the highest level; levels in between grow evenly.");
+    public static final ConfigValue<Integer> VEIN_MINING_TICKS_PER_BLOCK_AT_FIRST_LEVEL = SCHEMA.intRange(
+            "veinMiningTicksPerBlockAtFirstLevel", 4, 1, 200, true,
+            "Ticks between two blocks of a vein at level 1 (20 ticks = 1 second).");
+    public static final ConfigValue<Integer> VEIN_MINING_TICKS_PER_BLOCK_AT_MAX_LEVEL = SCHEMA.intRange(
+            "veinMiningTicksPerBlockAtMaxLevel", 2, 1, 200, true,
+            "Ticks between two blocks of a vein at the highest level.");
+    public static final ConfigValue<Double> VEIN_MINING_HUNGER_COST_AT_FIRST_LEVEL = SCHEMA.doubleRange(
+            "veinMiningHungerCostAtFirstLevel", 0.3D, 0.0D, 40.0D, true,
+            "Food exhaustion each extra block of a vein adds at level 1 (4 exhaustion = 1 hunger point).");
+    public static final ConfigValue<Double> VEIN_MINING_HUNGER_COST_AT_MAX_LEVEL = SCHEMA.doubleRange(
+            "veinMiningHungerCostAtMaxLevel", 0.15D, 0.0D, 40.0D, true,
+            "Food exhaustion each extra block of a vein adds at the highest level.");
+    public static final ConfigValue<Integer> VEIN_MINING_MIN_FOOD_LEVEL = SCHEMA.intRange(
+            "veinMiningMinFoodLevel", 6, 0, 19, true,
+            "A vein will not start, and stops, once the player's food level is at or below this (6 = cannot sprint).");
+
     // --- Local-only toggles -------------------------------------------------
     public static final ConfigValue<Boolean> DEBUG_LOGGING = SCHEMA.bool(
             "debugLogging", false, false,

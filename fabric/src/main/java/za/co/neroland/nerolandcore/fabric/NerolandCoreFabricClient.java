@@ -1,6 +1,12 @@
 package za.co.neroland.nerolandcore.fabric;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+//? if >=26.1 {
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+//?} else {
+/*import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+*///?}
 //? if >=1.21.6 {
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 //?} else {
@@ -41,6 +47,13 @@ public final class NerolandCoreFabricClient implements ClientModInitializer {
         //?} else {
         /*HudRenderCallback.EVENT.register((graphics, delta) -> NotificationHud.render(graphics));
         *///?}
+        // Vein mining (1.34.0): the Vein Mine key and the client tick that reports it.
+        //? if >=26.1 {
+        za.co.neroland.nerolandcore.client.veinmine.VeinMineKeys.all().forEach(KeyMappingHelper::registerKeyMapping);
+        //?} else {
+        /*za.co.neroland.nerolandcore.client.veinmine.VeinMineKeys.all().forEach(KeyBindingHelper::registerKeyBinding);
+        *///?}
+        ClientTickEvents.END_CLIENT_TICK.register(mc -> za.co.neroland.nerolandcore.client.veinmine.VeinMineClient.tick());
         // Nero Mods Demo (26.3+): the button on the singleplayer world list.
         //? if >=26.3 {
         net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.AFTER_INIT.register((client, screen, w, h) ->

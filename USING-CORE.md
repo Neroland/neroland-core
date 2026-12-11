@@ -116,6 +116,7 @@ floor loads happily against a Core that is too old and then fails at runtime):
 | Map lines, fields, ranges, height bands, system chart, marker cards, located alerts | `1.27.0` |
 | HUD notification stack (`za.co.neroland.nerolandcore.client.notify`) | `1.28.0` |
 | Configurator and upgrade modules (`sideconfig.ConfiguratorItem`, `ConfiguratorTool.Tunable`, `upgrade.UpgradeModules`) | `1.33.0` |
+| Vein mining (`veinmine`, tag `nerolandcore:vein_mineable`) | `1.34.0` |
 
 ## Map layers
 
@@ -395,6 +396,13 @@ OreBehaviours.register(CoreOres.HEMATITE_ORE.id(), new MyOreBehaviour()); // mod
 
 Add an Ore Reclaimer conversion for a new ore with a datapack file in `data/<namespace>/neroland/ore_reclaiming/`
 (see the wiki's *Ore Reclaimer* page).
+
+## Vein mining
+
+Since **1.34.0** Core vein mines ores and logs; each extra block costs the player food exhaustion (the hunger bar).
+
+To make your ores vein mineable, add them to the block tag `nerolandcore:vein_mineable` (blocks in `c:ores` are
+already in it). Blocks with a block entity are never vein mined.
 
 ## Configurator and upgrade modules
 
