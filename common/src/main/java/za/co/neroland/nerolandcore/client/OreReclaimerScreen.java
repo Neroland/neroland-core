@@ -36,12 +36,12 @@ public class OreReclaimerScreen extends AbstractContainerScreen<OreReclaimerMenu
     }
 
     //? if >=26.4 {
-    /*@Override
-    public void extractContents(GuiGraphicsExtractor g) {
-    *///?} else if >=26.1 {
     @Override
+    public void extractContents(GuiGraphicsExtractor g) {
+    //?} else if >=26.1 {
+    /*@Override
     public void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-    //?} else {
+    *///?} else {
     /*@Override
     public void render(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         super.render(g, mouseX, mouseY, partialTick);
@@ -82,10 +82,10 @@ public class OreReclaimerScreen extends AbstractContainerScreen<OreReclaimerMenu
         g.text(this.font, status, x + (w - this.font.width(status)) / 2, y + STATUS_Y, color, false);
 
         //? if >=26.4 {
-        /*super.extractContents(g);
-        *///?} else if >=26.1 {
-        super.extractContents(g, mouseX, mouseY, partialTick);
-        //?}
+        super.extractContents(g);
+        //?} else if >=26.1 {
+        /*super.extractContents(g, mouseX, mouseY, partialTick);
+        *///?}
     }
 
     private Component status() {

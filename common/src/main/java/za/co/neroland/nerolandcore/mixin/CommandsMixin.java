@@ -19,11 +19,11 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 public abstract class CommandsMixin {
 
     //? if >=26.4 {
-    /*@ModifyArg(method = "<init>", require = 0, at = @At(value = "INVOKE",
+    @ModifyArg(method = "<init>", require = 0, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/commands/SuggestionBox;fromFullTree(Lcom/mojang/brigadier/CommandDispatcher;)Lnet/minecraft/commands/SuggestionBox;"))
     private CommandDispatcher<CommandSourceStack> nerolandcore$adaptTree(CommandDispatcher<CommandSourceStack> dispatcher) {
         za.co.neroland.nerolandcore.command.CommandArguments.adaptTree(dispatcher);
         return dispatcher;
     }
-    *///?}
+    //?}
 }

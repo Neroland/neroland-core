@@ -24,27 +24,27 @@ import za.co.neroland.nerolandcore.client.ItemHighlights;
  * </ul>
  */
 //? if >=26.4 {
-/*@Mixin(net.minecraft.client.gui.components.inventory.SlotWidget.class)
-*///?} else {
-@Mixin(AbstractContainerScreen.class)
-//?}
+@Mixin(net.minecraft.client.gui.components.inventory.SlotWidget.class)
+//?} else {
+/*@Mixin(AbstractContainerScreen.class)
+*///?}
 abstract class AbstractContainerScreenMixin {
 
     //? if >=26.4 {
-    /*@Inject(method = "extractWidgetRenderState", at = @At("HEAD"))
+    @Inject(method = "extractWidgetRenderState", at = @At("HEAD"))
     private void nerolandcore$extractSlotHighlight(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         net.minecraft.client.gui.components.inventory.SlotWidget self =
                 (net.minecraft.client.gui.components.inventory.SlotWidget) (Object) this;
         // The widget draws its item one pixel inside its 18x18 box.
         ItemHighlights.extractSlotHighlight(graphics, self.slot(), self.getX() + 1, self.getY() + 1);
     }
-    *///?} else if >=26.1 {
-    @Inject(method = "extractSlot", at = @At("HEAD"))
+    //?} else if >=26.1 {
+    /*@Inject(method = "extractSlot", at = @At("HEAD"))
     private void nerolandcore$extractSlotHighlight(
             GuiGraphicsExtractor graphics, Slot slot, int mouseX, int mouseY, CallbackInfo ci) {
         ItemHighlights.extractSlotHighlight(graphics, slot);
     }
-    //?} else if >=1.21.11 {
+    *///?} else if >=1.21.11 {
     /*@Inject(method = "renderSlot", at = @At("HEAD"))
     private void nerolandcore$extractSlotHighlight(
             GuiGraphicsExtractor graphics, Slot slot, int mouseX, int mouseY, CallbackInfo ci) {

@@ -1,7 +1,7 @@
 package za.co.neroland.nerolandcore.demo;
 
 //? if >=26.3 {
-/*import java.util.List;
+import java.util.List;
 import java.util.function.Consumer;
 
 import net.minecraft.client.Minecraft;
@@ -70,11 +70,11 @@ public final class DemoClient {
         return DemoRegistry.available();
     }
 }
-*///?} else {
-// The Nero Mods Demo needs Minecraft 26.3 or newer; on older lines this class is an empty placeholder.
+//?} else {
+/*// The Nero Mods Demo needs Minecraft 26.3 or newer; on older lines this class is an empty placeholder.
 public final class DemoClient {
 
     private DemoClient() {
     }
 }
-//?}
+*///?}

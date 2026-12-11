@@ -38,7 +38,7 @@ public final class ValueInput {
 
 *///?}
 //? if >=1.21.5 && <1.21.6 {
-/*    public int getIntOr(String key, int fallback) {
+    /*public int getIntOr(String key, int fallback) {
         return this.tag.getIntOr(key, fallback);
     }
 
@@ -55,7 +55,7 @@ public final class ValueInput {
     }
 *///?}
 //? if <1.21.5 {
-/*    public int getIntOr(String key, int fallback) {
+    /*public int getIntOr(String key, int fallback) {
         return this.tag.contains(key, Tag.TAG_ANY_NUMERIC) ? this.tag.getInt(key) : fallback;
     }
 
@@ -72,7 +72,7 @@ public final class ValueInput {
     }
 *///?}
 //? if <1.21.6 {
-/*    public <T> Optional<T> read(String key, Codec<T> codec) {
+    /*public <T> Optional<T> read(String key, Codec<T> codec) {
         Tag value = this.tag.get(key);
         if (value == null) {
             return Optional.empty();

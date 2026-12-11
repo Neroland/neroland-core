@@ -61,15 +61,15 @@ public class NeroOreBlock extends Block {
     }
 
     //? if >=26.3 {
-    /*@Override
+    @Override
     public void playerDestroy(net.minecraft.server.level.ServerLevel level, net.minecraft.server.level.ServerPlayer player,
             BlockPos pos, BlockState state,
             @Nullable BlockEntity blockEntity, ItemStack tool) {
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state,
             @Nullable BlockEntity blockEntity, ItemStack tool) {
-    //?}
+    *///?}
         super.playerDestroy(level, player, pos, state, blockEntity, tool);
         if (!level.isClientSide()) {
             OreBehaviour behaviour = behaviour();
