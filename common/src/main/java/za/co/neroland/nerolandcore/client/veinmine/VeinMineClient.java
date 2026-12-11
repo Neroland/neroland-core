@@ -37,7 +37,12 @@ public final class VeinMineClient {
             // does, and has no channel for the key.
             return;
         }
-        boolean held = mc.screen == null && VeinMineKeys.VEIN_MINE.isDown();
+        //? if <26.2 {
+        /*boolean noScreen = mc.screen == null;
+        *///?} else {
+        boolean noScreen = mc.gui.screen() == null;
+        //?}
+        boolean held = noScreen && VeinMineKeys.VEIN_MINE.isDown();
         if (held != sentHeld) {
             sentHeld = held;
             Services.NETWORK.sendToServer(new VeinMineKeyPayload(held));

@@ -7,7 +7,6 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
 //?}
 
-import org.lwjgl.glfw.GLFW;
 
 import za.co.neroland.nerolandcore.NerolandCoreCommon;
 
@@ -19,6 +18,9 @@ import za.co.neroland.nerolandcore.NerolandCoreCommon;
  */
 public final class VeinMineKeys {
 
+    /** GLFW_KEY_GRAVE_ACCENT; GLFW is not on the 26.x compile classpath. */
+    private static final int GRAVE_ACCENT = 96;
+
     //? if >=1.21.9 {
     public static final KeyMapping.Category CATEGORY =
             KeyMapping.Category.register(Identifier.fromNamespaceAndPath(NerolandCoreCommon.MOD_ID, NerolandCoreCommon.MOD_ID));
@@ -27,7 +29,7 @@ public final class VeinMineKeys {
     *///?}
 
     public static final KeyMapping VEIN_MINE =
-            new KeyMapping("key.nerolandcore.vein_mine", GLFW.GLFW_KEY_GRAVE_ACCENT, CATEGORY);
+            new KeyMapping("key.nerolandcore.vein_mine", GRAVE_ACCENT, CATEGORY);
 
     private static final List<KeyMapping> ALL = List.of(VEIN_MINE);
 
