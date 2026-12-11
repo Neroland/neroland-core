@@ -73,7 +73,15 @@ major:
 - **Item sources** (added in 1.15.0) — `item.ItemSource`, `item.ItemSources`.
 - **Machines / power / upgrades** — `NeroEnergyStorage`, `EnergyBuffer`,
   `EnergyConversions`, `AbstractMachineBlockEntity`, `UpgradeType`, `UpgradeContainer`,
-  `UpgradeModifiers`.
+  `UpgradeModifiers`. Added in 1.33.0: `upgrade.UpgradeModules` (`CLASSIFIER`, `typeOf`,
+  `isModule`, `tagFor` and the four tag keys), `upgrade.UpgradeModuleItem`, the
+  `neroland:upgrades/*` item-tag ids and the item ids `nerolandcore:speed_module`,
+  `efficiency_module`, `range_module`, `capacity_module`.
+- **Side configuration tools** (added in 1.33.0) — `sideconfig.ConfiguratorItem` (its public
+  static helpers), `sideconfig.ConfiguratorState` (+ `Link`, `Snapshot`), the
+  `ConfiguratorTool.Tunable` hook, the `nerolandcore:configurator` item id and the
+  `nerolandcore:configurator_state` component id. `registry.ModDataComponents` is reached
+  through the `ConfiguratorItem` helpers.
 - **Storage (fluid / gas)** — `NeroFluidStorage`, `FluidBuffer`, `NeroGasStorage`,
   `GasBuffer`, `NeroGases`, and the `nerolandcore:fluid` / `nerolandcore:gas` capabilities
   (added in 1.1.0; see below).

@@ -10,11 +10,10 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Server-side cycle-mode API for an in-world configurator (wrench-style) tool. Per
- * the side-config design's resolved open question, <b>Core ships this API and the
- * actual item lives in a content mod</b> (Nerotech): the item's {@code useOn} /
- * {@code use} handlers call these helpers, so the routing model and validation stay
- * in Core while the item, texture and recipe stay in the content mod.
+ * Server-side cycle-mode API for an in-world configurator (wrench-style) tool. Since
+ * 1.33.0 Core also ships the item itself, {@link ConfiguratorItem}
+ * ({@code nerolandcore:configurator}), whose {@code useOn} / {@code use} handlers call
+ * these helpers, so every Nero mod's machines answer to the same wrench.
  *
  * <p>All methods are server-authoritative and operate directly on the targeted
  * machine's {@link SideConfigComponent}; copy/paste round-trips a compact snapshot

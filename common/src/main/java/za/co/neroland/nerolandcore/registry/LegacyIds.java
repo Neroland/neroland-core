@@ -18,6 +18,9 @@ import org.jetbrains.annotations.Nullable;
  *       variants and the Trash Can. Blocks, items and block-entity types.</li>
  *   <li>Every Nero ore and the raw material it drops (Core 1.25.0): Nerospace's planet ores, NeroEvents'
  *       Embedded Meteor Ore and NeroPower's Pallurite Dust. Blocks and items.</li>
+ *   <li>The shared machine tools (Core 1.33.0): the Configurator and the Speed, Efficiency, Range and
+ *       Capacity Modules from NeroTech, NeroColonies, NeroAgriculture, Nerospace, NeroLogistics and
+ *       NeroSecurity, plus Nerospace's copy of the Sentry test block. Items (and that one block).</li>
  * </ul>
  *
  * <p>The table is consulted by {@code MappedRegistryLegacyAliasMixin} on every loader, by NeoForge's
@@ -46,15 +49,27 @@ public final class LegacyIds {
             "raw_hematite", "cindrite", "glacite", "voidglass", "brine_salt", "raw_vent_sulfide",
             "raw_europium");
 
+    private static final List<String> MODULES = List.of(
+            "speed_module", "efficiency_module", "range_module", "capacity_module");
+
     private static final Map<String, Set<String>> BLOCKS_AND_ITEMS = new LinkedHashMap<>();
     private static final Map<String, Set<String>> BLOCK_ENTITY_TYPES = new LinkedHashMap<>();
 
     static {
         Set<String> nerospace = new LinkedHashSet<>(STORAGE);
         nerospace.addAll(NEROSPACE_ORES);
+        // 1.33.0: shared machine tools.
+        nerospace.addAll(List.of("configurator", "speed_module", "efficiency_module", "sentry_test"));
         BLOCKS_AND_ITEMS.put("nerospace", Set.copyOf(nerospace));
         BLOCKS_AND_ITEMS.put("neroevents", Set.of("embedded_meteor_ore"));
         BLOCKS_AND_ITEMS.put("neropower", Set.of("pallurite_dust"));
+        Set<String> nerotech = new LinkedHashSet<>(List.of("configurator"));
+        nerotech.addAll(MODULES);
+        BLOCKS_AND_ITEMS.put("nerotech", Set.copyOf(nerotech));
+        BLOCKS_AND_ITEMS.put("nerocolonies", Set.copyOf(MODULES));
+        BLOCKS_AND_ITEMS.put("neroagriculture", Set.of("speed_module", "efficiency_module"));
+        BLOCKS_AND_ITEMS.put("nerologistics", Set.of("configurator"));
+        BLOCKS_AND_ITEMS.put("nerosecurity", Set.of("range_module"));
         BLOCK_ENTITY_TYPES.put("nerospace", Set.copyOf(STORAGE));
     }
 

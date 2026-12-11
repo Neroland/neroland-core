@@ -136,9 +136,41 @@ colour-coded by `SideModeColors`. The downstream screen forwards `render` and
 ## Configurator
 
 `Configurator` is the server-side cycle-mode API for an in-world wrench: `cycle`,
-`read`, `snapshot`, and `apply`. Core ships the API; the item, its texture and recipe
-ship in a content mod (Nerotech), which calls these from the item's `useOn` (and
-stashes copy/paste snapshots in its own stack NBT).
+`read`, `snapshot`, and `apply`. Since 1.33.0 Core also ships the item,
+`sideconfig.ConfiguratorItem` (`nerolandcore:configurator`, recipe and texture
+included), which every Nero mod's machines answer to. Mods no longer ship their own.
+
+Controls: right-click a machine face cycles its mode, sneak + right-click reads it;
+in copy/paste mode right-click copies the whole side config and sneak + right-click
+pastes onto any machine (only the channels the target declares). Right-click the air
+selects the channel (automatic, items, fluids, gas, power); sneak + right-click the air
+toggles configure and copy/paste mode. With a channel selected, cycle and read use it
+on machines that declare it; otherwise (and in automatic) items, else power, else the
+first declared channel.
+
+The tool's state lives in the `nerolandcore:configurator_state` data component
+(`sideconfig.ConfiguratorState`; stack NBT before 1.20.5): mode, selected channel,
+clipboard and an optional pending link source (a block position and a dimension id,
+no player data).
+
+Hooks for block entities, all on `ConfiguratorTool`:
+
+- `Target.configure(UseOnContext)`: runs first on every use; anything but `PASS` wins.
+- `PowerReadout.showPower(ServerPlayer, long)`: sneak-use shows a power reading.
+- `Tunable` (1.33.0): `int configuratorTuning()` and `void applyConfiguratorTuning(int)`.
+  Copy stores the tuning (when zero or more) beside the side config, paste applies it to
+  any `Tunable` target. NeroTech's overclock preset is an example.
+
+Helpers for a `Target` hook (all static on `ConfiguratorItem`): `state(ItemStack)`,
+`setState(ItemStack, ConfiguratorState)`, `selectedChannel(ItemStack)` (null =
+automatic), `linkSource(ItemStack)` → `Optional<ConfiguratorState.Link>`,
+`setLinkSource(ItemStack, Link)` (null forgets it), `tell(Player, Component)` (action
+bar) and `channelName(Channel)`. A link hook keeps its first end with
+`setLinkSource(stack, ConfiguratorState.Link.of(pos, dimensionId))`.
+
+A machine block that opens a GUI on plain right-click must let the wrench through:
+return `PASS` (or the line's "try the item" result) from its use handler while a
+`ConfiguratorTool` item is held, or only the sneak interactions reach the item.
 
 ## Privacy (POPIA / GDPR)
 

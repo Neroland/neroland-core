@@ -6,7 +6,11 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.context.UseOnContext;
 
-/** A handheld configurator that can interact with targets belonging to other mods. */
+/**
+ * A handheld configurator that can interact with targets belonging to other mods. Core's own is
+ * {@link ConfiguratorItem}; a block entity takes part by implementing {@link Target},
+ * {@link PowerReadout} or {@link Tunable}.
+ */
 public interface ConfiguratorTool {
 
     interface PowerReadout {
@@ -15,6 +19,23 @@ public interface ConfiguratorTool {
 
     interface Target {
         InteractionResult configure(UseOnContext context);
+    }
+
+    /**
+     * A block entity with one extra setting the Configurator copies and pastes alongside its side config,
+     * such as NeroTech's overclock preset. Copy stores {@link #configuratorTuning()} on the tool; paste hands
+     * it back through {@link #applyConfiguratorTuning(int)} on any block entity that implements this,
+     * whatever its type. The value is the implementer's own encoding (an ordinal, say), and must be zero or
+     * more: a negative value means "nothing to copy". Called on the server only.
+     *
+     * @since 1.33.0
+     */
+    interface Tunable {
+        /** The setting to copy, zero or more; negative when there is nothing to copy. */
+        int configuratorTuning();
+
+        /** Applies a copied setting. Clamp or ignore a value this block does not know. */
+        void applyConfiguratorTuning(int tuning);
     }
 
     static InteractionResult useTarget(UseOnContext context) {

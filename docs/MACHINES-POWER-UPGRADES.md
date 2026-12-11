@@ -52,16 +52,26 @@ and override `saveAdditional`/`loadAdditional` for your own extra state (call
 
 `UpgradeType` (SPEED, EFFICIENCY, RANGE, CAPACITY) describes a module's effect. A
 machine embeds an `UpgradeContainer` of slots and supplies a `Classifier` mapping a
-stack to its type — so **Core doesn't ship the module items**; a downstream mod
-defines the items and the mapping (often a tag check):
+stack to its type. Since 1.33.0 Core ships the four module items
+(`nerolandcore:speed_module`, `efficiency_module`, `range_module`, `capacity_module`,
+class `upgrade.UpgradeModuleItem`) and the shared classifier, so every machine should use:
 
 ```java
-static UpgradeType classifyUpgrade(ItemStack stack) {
-    if (stack.is(MyTags.SPEED_MODULE)) return UpgradeType.SPEED;
-    if (stack.is(MyTags.EFFICIENCY_MODULE)) return UpgradeType.EFFICIENCY;
-    return null; // not a module
-}
+this.upgrades = new UpgradeContainer(4, UpgradeModules.CLASSIFIER, this::setChanged);
 ```
+
+`UpgradeModules.CLASSIFIER` returns the type of a Core module card, or of any item in
+the item tags `neroland:upgrades/speed`, `neroland:upgrades/efficiency`,
+`neroland:upgrades/range` and `neroland:upgrades/capacity` (`UpgradeModules.SPEED_TAG`,
+`EFFICIENCY_TAG`, `RANGE_TAG`, `CAPACITY_TAG`, or `UpgradeModules.tagFor(type)`); `null`
+otherwise. `UpgradeModules.typeOf(stack)` and `isModule(stack)` answer the same question
+directly. A mod with its own module-like item adds it to a tag rather than writing its
+own classifier. Each module ships a crafting recipe from vanilla items and a Nero Alloy
+ingot (`#c:ingots/nero_alloy`), and is in `neroland:highlight/upgrades`.
+
+Old ids from the mods that used to register their own copies (for example
+`nerotech:speed_module`, `nerocolonies:capacity_module`) load as the Core items
+(`registry/LegacyIds`).
 
 `UpgradeModifiers` turns module counts into multipliers — `speedMultiplier()`,
 `energyMultiplier()`, `capacityMultiplier()`, `rangeBonus()` — applying a
@@ -69,6 +79,13 @@ configurable diminishing curve (`upgradeStackingDiminish`) and hard caps. Slot c
 is clamped to `upgradeModuleSlotCap`. Because every machine across every mod uses this
 one resolver, modules are interchangeable and balance is tuned in one place
 (`CoreConfig`).
+
+## Configurator
+
+Core ships the Configurator (`nerolandcore:configurator`, `sideconfig.ConfiguratorItem`)
+since 1.33.0: the wrench for side configuration on every Nero mod's machines. Its
+controls, state and hooks (`ConfiguratorTool.Target`, `PowerReadout`, `Tunable`) are in
+[`SIDE-CONFIG.md`](SIDE-CONFIG.md#configurator).
 
 ## Cross-loader energy interop
 
@@ -190,8 +207,8 @@ so a downstream tank and a Core tank are interchangeable on the same pipe networ
 
 ## What Core does not ship
 
-Core provides the framework plus these passive storage endpoints — but still **no concrete
-machines, generators, or upgrade-module items**, and no specific fluids or gases. Nerotech
-and NeroPower add those, extending `AbstractMachineBlockEntity`, registering against the
-energy/fluid/gas capabilities, defining their upgrade items + classifier, and naming their
-own fluids/gases.
+Core provides the framework plus these passive storage endpoints, the shared upgrade
+modules and the Configurator — but still **no concrete machines or generators**, and no
+specific fluids or gases. Nerotech and NeroPower add those, extending
+`AbstractMachineBlockEntity`, registering against the energy/fluid/gas capabilities, using
+`UpgradeModules.CLASSIFIER`, and naming their own fluids/gases.

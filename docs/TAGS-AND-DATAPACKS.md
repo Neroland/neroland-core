@@ -45,6 +45,12 @@ Membership drives the client-side coloured slot borders (see
 `"replace": false` and `"required": false` entries, exactly like
 `neroland:meteor/grindable`.
 
+Since 1.33.0 Core also owns the **upgrade-module tags** `neroland:upgrades/speed`,
+`neroland:upgrades/efficiency`, `neroland:upgrades/range` and
+`neroland:upgrades/capacity` (item tags, `data/neroland/tags/item/upgrades/`). Each holds
+Core's module of that type; `upgrade.UpgradeModules.CLASSIFIER` counts any item in one of
+them as that module in every machine built on Core's upgrade framework.
+
 Two further Core-owned `neroland:` families are documented separately because they tag
 things other than items:
 

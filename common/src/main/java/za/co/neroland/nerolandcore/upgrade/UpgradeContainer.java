@@ -13,8 +13,9 @@ import za.co.neroland.nerolandcore.config.CoreConfig;
  * A reusable bank of upgrade-module slots any machine embeds. It owns the slots and
  * counts modules by {@link UpgradeType}; {@link UpgradeModifiers} turns those counts
  * into effects. The host supplies a {@link Classifier} mapping a stack to its upgrade
- * type, so Core doesn't have to ship the module items itself — a downstream mod
- * defines the items and the mapping (often a simple tag check).
+ * type. Use {@link UpgradeModules#CLASSIFIER} (since 1.33.0): it accepts Core's shared
+ * module cards and anything in the {@code neroland:upgrades/*} item tags, so modules
+ * are interchangeable between every Nero mod's machines.
  *
  * <p>Slot count is clamped to {@link CoreConfig#UPGRADE_MODULE_SLOT_CAP} so the
  * server caps how many modules any machine can expose.

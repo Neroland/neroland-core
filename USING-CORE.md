@@ -115,6 +115,7 @@ floor loads happily against a Core that is too old and then fails at runtime):
 | Titan ore (`CoreOres.CLATHRATE_ORE`, `CoreOres.METHANE_CLATHRATE`) | `1.26.0` |
 | Map lines, fields, ranges, height bands, system chart, marker cards, located alerts | `1.27.0` |
 | HUD notification stack (`za.co.neroland.nerolandcore.client.notify`) | `1.28.0` |
+| Configurator and upgrade modules (`sideconfig.ConfiguratorItem`, `ConfiguratorTool.Tunable`, `upgrade.UpgradeModules`) | `1.33.0` |
 
 ## Map layers
 
@@ -394,6 +395,26 @@ OreBehaviours.register(CoreOres.HEMATITE_ORE.id(), new MyOreBehaviour()); // mod
 
 Add an Ore Reclaimer conversion for a new ore with a datapack file in `data/<namespace>/neroland/ore_reclaiming/`
 (see the wiki's *Ore Reclaimer* page).
+
+## Configurator and upgrade modules
+
+Since **1.33.0** Core ships the Configurator (`nerolandcore:configurator`) and the Speed, Efficiency, Range and
+Capacity Modules (`nerolandcore:speed_module`, `efficiency_module`, `range_module`, `capacity_module`). Do not
+register your own copies: old ids from the mods that did (`nerotech:`, `nerocolonies:`, `neroagriculture:`,
+`nerospace:`, `nerologistics:`, `nerosecurity:`) load as the Core items through `registry.LegacyIds`.
+
+- Upgrade slots: `new UpgradeContainer(slots, UpgradeModules.CLASSIFIER, onChange)`. The classifier accepts Core's
+  cards and any item in `neroland:upgrades/speed`, `efficiency`, `range` or `capacity`
+  (`UpgradeModules.SPEED_TAG` and so on). To make another item a module, tag it.
+- Machine blocks that open a GUI let the Configurator through: return `PASS` from the use handler while a
+  `ConfiguratorTool` item is held.
+- Block-specific wrench behaviour: implement `ConfiguratorTool.Target` on the block entity. Keep a pending link
+  on the tool with `ConfiguratorItem.linkSource(stack)` / `setLinkSource(stack, link)`, read the player's channel
+  with `ConfiguratorItem.selectedChannel(stack)`, answer with `ConfiguratorItem.tell(player, message)`.
+- An extra setting copied and pasted with the side config (an overclock preset, say): implement
+  `ConfiguratorTool.Tunable`.
+
+See [`docs/SIDE-CONFIG.md`](docs/SIDE-CONFIG.md) and [`docs/MACHINES-POWER-UPGRADES.md`](docs/MACHINES-POWER-UPGRADES.md).
 
 ## Demo worlds
 

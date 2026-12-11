@@ -36,6 +36,20 @@ variants have no recipe — they are creative-tab only.)
 Because the ingredients are tag-based, the exact metal is whatever a pack maps into the `#c:`
 ingot tags; reference the tag, never a specific item id.
 
+## Configurator and upgrade modules
+
+Since `1.33.0` Core ships recipes for the [Configurator](Configurator.md) and the four
+[Upgrade Modules](Upgrade-Modules.md). Each one is built around a Nero Alloy Ingot
+(`#c:ingots/nero_alloy`) with vanilla items:
+
+| Item | Ingredients |
+| --- | --- |
+| **Configurator** | Iron Ingots + a Nero Alloy Ingot |
+| **Speed Module** | Iron Ingots, Sugar, Redstone Dust + a Nero Alloy Ingot |
+| **Efficiency Module** | Iron Ingots, Amethyst Shards, Nether Quartz + a Nero Alloy Ingot |
+| **Range Module** | Iron Ingots, Ender Pearls, Prismarine Shards + a Nero Alloy Ingot |
+| **Capacity Module** | Iron Ingots, a Chest, Copper Ingots + a Nero Alloy Ingot |
+
 ## Overriding and extending
 
 Because recipes are plain data and ingredients are tag-based, a pack can:

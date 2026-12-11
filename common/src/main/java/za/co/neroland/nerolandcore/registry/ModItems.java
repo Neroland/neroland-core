@@ -10,6 +10,8 @@ import net.minecraft.world.level.block.Block;
 
 import za.co.neroland.nerolandcore.NerolandCoreCommon;
 import za.co.neroland.nerolandcore.registry.RegistrationProvider.RegistryEntry;
+import za.co.neroland.nerolandcore.upgrade.UpgradeModuleItem;
+import za.co.neroland.nerolandcore.upgrade.UpgradeType;
 
 /**
  * Neroland Core's shared material items + block items, registered cross-loader
@@ -67,8 +69,24 @@ public final class ModItems {
     // --- Plasma Glass (ingredient form; block + pane registered in ModBlocks) ----
     public static final RegistryEntry<Item> PLASMA_GLASS = item("plasma_glass");
 
+    // --- Shared machine tools (1.33.0; moved from the content mods) ----------
+    /** The side-config wrench every Nero machine answers to. Single-stack tool. */
+    public static final RegistryEntry<za.co.neroland.nerolandcore.sideconfig.ConfiguratorItem> CONFIGURATOR =
+            ITEMS.register("configurator", key -> new za.co.neroland.nerolandcore.sideconfig.ConfiguratorItem(
+                    PropertiesCompat.item(key).stacksTo(1)));
+    public static final RegistryEntry<UpgradeModuleItem> SPEED_MODULE = module("speed_module", UpgradeType.SPEED);
+    public static final RegistryEntry<UpgradeModuleItem> EFFICIENCY_MODULE =
+            module("efficiency_module", UpgradeType.EFFICIENCY);
+    public static final RegistryEntry<UpgradeModuleItem> RANGE_MODULE = module("range_module", UpgradeType.RANGE);
+    public static final RegistryEntry<UpgradeModuleItem> CAPACITY_MODULE =
+            module("capacity_module", UpgradeType.CAPACITY);
+
     private static RegistryEntry<Item> item(String name) {
         return ITEMS.register(name, key -> new Item(PropertiesCompat.item(key)));
+    }
+
+    private static RegistryEntry<UpgradeModuleItem> module(String name, UpgradeType type) {
+        return ITEMS.register(name, key -> new UpgradeModuleItem(PropertiesCompat.item(key), type));
     }
 
     private static RegistryEntry<BlockItem> blockItem(String name, RegistryEntry<? extends Block> block) {
@@ -95,7 +113,9 @@ public final class ModItems {
                 // Storage blocks + their Creative testing variants
                 BATTERY_ITEM, FLUID_TANK_ITEM, GAS_TANK_ITEM, ITEM_STORE_ITEM,
                 CREATIVE_BATTERY_ITEM, CREATIVE_FLUID_TANK_ITEM, CREATIVE_GAS_TANK_ITEM, CREATIVE_ITEM_STORE_ITEM,
-                TRASH_CAN_ITEM, ORE_RECLAIMER_ITEM);
+                TRASH_CAN_ITEM, ORE_RECLAIMER_ITEM,
+                // Shared machine tools
+                CONFIGURATOR, SPEED_MODULE, EFFICIENCY_MODULE, RANGE_MODULE, CAPACITY_MODULE);
     }
 
     /**
