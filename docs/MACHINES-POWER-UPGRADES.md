@@ -80,6 +80,28 @@ is clamped to `upgradeModuleSlotCap`. Because every machine across every mod use
 one resolver, modules are interchangeable and balance is tuned in one place
 (`CoreConfig`).
 
+### Slot hints (1.35.0)
+
+An empty upgrade slot can say what it takes. Implement `upgrade.HintedSlot` on the menu's
+upgrade `Slot` and return lines from `upgrade.UpgradeHints`; on the client, call
+`client.UpgradeSlotTooltip.show(graphics, font, hoveredSlot, mouseX, mouseY)` from the
+screen's render pass (after the screen's own parts, so a pre-1.21.6 tooltip sits on top):
+
+```java
+private static final List<Component> HINT = UpgradeHints.builder()
+        .accepts(UpgradeType.SPEED, UpgradeType.EFFICIENCY)
+        .accepts(Component.translatable("item.mymod.heat_sink"))
+        .build();
+
+class UpgradeSlot extends Slot implements HintedSlot {
+    @Override public List<Component> slotHint() { return HINT; }
+}
+```
+
+The tooltip reads "Upgrade slot / Accepts: / • Speed Module / • Efficiency Module / • Heat
+Sink". List only the types the machine uses; `UpgradeHints.linesFor(slot)` gives the lines
+(empty when the slot holds an item, so the item's own tooltip wins).
+
 ## Configurator
 
 Core ships the Configurator (`nerolandcore:configurator`, `sideconfig.ConfiguratorItem`)

@@ -117,6 +117,7 @@ floor loads happily against a Core that is too old and then fails at runtime):
 | HUD notification stack (`za.co.neroland.nerolandcore.client.notify`) | `1.28.0` |
 | Configurator and upgrade modules (`sideconfig.ConfiguratorItem`, `ConfiguratorTool.Tunable`, `upgrade.UpgradeModules`) | `1.33.0` |
 | Vein mining (`veinmine`, tag `nerolandcore:vein_mineable`) | `1.34.0` |
+| Upgrade slot hints (`upgrade.HintedSlot`, `upgrade.UpgradeHints`, `client.UpgradeSlotTooltip`) | `1.35.0` |
 
 ## Map layers
 
