@@ -12,7 +12,7 @@
   build on it. Add shared content under `common/` and wire it through each loader entry point.
 - Mod id: **`nerolandcore`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerolandcore`. Author: **Neroland**.
-- Version: **1.34.0** — the V1 foundation is complete and additive 1.x APIs continue to land. Treat the
+- Version: **1.35.0** — the V1 foundation is complete and additive 1.x APIs continue to land. Treat the
   public API as **frozen between majors**; see [`docs/API-STABILITY.md`](docs/API-STABILITY.md).
 - Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge, MinecraftForge/Forge, and Fabric** (NeoForge from 1.20.2;
   Forge without 1.20.5) → **57 cells**.
@@ -69,6 +69,9 @@ starts the vein and `VeinMining` breaks it one block at a time through `destroyB
 `VeinMineState`, `nerolandcore:vein_mining`, erased and exported; pure rules in `VeinRules`/`VeinScan`;
 each extra block adds food exhaustion and a vein stops at `veinMiningMinFoodLevel`; the client sends the key only
 after Core's config sync, `VeinMineSession`). Each loader's server tick calls `CoreServerTick`.
+
+In 1.35.0 Core adds **upgrade slot hints**: a menu slot implementing `upgrade.HintedSlot` returns lines built with
+`upgrade.UpgradeHints`, and screens show them for an empty hovered slot through `client.UpgradeSlotTooltip`.
 
 Cross-cutting: ServiceLoader platform seams (`platform/`, `network/`), a unified `event/CoreEvents`
 bus facade, and Sentry telemetry (`telemetry/`, opt-out via `telemetryEnabled`). Commands live under

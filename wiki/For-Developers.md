@@ -32,6 +32,7 @@ Every system is reached through a small facade; per-loader wiring is Core's job.
 | Expose/find energy | `EnergyLookup` + `*EnergyLookup.ENERGY` | [Machines, Power & Upgrades](Machines-Power-and-Upgrades.md) | [MACHINES-POWER-UPGRADES](../docs/MACHINES-POWER-UPGRADES.md) |
 | Store/expose a fluid | `NeroFluidStorage` / `FluidBuffer` + `nerolandcore:fluid` | [Machines, Power & Upgrades](Machines-Power-and-Upgrades.md) | [MACHINES-POWER-UPGRADES](../docs/MACHINES-POWER-UPGRADES.md) |
 | Store/expose a gas | `NeroGasStorage` / `GasBuffer` / `NeroGases` + `nerolandcore:gas` | [Machines, Power & Upgrades](Machines-Power-and-Upgrades.md) | [MACHINES-POWER-UPGRADES](../docs/MACHINES-POWER-UPGRADES.md) |
+| Hint what an upgrade slot takes | `HintedSlot` + `UpgradeHints` + `UpgradeSlotTooltip` | [Upgrade Modules](Upgrade-Modules.md) | [MACHINES-POWER-UPGRADES](../docs/MACHINES-POWER-UPGRADES.md) |
 | Ask "is this place off-Earth?" | `SpaceTags.isSpace(level)` / `SpaceTags.biomeIn(...)` | [Space Tags & Entity Registration](Space-Tags-and-Entities.md) | [SPACE-TAGS-AND-ENTITIES](../docs/SPACE-TAGS-AND-ENTITIES.md) |
 | Register mob attributes / spawn placement | `EntityRegistrationSupport.get(modId)` | [Space Tags & Entity Registration](Space-Tags-and-Entities.md) | [SPACE-TAGS-AND-ENTITIES](../docs/SPACE-TAGS-AND-ENTITIES.md) |
 | Put your things on a map | `MapLayerRegistry.register(provider)` + `MapLayerConformance` in tests | [Map Layers](Map-Layers.md) | [USING-CORE](../USING-CORE.md#map-layers) |

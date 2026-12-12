@@ -8,6 +8,19 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.35.0] - 2026-12-12
+
+### Added
+
+- **Upgrade slot hints.** An empty upgrade slot can show, on hover, which modules its machine accepts ("Upgrade
+  slot / Accepts: / • Speed Module ..."). New API: `upgrade.HintedSlot` (a slot that explains itself),
+  `upgrade.UpgradeHints` (builds the lines from Core's module types, a mod's own module names and notes) and
+  `client.UpgradeSlotTooltip` (draws them for the hovered slot on every Minecraft line).
+
+### Changed
+
+- NeoForge 26.4 updated to 26.4.0.24-beta and Forge 26.4 to 67.0.4.
+
 ## [1.34.0] - 2026-12-11
 
 ### Added
