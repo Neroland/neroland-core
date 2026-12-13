@@ -1,6 +1,9 @@
 package za.co.neroland.nerolandcore.data;
 
+import java.io.BufferedInputStream;
+import java.io.DataInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 
 import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
@@ -245,7 +248,7 @@ public final class SavedDataRecovery {
             return null; // nothing on disk yet: a genuinely new store
         }
         try {
-            return new Preflight(readCompressed(primary), null, false);
+            return new Preflight(readTag(primary), null, false);
         } catch (Exception unreadable) {
             return new Preflight(null, new SavedDataDecodeException("primary file is unreadable", unreadable),
                     quarantine(primary, name));
@@ -374,6 +377,26 @@ public final class SavedDataRecovery {
         return SavedDataCompat.nbtOps(lookup);
     }
 
+    /**
+     * Reads a saved-data file the way vanilla's storage does: gzip-compressed NBT, or plain NBT when the
+     * file does not start with the gzip magic (vanilla accepts both, so a plain file is not corrupt).
+     */
+    private static CompoundTag readTag(Path file) throws IOException {
+        if (!isGzip(file)) {
+            try (DataInputStream in = new DataInputStream(new BufferedInputStream(Files.newInputStream(file)))) {
+                return NbtIo.read(in);
+            }
+        }
+        return readCompressed(file);
+    }
+
+    /** True when the file starts with the gzip magic bytes (0x1f 0x8b). */
+    static boolean isGzip(Path file) throws IOException {
+        try (InputStream in = Files.newInputStream(file)) {
+            return in.read() == 0x1f && in.read() == 0x8b;
+        }
+    }
+
     private static CompoundTag readCompressed(Path file) throws IOException {
         //? if >=1.20.3 {
         return NbtIo.readCompressed(file, NbtAccounter.unlimitedHeap());
@@ -441,7 +464,7 @@ public final class SavedDataRecovery {
             if (!Files.isRegularFile(file)) {
                 return null;
             }
-            CompoundTag tag = readCompressed(file);
+            CompoundTag tag = readTag(file);
             Tag data = tag.get("data");
             if (data == null) {
                 return null;

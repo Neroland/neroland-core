@@ -69,4 +69,18 @@ class SavedDataRecoveryTest {
     void aMissingPrimaryIsNotQuarantined(@TempDir Path dir) {
         assertFalse(SavedDataRecovery.quarantine(dir.resolve("absent.dat"), "test"));
     }
+
+    @Test
+    void onlyTheGzipMagicCountsAsCompressed(@TempDir Path dir) throws Exception {
+        // Vanilla's storage also reads plain (uncompressed) NBT, so a plain file must not be judged corrupt.
+        Path gzip = dir.resolve("gzip.dat");
+        Files.write(gzip, new byte[] {0x1f, (byte) 0x8b, 0x08, 0x00});
+        assertTrue(SavedDataRecovery.isGzip(gzip));
+        Path plain = dir.resolve("plain.dat");
+        Files.write(plain, new byte[] {0x0a, 0x00, 0x00, 0x00});
+        assertFalse(SavedDataRecovery.isGzip(plain));
+        Path empty = dir.resolve("empty.dat");
+        Files.write(empty, new byte[0]);
+        assertFalse(SavedDataRecovery.isGzip(empty));
+    }
 }
