@@ -17,7 +17,7 @@ ${mod_mixin_entry}
 [[dependencies.${mod_id}]]
 modId = "neoforge"
 ${required_dependency}
-versionRange = "[0,)"
+versionRange = "${neoforge_version_range}"
 ordering = "NONE"
 side = "BOTH"
 

@@ -8,6 +8,20 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.35.1] - 2026-12-13
+
+### Fixed
+
+- A saved-data file written as plain (uncompressed) NBT was treated as corrupt: Core moved it aside and restored the
+  older backup, although Minecraft itself reads such files. Core now reads both forms, like Minecraft does.
+- NeoForge 26.4: on an older NeoForge beta the game crashed at start-up or when a player joined, because NeoForge
+  renamed the HUD layer event and changed the player events during the 26.4 betas. On a NeoForge beta line Core now
+  requires at least the beta it is built against, so the loader asks to update NeoForge instead of crashing.
+
+### Changed
+
+- Dependencies: NeoForge 26.4 updated to 26.4.0.25-beta and Forge 26.2 to 65.1.8.
+
 ## [1.35.0] - 2026-12-12
 
 ### Added
