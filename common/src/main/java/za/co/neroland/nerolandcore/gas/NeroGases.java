@@ -17,6 +17,13 @@ public final class NeroGases {
     public static final Identifier EMPTY =
             Identifier.fromNamespaceAndPath(NerolandCoreCommon.MOD_ID, "empty");
 
+    /**
+     * The ecosystem's breathable oxygen (since 1.36.0): {@code nerospace:oxygen}. A shared id, not a registered
+     * gas; Core still ships no gases. Any mod that makes or burns oxygen uses this id, so a tank filled by one
+     * mod's machine feeds another's.
+     */
+    public static final Identifier OXYGEN = Identifier.fromNamespaceAndPath("nerospace", "oxygen");
+
     private NeroGases() {
     }
 

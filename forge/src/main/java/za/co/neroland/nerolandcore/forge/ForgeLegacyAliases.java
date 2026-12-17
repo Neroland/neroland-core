@@ -1,7 +1,6 @@
 package za.co.neroland.nerolandcore.forge;
 
 import java.util.Map;
-import java.util.Set;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -36,17 +35,17 @@ final class ForgeLegacyAliases {
     }
 
     private static void onMissingMappings(MissingMappingsEvent event) {
-        remap(event, Registries.BLOCK, BuiltInRegistries.BLOCK, LegacyIds.blocksAndItems());
-        remap(event, Registries.ITEM, BuiltInRegistries.ITEM, LegacyIds.blocksAndItems());
-        remap(event, Registries.BLOCK_ENTITY_TYPE, BuiltInRegistries.BLOCK_ENTITY_TYPE, LegacyIds.blockEntityTypes());
+        remap(event, Registries.BLOCK, BuiltInRegistries.BLOCK, LegacyIds.blockOrItemAliases());
+        remap(event, Registries.ITEM, BuiltInRegistries.ITEM, LegacyIds.blockOrItemAliases());
+        remap(event, Registries.BLOCK_ENTITY_TYPE, BuiltInRegistries.BLOCK_ENTITY_TYPE, LegacyIds.blockEntityTypeAliases());
     }
 
     private static <T> void remap(MissingMappingsEvent event, ResourceKey<? extends Registry<T>> registryKey,
-            Registry<T> registry, Map<String, Set<String>> moved) {
-        for (Map.Entry<String, Set<String>> entry : moved.entrySet()) {
+            Registry<T> registry, Map<String, Map<String, String>> moved) {
+        for (Map.Entry<String, Map<String, String>> entry : moved.entrySet()) {
             for (MissingMappingsEvent.Mapping<T> mapping : event.getMappings(registryKey, entry.getKey())) {
-                String path = mapping.getKey().getPath();
-                if (!entry.getValue().contains(path)) {
+                String path = entry.getValue().get(mapping.getKey().getPath());
+                if (path == null) {
                     continue;
                 }
                 Identifier coreId = Identifier.fromNamespaceAndPath(LegacyIds.CORE, path);

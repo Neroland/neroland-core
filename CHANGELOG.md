@@ -8,6 +8,22 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.36.0] - 2026-12-17
+
+### Added
+
+- Breathable air (`oxygen.BreathableAir`, `oxygen.BreathableAirProvider`): one place where every Nero mod asks
+  whether the air somewhere is breathable and where a machine that makes air can supply it, without naming the
+  mod that owns the atmosphere. Nerospace answers for its airless worlds; NeroColonies' Colony Oxygen Generator
+  supplies air through it. With no provider every dimension has air.
+- `NeroGases.OXYGEN`, the shared `nerospace:oxygen` gas id.
+- `LegacyIds` can rename an id on the way in (`blockOrItemAliases()`, `blockEntityTypeAliases()`).
+
+### Changed
+
+- Nerospace's Void Shard is now Core's Void Crystal Shard: `nerospace:void_shard` in a saved world loads as
+  `nerolandcore:void_crystal_shard` on every loader.
+
 ## [1.35.4] - 2026-12-17
 
 ### Added
