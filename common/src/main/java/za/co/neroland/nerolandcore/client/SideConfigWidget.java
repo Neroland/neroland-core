@@ -44,6 +44,8 @@ public final class SideConfigWidget {
     private static final int STEP = 18;
     private static final int HEADER_H = 14;
     private static final int PANEL_W = 142;
+    private static final int TAB_PAD = 3;
+    private static final String TAB_KEY = "gui.nerolandcore.side_config.tab";
 
     private static final int PANEL = 0xF018181E;
     private static final int HEADER = 0xFF2C2C36;
@@ -135,8 +137,10 @@ public final class SideConfigWidget {
         Layout l = layout(guiLeft, guiTop);
 
         if (!open) {
-            button(g, l.px, l.py, CELL, CELL, TAB_CLOSED);
-            center(g, font, Component.translatable("gui.nerolandcore.side_config.tab"), l.px + CELL / 2, l.py + 4, 0xFF0A0A0A);
+            int tabW = tabWidth(font);
+            int tabX = tabX(l.px, tabW);
+            button(g, tabX, l.py, tabW, CELL, TAB_CLOSED);
+            center(g, font, Component.translatable(TAB_KEY), tabX + tabW / 2, l.py + 4, 0xFF0A0A0A);
             return;
         }
 
@@ -210,7 +214,15 @@ public final class SideConfigWidget {
     public boolean mouseClicked(double mx, double my, int button, int guiLeft, int guiTop) {
         Layout l = layout(guiLeft, guiTop);
 
-        if (in(mx, my, l.px, l.py, open ? PANEL_W : CELL, HEADER_H)) {
+        // Same rectangles as render: the open header strip, or the whole closed tab.
+        boolean toggle;
+        if (open) {
+            toggle = in(mx, my, l.px, l.py, PANEL_W, HEADER_H);
+        } else {
+            int tabW = tabWidth(Minecraft.getInstance().font);
+            toggle = in(mx, my, tabX(l.px, tabW), l.py, tabW, CELL);
+        }
+        if (toggle) {
             open = !open;
             paletteFace = null;
             return true;
@@ -302,6 +314,20 @@ public final class SideConfigWidget {
     }
 
     // --- helpers ------------------------------------------------------------
+
+    /** The closed tab's width: the label plus padding on both sides, never narrower than {@link #CELL}. */
+    private static int tabWidth(Font font) {
+        return Math.max(CELL, font.width(Component.translatable(TAB_KEY)) + 2 * TAB_PAD);
+    }
+
+    /**
+     * The closed tab's left edge. A tab anchored right of the GUI grows rightwards from its anchor; one anchored
+     * left of the GUI ({@code anchorX < 0}) keeps its right edge where a {@link #CELL}-wide tab would end and grows
+     * leftwards, away from the GUI.
+     */
+    private int tabX(int px, int tabW) {
+        return anchorX < 0 ? px + CELL - tabW : px;
+    }
 
     private static void send(SideConfigIntentPayload payload) {
         Services.NETWORK.sendToServer(payload);
