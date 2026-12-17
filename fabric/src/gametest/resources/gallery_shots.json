@@ -124,11 +124,11 @@
     {
       "slug": "showroom",
       "camera": [
-        -3.5,
-        204.0,
-        -2.5
+        -6.0,
+        203.5,
+        1.0
       ],
-      "yaw": -17.0,
+      "yaw": -25.0,
       "pitch": 13.0
     },
     {
@@ -144,32 +144,32 @@
     {
       "slug": "material_forms",
       "camera": [
-        -6.5,
-        201.9,
-        8.0
+        -7.5,
+        202.0,
+        8.5
       ],
-      "yaw": 18.0,
-      "pitch": 1.0
+      "yaw": 0.0,
+      "pitch": 2.0
     },
     {
       "slug": "configurator_and_modules",
       "camera": [
-        7.5,
-        201.9,
-        8.0
+        8.5,
+        202.0,
+        8.5
       ],
-      "yaw": -18.0,
-      "pitch": 1.0
+      "yaw": 0.0,
+      "pitch": 2.0
     },
     {
       "slug": "nero_ores",
       "camera": [
         0.5,
         200.4,
-        -6.5
+        -9.0
       ],
       "yaw": 180.0,
-      "pitch": -3.0
+      "pitch": 0.0
     },
     {
       "slug": "ore_reclaimer_screen",
