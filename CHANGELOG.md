@@ -8,6 +8,17 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.35.4] - 2026-12-17
+
+### Added
+
+- Gallery images in `art/gallery/`, taken by the new `captureGallery` Gradle task (a Fabric 26.4 client game test that
+  builds the gallery scene and saves 1920x1080 screenshots; see `art/gallery/README.md`).
+
+### Fixed
+
+- The side configuration's closed "Cfg" tab is as wide as its label.
+
 ## [1.35.3] - 2026-12-17
 
 ### Fixed

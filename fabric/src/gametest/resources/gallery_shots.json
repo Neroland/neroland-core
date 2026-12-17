@@ -1,0 +1,205 @@
+{
+  "prefix": "nerolandcore",
+  "origin": {
+    "pos": [
+      0.5,
+      200.0,
+      0.5
+    ],
+    "yaw": 0.0,
+    "pitch": 0.0
+  },
+  "setup": [
+    "fill -12 199 -16 12 199 14 minecraft:polished_deepslate",
+    "fill -10 199 4 10 199 11 minecraft:polished_tuff",
+    "fill -11 200 13 11 206 13 nerolandcore:starsteel_block",
+    "fill -11 200 12 11 200 12 nerolandcore:nero_alloy_block",
+    "fill -10 207 13 10 207 13 nerolandcore:nero_alloy_block",
+    "fill -10 205 13 10 205 13 nerolandcore:plasma_glass_block",
+    "fill -5 202 13 5 204 13 nerolandcore:plasma_glass_pane[east=true,west=true]",
+    "fill -11 200 13 -11 207 13 nerolandcore:void_crystal_block",
+    "fill -6 200 13 -6 207 13 nerolandcore:void_crystal_block",
+    "fill 6 200 13 6 207 13 nerolandcore:void_crystal_block",
+    "fill 11 200 13 11 207 13 nerolandcore:void_crystal_block",
+    "setblock -9 200 9 nerolandcore:nero_alloy_block",
+    "setblock -9 201 9 nerolandcore:creative_battery",
+    "setblock -7 200 9 nerolandcore:nero_alloy_block",
+    "setblock -7 201 9 nerolandcore:creative_fluid_tank",
+    "setblock -5 200 9 nerolandcore:nero_alloy_block",
+    "setblock -5 201 9 nerolandcore:battery",
+    "setblock -3 200 9 nerolandcore:nero_alloy_block",
+    "setblock -3 201 9 nerolandcore:fluid_tank",
+    "setblock -1 200 9 nerolandcore:nero_alloy_block",
+    "setblock -1 201 9 nerolandcore:gas_tank",
+    "setblock 1 200 9 nerolandcore:nero_alloy_block",
+    "setblock 1 201 9 nerolandcore:item_store",
+    "setblock 3 200 9 nerolandcore:nero_alloy_block",
+    "setblock 3 201 9 nerolandcore:trash_can",
+    "setblock 5 200 9 nerolandcore:nero_alloy_block",
+    "setblock 5 201 9 nerolandcore:ore_reclaimer[facing=north]",
+    "setblock 7 200 9 nerolandcore:nero_alloy_block",
+    "setblock 7 201 9 nerolandcore:creative_gas_tank",
+    "setblock 9 200 9 nerolandcore:nero_alloy_block",
+    "setblock 9 201 9 nerolandcore:creative_item_store",
+    "summon minecraft:item_display -9.5 204.5 12.6 {item:{id:\"nerolandcore:nero_alloy_nugget\",count:1},item_display:\"fixed\",Rotation:[180f,0f],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.6f,0.6f,0.6f]}}",
+    "summon minecraft:item_display -8.5 204.5 12.6 {item:{id:\"nerolandcore:nero_alloy_ingot\",count:1},item_display:\"fixed\",Rotation:[180f,0f],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.6f,0.6f,0.6f]}}",
+    "summon minecraft:item_display -7.5 204.5 12.6 {item:{id:\"nerolandcore:nero_alloy_dust\",count:1},item_display:\"fixed\",Rotation:[180f,0f],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.6f,0.6f,0.6f]}}",
+    "summon minecraft:item_display -6.5 204.5 12.6 {item:{id:\"nerolandcore:nero_alloy_plate\",count:1},item_display:\"fixed\",Rotation:[180f,0f],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.6f,0.6f,0.6f]}}",
+    "summon minecraft:item_display -9.5 203.5 12.6 {item:{id:\"nerolandcore:starsteel_nugget\",count:1},item_display:\"fixed\",Rotation:[180f,0f],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.6f,0.6f,0.6f]}}",
+    "summon minecraft:item_display -8.5 203.5 12.6 {item:{id:\"nerolandcore:starsteel_ingot\",count:1},item_display:\"fixed\",Rotation:[180f,0f],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.6f,0.6f,0.6f]}}",
+    "summon minecraft:item_display -7.5 203.5 12.6 {item:{id:\"nerolandcore:starsteel_dust\",count:1},item_display:\"fixed\",Rotation:[180f,0f],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.6f,0.6f,0.6f]}}",
+    "summon minecraft:item_display -6.5 203.5 12.6 {item:{id:\"nerolandcore:starsteel_plate\",count:1},item_display:\"fixed\",Rotation:[180f,0f],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.6f,0.6f,0.6f]}}",
+    "summon minecraft:item_display -9.5 202.5 12.6 {item:{id:\"nerolandcore:void_crystal_shard\",count:1},item_display:\"fixed\",Rotation:[180f,0f],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.6f,0.6f,0.6f]}}",
+    "summon minecraft:item_display -8.5 202.5 12.6 {item:{id:\"nerolandcore:void_crystal\",count:1},item_display:\"fixed\",Rotation:[180f,0f],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.6f,0.6f,0.6f]}}",
+    "summon minecraft:item_display -7.5 202.5 12.6 {item:{id:\"nerolandcore:void_crystal_dust\",count:1},item_display:\"fixed\",Rotation:[180f,0f],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.6f,0.6f,0.6f]}}",
+    "summon minecraft:item_display -6.5 202.5 12.6 {item:{id:\"nerolandcore:plasma_glass\",count:1},item_display:\"fixed\",Rotation:[180f,0f],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.6f,0.6f,0.6f]}}",
+    "summon minecraft:item_display 7.5 202.5 12.6 {item:{id:\"nerolandcore:speed_module\",count:1},item_display:\"fixed\",Rotation:[180f,0f],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.6f,0.6f,0.6f]}}",
+    "summon minecraft:item_display 8.5 202.5 12.6 {item:{id:\"nerolandcore:efficiency_module\",count:1},item_display:\"fixed\",Rotation:[180f,0f],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.6f,0.6f,0.6f]}}",
+    "summon minecraft:item_display 9.5 202.5 12.6 {item:{id:\"nerolandcore:range_module\",count:1},item_display:\"fixed\",Rotation:[180f,0f],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.6f,0.6f,0.6f]}}",
+    "summon minecraft:item_display 10.5 202.5 12.6 {item:{id:\"nerolandcore:capacity_module\",count:1},item_display:\"fixed\",Rotation:[180f,0f],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[0.6f,0.6f,0.6f]}}",
+    "summon minecraft:item_display 9.0 204.0 12.6 {item:{id:\"nerolandcore:configurator\",count:1},item_display:\"fixed\",Rotation:[180f,0f],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.2f,1.2f,1.2f]}}",
+    "fill -6 200 -14 6 205 -14 minecraft:polished_deepslate",
+    "fill -6 205 -14 6 205 -14 nerolandcore:starsteel_block",
+    "fill -5 201 -14 -5 203 -14 nerolandcore:void_crystal_block",
+    "fill 5 201 -14 5 203 -14 nerolandcore:void_crystal_block",
+    "setblock -4 203 -14 nerolandcore:nerosium_ore",
+    "setblock -3 203 -14 nerolandcore:deepslate_nerosium_ore",
+    "setblock -2 203 -14 nerolandcore:raw_nerosium_block",
+    "setblock -1 203 -14 nerolandcore:nerosteel_ore",
+    "setblock 0 203 -14 nerolandcore:xertz_quartz_ore",
+    "setblock 1 203 -14 nerolandcore:amber_sap_ore",
+    "setblock 2 203 -14 nerolandcore:ilmenite_ore",
+    "setblock 3 203 -14 nerolandcore:cheese_ore",
+    "setblock 4 203 -14 nerolandcore:hematite_ore",
+    "setblock -4 202 -14 nerolandcore:cindrite_ore",
+    "setblock -3 202 -14 nerolandcore:glacite_ore",
+    "setblock -2 202 -14 nerolandcore:voidglass_ore",
+    "setblock -1 202 -14 nerolandcore:brine_salt_ore",
+    "setblock 0 202 -14 nerolandcore:ore_reclaimer[facing=south]",
+    "setblock 1 202 -14 nerolandcore:vent_sulfide_ore",
+    "setblock 2 202 -14 nerolandcore:europium_ore",
+    "setblock 3 202 -14 nerolandcore:embedded_meteor_ore",
+    "setblock 4 202 -14 nerolandcore:clathrate_ore",
+    "setblock -4 201 -14 nerolandcore:cinnabar_ore",
+    "setblock -3 201 -14 nerolandcore:tesserite_ore",
+    "setblock -2 201 -14 nerolandcore:jovium_ore",
+    "setblock -1 201 -14 nerolandcore:cronium_ore",
+    "setblock 0 201 -14 nerolandcore:caelite_ore",
+    "setblock 1 201 -14 nerolandcore:abyssite_ore",
+    "setblock 2 201 -14 nerolandcore:charonite_ore",
+    "setblock 3 201 -14 nerolandcore:ganymedite_ore",
+    "setblock 4 201 -14 nerolandcore:callistite_ore",
+    "item replace block 5 201 9 container.0 with nerolandcore:glacite_ore 16",
+    "item replace block 0 202 -14 container.0 with nerolandcore:cindrite_ore 16",
+    "item replace block 1 201 9 container.0 with nerolandcore:nero_alloy_nugget 48",
+    "item replace block 1 201 9 container.1 with nerolandcore:nero_alloy_ingot 64",
+    "item replace block 1 201 9 container.2 with nerolandcore:nero_alloy_dust 32",
+    "item replace block 1 201 9 container.3 with nerolandcore:nero_alloy_plate 24",
+    "item replace block 1 201 9 container.4 with nerolandcore:starsteel_nugget 40",
+    "item replace block 1 201 9 container.5 with nerolandcore:starsteel_ingot 64",
+    "item replace block 1 201 9 container.6 with nerolandcore:starsteel_dust 20",
+    "item replace block 1 201 9 container.7 with nerolandcore:starsteel_plate 16",
+    "item replace block 1 201 9 container.8 with nerolandcore:plasma_glass 32",
+    "item replace block 1 201 9 container.9 with nerolandcore:void_crystal_shard 48",
+    "item replace block 1 201 9 container.10 with nerolandcore:void_crystal 12",
+    "item replace block 1 201 9 container.11 with nerolandcore:void_crystal_dust 24",
+    "item replace block 1 201 9 container.12 with nerolandcore:nero_alloy_block 8",
+    "item replace block 1 201 9 container.13 with nerolandcore:starsteel_block 6",
+    "item replace block 1 201 9 container.14 with nerolandcore:void_crystal_block 4",
+    "item replace block 1 201 9 container.15 with nerolandcore:plasma_glass_block 32",
+    "item replace block 1 201 9 container.16 with nerolandcore:plasma_glass_pane 64",
+    "item replace block 1 201 9 container.17 with nerolandcore:battery 2",
+    "item replace block 1 201 9 container.18 with nerolandcore:speed_module 4",
+    "item replace block 1 201 9 container.19 with nerolandcore:efficiency_module 4",
+    "item replace block 1 201 9 container.20 with nerolandcore:range_module 2",
+    "item replace block 1 201 9 container.21 with nerolandcore:capacity_module 2",
+    "item replace block 1 201 9 container.22 with nerolandcore:configurator 1",
+    "item replace block 1 201 9 container.23 with nerolandcore:raw_nerosium 30",
+    "item replace block 1 201 9 container.24 with nerolandcore:glacite 18",
+    "item replace block 1 201 9 container.25 with nerolandcore:xertz_quartz 22",
+    "item replace block 1 201 9 container.26 with nerolandcore:cindrite 9",
+    "wait 40"
+  ],
+  "shots": [
+    {
+      "slug": "showroom",
+      "camera": [
+        -6.0,
+        203.5,
+        1.0
+      ],
+      "yaw": -25.0,
+      "pitch": 13.0
+    },
+    {
+      "slug": "storage_blocks",
+      "camera": [
+        0.5,
+        201.0,
+        3.0
+      ],
+      "yaw": 0.0,
+      "pitch": 9.0
+    },
+    {
+      "slug": "material_forms",
+      "camera": [
+        -7.5,
+        202.0,
+        8.5
+      ],
+      "yaw": 0.0,
+      "pitch": 2.0
+    },
+    {
+      "slug": "configurator_and_modules",
+      "camera": [
+        8.5,
+        202.0,
+        8.5
+      ],
+      "yaw": 0.0,
+      "pitch": 2.0
+    },
+    {
+      "slug": "nero_ores",
+      "camera": [
+        0.5,
+        200.4,
+        -9.0
+      ],
+      "yaw": 180.0,
+      "pitch": 0.0
+    },
+    {
+      "slug": "ore_reclaimer_screen",
+      "camera": [
+        5.5,
+        200.0,
+        6.5
+      ],
+      "yaw": 0.0,
+      "pitch": 10.0,
+      "open": [
+        5,
+        201,
+        9
+      ]
+    },
+    {
+      "slug": "item_store_screen",
+      "camera": [
+        1.5,
+        200.0,
+        6.5
+      ],
+      "yaw": 0.0,
+      "pitch": 10.0,
+      "open": [
+        1,
+        201,
+        9
+      ]
+    }
+  ]
+}
