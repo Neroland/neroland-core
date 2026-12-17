@@ -8,6 +8,12 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.35.3] - 2026-12-17
+
+### Fixed
+
+- Forge 1.21 and newer: vein mining, the legacy id aliases (old Configurator and module ids loading as Core's), the item highlight borders and the 26.4 command fix did not work. Forge reads mixin configs only from the jar manifest, which did not name them, so these mixins never ran there. The jar now lists them (Neroland convention plugins 0.6.0).
+
 ## [1.35.2] - 2026-12-14
 
 ### Changed
