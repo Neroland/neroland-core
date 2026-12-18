@@ -118,6 +118,7 @@ floor loads happily against a Core that is too old and then fails at runtime):
 | Configurator and upgrade modules (`sideconfig.ConfiguratorItem`, `ConfiguratorTool.Tunable`, `upgrade.UpgradeModules`) | `1.33.0` |
 | Vein mining (`veinmine`, tag `nerolandcore:vein_mineable`) | `1.34.0` |
 | Upgrade slot hints (`upgrade.HintedSlot`, `upgrade.UpgradeHints`, `client.UpgradeSlotTooltip`) | `1.35.0` |
+| Breathable air (`oxygen.BreathableAir`), `gas.NeroGases.OXYGEN`, renamed legacy ids | `1.36.0` |
 
 ## Map layers
 
@@ -412,6 +413,9 @@ Capacity Modules (`nerolandcore:speed_module`, `efficiency_module`, `range_modul
 register your own copies: old ids from the mods that did (`nerotech:`, `nerocolonies:`, `neroagriculture:`,
 `nerospace:`, `nerologistics:`, `nerosecurity:`) load as the Core items through `registry.LegacyIds`.
 
+Since **1.36.0** `LegacyIds` can also rename on the way in: Nerospace's `void_shard` loads as
+`nerolandcore:void_crystal_shard`. Use Core's Void Crystal Shard rather than a shard of your own.
+
 - Upgrade slots: `new UpgradeContainer(slots, UpgradeModules.CLASSIFIER, onChange)`. The classifier accepts Core's
   cards and any item in `neroland:upgrades/speed`, `efficiency`, `range` or `capacity`
   (`UpgradeModules.SPEED_TAG` and so on). To make another item a module, tag it.
@@ -424,6 +428,22 @@ register your own copies: old ids from the mods that did (`nerotech:`, `nerocolo
   `ConfiguratorTool.Tunable`.
 
 See [`docs/SIDE-CONFIG.md`](docs/SIDE-CONFIG.md) and [`docs/MACHINES-POWER-UPGRADES.md`](docs/MACHINES-POWER-UPGRADES.md).
+
+## Breathable air
+
+Since **1.36.0** `oxygen.BreathableAir` is the shared answer to "can you breathe here?":
+
+- A mod with airless worlds registers one `BreathableAirProvider` at init (Nerospace does). It answers
+  `airless(level)`, `pressureAt(level, pos, ignoredNamespace)` on a 0 to 15 scale (6 and up is breathable), and
+  accepts supplies.
+- Any other mod asks `BreathableAir.airless(level)`, `pressureAt(level, pos)` or `breathable(level, pos)`. Pass your
+  own mod id as `ignoredNamespace` to ask whether there is air that your machines did not put there.
+- A machine that makes air calls `BreathableAir.supply(level, id, centre, radius, strength, ticks)` (radius at most
+  64, strength 1 to 15, at most an hour) and refreshes it while it runs; `withdraw(level, id)` when it stops. Name the
+  supply after the machine (`yourmod:generator/<packed pos>`), never after a player.
+- Oxygen in tanks and pipes is the gas `NeroGases.OXYGEN` (`nerospace:oxygen`).
+
+With no provider installed every dimension has air and supplies are ignored. Core stores nothing.
 
 ## Demo worlds
 

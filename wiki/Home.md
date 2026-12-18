@@ -35,6 +35,7 @@ Built for **Minecraft 26.1.2 and 26.2** on **NeoForge, Forge, and Fabric**.
 - [Economy & Reputation](Economy-and-Reputation.md) — currency and faction-standing contracts.
 - [Item Highlights](Item-Highlights.md) — the coloured slot borders that mark Nero items in inventories.
 - [HUD Notifications](HUD-Notifications.md) — the one stack where every Nero mod's on-screen notifications appear.
+- [Breathable Air](Breathable-Air.md) — how the Nero mods agree where you can breathe, and how colony oxygen keeps you alive (1.36.0).
 - [Configuration](Configuration.md) — the config file and reload command.
 - [Tags & Datapacks](Tags-and-Datapacks.md) — `c:`/`neroland:` tags and pack retuning.
 - [Decor Contracts](Decor-Contracts.md) — palette export, dashboard surfaces, and `neroland:decor/*` tags.

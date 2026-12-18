@@ -2,7 +2,6 @@ package za.co.neroland.nerolandcore.neoforge;
 
 //? if >=1.20.4 {
 import java.util.Map;
-import java.util.Set;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
@@ -36,20 +35,20 @@ final class NeoForgeLegacyAliases {
     //? if >=1.20.4 {
     private static void onRegister(RegisterEvent event) {
         if (event.getRegistryKey().equals(Registries.BLOCK) || event.getRegistryKey().equals(Registries.ITEM)) {
-            alias(event.getRegistry(), LegacyIds.blocksAndItems());
+            alias(event.getRegistry(), LegacyIds.blockOrItemAliases());
         } else if (event.getRegistryKey().equals(Registries.BLOCK_ENTITY_TYPE)) {
-            alias(event.getRegistry(), LegacyIds.blockEntityTypes());
+            alias(event.getRegistry(), LegacyIds.blockEntityTypeAliases());
         }
     }
 
-    private static void alias(Registry<?> registry, Map<String, Set<String>> moved) {
-        for (Map.Entry<String, Set<String>> entry : moved.entrySet()) {
+    private static void alias(Registry<?> registry, Map<String, Map<String, String>> moved) {
+        for (Map.Entry<String, Map<String, String>> entry : moved.entrySet()) {
             if (Services.PLATFORM.isModLoaded(entry.getKey())) {
                 continue;
             }
-            for (String path : entry.getValue()) {
-                registry.addAlias(Identifier.fromNamespaceAndPath(entry.getKey(), path),
-                        Identifier.fromNamespaceAndPath(LegacyIds.CORE, path));
+            for (Map.Entry<String, String> path : entry.getValue().entrySet()) {
+                registry.addAlias(Identifier.fromNamespaceAndPath(entry.getKey(), path.getKey()),
+                        Identifier.fromNamespaceAndPath(LegacyIds.CORE, path.getValue()));
             }
         }
     }

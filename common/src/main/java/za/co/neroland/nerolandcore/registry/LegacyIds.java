@@ -21,11 +21,16 @@ import org.jetbrains.annotations.Nullable;
  *   <li>The shared machine tools (Core 1.33.0): the Configurator and the Speed, Efficiency, Range and
  *       Capacity Modules from NeroTech, NeroColonies, NeroAgriculture, Nerospace, NeroLogistics and
  *       NeroSecurity, plus Nerospace's copy of the Sentry test block. Items (and that one block).</li>
+ *   <li>Renamed on the move (Core 1.36.0): Nerospace's Void Shard, which was the same material as Core's Void
+ *       Crystal Shard, becomes {@code nerolandcore:void_crystal_shard}. See {@link #blockOrItem}.</li>
  * </ul>
  *
  * <p>The table is consulted by {@code MappedRegistryLegacyAliasMixin} on every loader, by NeoForge's
  * registry aliases and by Forge's missing-mappings event. An old id is only redirected while nothing is
  * registered under it, so an older home mod that still registers its own copy is left alone.
+ *
+ * <p>Most entries keep their path. The few that are renamed on the way in live in a separate table, and
+ * {@link #blockOrItemAliases()} merges both for the loader code.
  *
  * <p>Plain strings only, so the table can be unit-tested without Minecraft.
  *
@@ -54,6 +59,8 @@ public final class LegacyIds {
 
     private static final Map<String, Set<String>> BLOCKS_AND_ITEMS = new LinkedHashMap<>();
     private static final Map<String, Set<String>> BLOCK_ENTITY_TYPES = new LinkedHashMap<>();
+    /** Old namespace → old path → Core path, for blocks and items whose path changed on the move. */
+    private static final Map<String, Map<String, String>> RENAMED_BLOCKS_AND_ITEMS = new LinkedHashMap<>();
 
     static {
         Set<String> nerospace = new LinkedHashSet<>(STORAGE);
@@ -71,6 +78,8 @@ public final class LegacyIds {
         BLOCKS_AND_ITEMS.put("nerologistics", Set.of("configurator"));
         BLOCKS_AND_ITEMS.put("nerosecurity", Set.of("range_module"));
         BLOCK_ENTITY_TYPES.put("nerospace", Set.copyOf(STORAGE));
+        // 1.36.0: Nerospace's Void Shard was a second Void Crystal Shard.
+        RENAMED_BLOCKS_AND_ITEMS.put("nerospace", Map.of("void_shard", "void_crystal_shard"));
     }
 
     private LegacyIds() {
@@ -83,7 +92,11 @@ public final class LegacyIds {
     @Nullable
     public static String blockOrItem(String namespace, String path) {
         Set<String> moved = BLOCKS_AND_ITEMS.get(namespace);
-        return moved != null && moved.contains(path) ? path : null;
+        if (moved != null && moved.contains(path)) {
+            return path;
+        }
+        Map<String, String> renamed = RENAMED_BLOCKS_AND_ITEMS.get(namespace);
+        return renamed == null ? null : renamed.get(path);
     }
 
     /**
@@ -106,7 +119,32 @@ public final class LegacyIds {
         return moved != null && moved.contains(path) ? path : null;
     }
 
-    /** Old namespace → moved block and item paths. */
+    /**
+     * Old namespace → old path → Core path for every moved block and item, renamed ones included (since
+     * 1.36.0). The loader alias code reads this one.
+     */
+    public static Map<String, Map<String, String>> blockOrItemAliases() {
+        Map<String, Map<String, String>> out = new LinkedHashMap<>();
+        BLOCKS_AND_ITEMS.forEach((namespace, paths) -> {
+            Map<String, String> map = out.computeIfAbsent(namespace, key -> new LinkedHashMap<>());
+            paths.forEach(path -> map.put(path, path));
+        });
+        RENAMED_BLOCKS_AND_ITEMS.forEach((namespace, paths) ->
+                out.computeIfAbsent(namespace, key -> new LinkedHashMap<>()).putAll(paths));
+        return java.util.Collections.unmodifiableMap(out);
+    }
+
+    /** Old namespace → old path → Core path for block-entity types (since 1.36.0; none are renamed). */
+    public static Map<String, Map<String, String>> blockEntityTypeAliases() {
+        Map<String, Map<String, String>> out = new LinkedHashMap<>();
+        BLOCK_ENTITY_TYPES.forEach((namespace, paths) -> {
+            Map<String, String> map = out.computeIfAbsent(namespace, key -> new LinkedHashMap<>());
+            paths.forEach(path -> map.put(path, path));
+        });
+        return java.util.Collections.unmodifiableMap(out);
+    }
+
+    /** Old namespace → moved block and item paths that kept their path (renamed ones are not listed). */
     public static Map<String, Set<String>> blocksAndItems() {
         return java.util.Collections.unmodifiableMap(BLOCKS_AND_ITEMS);
     }

@@ -1,5 +1,7 @@
 # Materials
 
+![Every Core material in each of its forms: shards, gems, ingots, dusts, plates and storage blocks](https://raw.githubusercontent.com/Neroland/neroland-core/main/art/gallery/nerolandcore_gallery_03_material_forms.png)
+
 Neroland Core ships four backbone materials for the Neroland ecosystem. Core
 provides the items, blocks, tags, and compaction recipes — but **no ores**.
 Mods that add a material's ore (for example Nerospace planet ores) smelt into
@@ -33,7 +35,8 @@ Both are metals and share the same four forms plus a storage block.
 
 A crystal, so it has **no plate**.
 
-- shard (`void_crystal_shard`)
+- shard (`void_crystal_shard`). Since 1.36.0 this is also the shard Nerospace's Void Crystal Clusters on Nyxara
+  drop; Void Shards from older worlds turn into it when the world loads.
 - gem item displayed "Void Crystal" (item id `void_crystal`)
 - dust
 - storage block ("Block of Void Crystal", faint glow)

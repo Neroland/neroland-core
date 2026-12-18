@@ -93,4 +93,27 @@ class LegacyIdsTest {
         assertTrue(LegacyIds.blocksAndItems().keySet().containsAll(Set.of("nerospace", "neroevents", "neropower",
                 "nerotech", "nerocolonies", "neroagriculture", "nerologistics", "nerosecurity")));
     }
+
+    @Test
+    void nerospaceVoidShardBecomesCoresVoidCrystalShard() {
+        assertEquals("void_crystal_shard", LegacyIds.blockOrItem("nerospace", "void_shard"));
+        assertNull(LegacyIds.blockOrItem("nerospace", "void_crystal"));
+        assertNull(LegacyIds.blockEntityType("nerospace", "void_shard"));
+        org.junit.jupiter.api.Assertions.assertFalse(LegacyIds.movedOre("nerospace", "void_shard"));
+        assertEquals("void_crystal_shard", LegacyIds.blockOrItemAliases().get("nerospace").get("void_shard"));
+    }
+
+    @Test
+    void aliasTablesCoverEveryMovedId() {
+        int aliases = 0;
+        for (java.util.Map.Entry<String, java.util.Map<String, String>> namespace
+                : LegacyIds.blockOrItemAliases().entrySet()) {
+            for (java.util.Map.Entry<String, String> path : namespace.getValue().entrySet()) {
+                assertEquals(path.getValue(), LegacyIds.blockOrItem(namespace.getKey(), path.getKey()));
+                aliases++;
+            }
+        }
+        assertEquals(39 + 17 + 1, aliases);
+        assertEquals("battery", LegacyIds.blockEntityTypeAliases().get("nerospace").get("battery"));
+    }
 }
