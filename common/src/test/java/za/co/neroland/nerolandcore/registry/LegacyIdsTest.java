@@ -116,4 +116,19 @@ class LegacyIdsTest {
         assertEquals(39 + 17 + 1, aliases);
         assertEquals("battery", LegacyIds.blockEntityTypeAliases().get("nerospace").get("battery"));
     }
+
+    @Test
+    void coreRedirectsAreRecognisedOnlyForMovedIds() {
+        assertTrue(LegacyIds.isCoreRedirect(false, "nerosecurity", "range_module", "nerolandcore", "range_module"));
+        assertTrue(LegacyIds.isCoreRedirect(false, "nerospace", "void_shard", "nerolandcore", "void_crystal_shard"));
+        assertTrue(LegacyIds.isCoreRedirect(true, "nerospace", "battery", "nerolandcore", "battery"));
+        org.junit.jupiter.api.Assertions.assertFalse(
+                LegacyIds.isCoreRedirect(false, "nerosecurity", "range_module", "othermod", "range_module"));
+        org.junit.jupiter.api.Assertions.assertFalse(
+                LegacyIds.isCoreRedirect(false, "nerosecurity", "range_module", "nerolandcore", "speed_module"));
+        org.junit.jupiter.api.Assertions.assertFalse(
+                LegacyIds.isCoreRedirect(false, "nerosecurity", "keycard", "nerolandcore", "keycard"));
+        org.junit.jupiter.api.Assertions.assertFalse(
+                LegacyIds.isCoreRedirect(true, "nerospace", "hematite_ore", "nerolandcore", "hematite_ore"));
+    }
 }

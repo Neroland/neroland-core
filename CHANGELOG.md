@@ -8,6 +8,15 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.37.1] - 2026-12-20
+
+### Fixed
+
+- Forge: opening a world with an older version of a Nero mod that still registers an item Core has since taken
+  over (for example NeroSecurity's Range Module before 0.14.0) no longer leaves that mod's item missing and its
+  creative tab failing with "Registry Object not present". A world saved without the old item carries a Forge
+  alias from the old id to Core's; Core now ignores that alias while a mod in the game still registers the old id.
+
 ## [1.37.0] - 2026-12-20
 
 ### Added

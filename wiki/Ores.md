@@ -51,6 +51,9 @@ Blocks, items and stored stacks saved under the old ids (`nerospace:hematite_ore
 on Fabric, Forge and NeoForge, and keeps working if the old home mod is later removed. Datapacks that
 still name an old id keep resolving too, but should switch to the `nerolandcore:` id or a `c:` tag.
 
+An old id is only redirected while nothing is registered under it. If you go back to an older version of a home
+mod that still registers the old id, that mod's own block or item is used again, on every loader.
+
 ## Without the home mod
 
 If an ore's home mod is not installed, the [Ore Reclaimer](Ore-Reclaimer.md) turns it into a vanilla

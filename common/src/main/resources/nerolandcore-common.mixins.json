@@ -2,6 +2,7 @@
   "required": true,
   "minVersion": "0.8",
   "package": "za.co.neroland.nerolandcore.mixin",
+  "plugin": "za.co.neroland.nerolandcore.registry.CoreMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "CommandsMixin",
