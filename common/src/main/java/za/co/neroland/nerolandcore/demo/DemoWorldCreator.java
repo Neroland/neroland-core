@@ -57,6 +57,18 @@ public final class DemoWorldCreator {
                 DemoPending.clear();
                 mc.gui.setScreen(back);
             });
+        } catch (RuntimeException e) {
+            // Minecraft itself failed to prepare the Create World screen, almost always because an installed
+            // data pack or mod has broken world-generation data; Minecraft's own Create World button fails the
+            // same way. Not a Core fault, so it is logged as a warning (not reported) and the player is told.
+            DemoPending.clear();
+            NerolandCoreCommon.LOGGER.warn("[Neroland Core] Could not create the demo world: Minecraft could not prepare"
+                    + " a new world, most likely because an installed data pack or mod has broken data.", e);
+            showFailure(mc);
+            mc.gui.setScreen(back);
+            return;
+        }
+        try {
             if (!(mc.gui.screen() instanceof CreateWorldScreen screen)) {
                 // Forge lets screen-opening listeners cancel or replace the requested screen.
                 Screen current = mc.gui.screen();

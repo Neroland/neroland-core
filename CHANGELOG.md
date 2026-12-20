@@ -8,6 +8,15 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.36.1] - 2026-12-20
+
+### Fixed
+
+- Nero Mods Demo: when Minecraft cannot prepare a new world (usually an installed data pack or mod with broken
+  world-generation data, which makes Minecraft's own Create World fail too), Core now writes a warning to the game
+  log instead of an error, and no longer sends it as a Neroland Core crash report. The player still sees the
+  "could not create" notification and returns to the demo picker.
+
 ## [1.36.0] - 2026-12-17
 
 ### Added
