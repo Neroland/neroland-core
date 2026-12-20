@@ -22,6 +22,10 @@ Picking the same mods always gives the same world.
 If opening the Create World screen is interrupted, Minecraft displays a notification and leaves the current
 screen open. Return to the demo picker to try again.
 
+If Minecraft cannot prepare a new world at all, usually because an installed data pack or mod has broken
+world-generation data, the same notification appears and you return to the demo picker. Minecraft's own Create
+World fails the same way in that case; the game log names the file at fault.
+
 ## What is stored
 
 Only a small marker inside the demo world itself: that it is a demo world, which mods were picked, and
