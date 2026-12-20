@@ -14,8 +14,8 @@
   `za.co.neroland.nerolandcore`. Author: **Neroland**.
 - Version: **1.35.1** — the V1 foundation is complete and additive 1.x APIs continue to land. Treat the
   public API as **frozen between majors**; see [`docs/API-STABILITY.md`](docs/API-STABILITY.md).
-- Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge, MinecraftForge/Forge, and Fabric** (NeoForge from 1.20.2;
-  Forge without 1.20.5) → **57 cells**.
+- Targets **MC 1.20 through 26.4.1** (`mc_versions`) on **NeoForge, MinecraftForge/Forge, and Fabric** (NeoForge from 1.20.2;
+  Forge without 1.20.5) → **60 cells**.
   **Java 25.** Mappings = official Mojang names (26.x ships de-obfuscated; no Parchment).
 
 ## Core systems (V1 — all shipped)
