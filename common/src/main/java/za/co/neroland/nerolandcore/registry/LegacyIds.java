@@ -120,6 +120,22 @@ public final class LegacyIds {
     }
 
     /**
+     * Whether a registry alias {@code srcNamespace:srcPath -> dstNamespace:dstPath} is one of Core's own legacy
+     * redirects: the source is a moved id and the target is the Core id it moved to. A loader uses this to drop
+     * such an alias while the old home mod still registers the source id itself (since 1.37.1).
+     *
+     * @param blockEntityType {@code true} for the block-entity-type registry, {@code false} for blocks and items
+     */
+    public static boolean isCoreRedirect(boolean blockEntityType, String srcNamespace, String srcPath,
+            String dstNamespace, String dstPath) {
+        if (!CORE.equals(dstNamespace) || CORE.equals(srcNamespace)) {
+            return false;
+        }
+        String moved = blockEntityType ? blockEntityType(srcNamespace, srcPath) : blockOrItem(srcNamespace, srcPath);
+        return moved != null && moved.equals(dstPath);
+    }
+
+    /**
      * Old namespace → old path → Core path for every moved block and item, renamed ones included (since
      * 1.36.0). The loader alias code reads this one.
      */
