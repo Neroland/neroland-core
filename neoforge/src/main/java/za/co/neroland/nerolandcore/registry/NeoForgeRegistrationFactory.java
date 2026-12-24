@@ -7,14 +7,17 @@ import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import za.co.neroland.nerolandcore.NerolandCoreCommon;
+
 /**
  * NeoForge {@link RegistrationProvider.Factory}: each provider wraps a
- * {@link DeferredRegister}. The registers are collected as they are created
- * (during {@code NerolandCoreCommon.init()}) and attached to the mod event bus by
- * the loader entry point via {@link #registerAll(IEventBus)}.
+ * {@link DeferredRegister}. The registers are collected per mod as they are created
+ * (during that mod's {@code init()}) and attached to that mod's event bus by its
+ * loader entry point via {@link #registerAll(IEventBus)}.
  *
  * <p>Registered via {@code META-INF/services/
  * za.co.neroland.nerolandcore.registry.RegistrationProvider$Factory}.
@@ -23,9 +26,20 @@ public final class NeoForgeRegistrationFactory implements RegistrationProvider.F
 
     private static final PendingRegistrations<DeferredRegister<?>> REGISTERS = new PendingRegistrations<>();
 
-    /** Attach every DeferredRegister created so far to the mod event bus. */
-    public static synchronized void registerAll(IEventBus modEventBus) {
-        REGISTERS.attachAll(register -> register.register(modEventBus));
+    /**
+     * Attach the calling mod's DeferredRegisters to its event bus. Call it from the mod's constructor: the loader's
+     * active container says which mod is calling, and other mods' registers are left for their own call.
+     */
+    public static void registerAll(IEventBus modEventBus) {
+        REGISTERS.attach(ModLoadingContext.get().getActiveNamespace(), register -> register.register(modEventBus));
+    }
+
+    /** Name any mod whose registers never reached an event bus; its content is missing. Called once registration is over. */
+    public static void reportUnattached() {
+        for (String modId : REGISTERS.unattached()) {
+            NerolandCoreCommon.LOGGER.warn("[Neroland Core] {} created registrations but never attached them to its "
+                    + "mod bus, so they were not registered", modId);
+        }
     }
 
     @Override
@@ -36,7 +50,7 @@ public final class NeoForgeRegistrationFactory implements RegistrationProvider.F
     @Override
     public <T> RegistrationProvider<T> create(ResourceKey<? extends Registry<T>> registryKey, String modId) {
         DeferredRegister<T> register = DeferredRegister.create(registryKey, modId);
-        REGISTERS.add(register);
+        REGISTERS.add(modId, register);
         return new Provider<>(register, registryKey, modId);
     }
 

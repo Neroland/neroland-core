@@ -5,6 +5,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 //? if >=1.21.4 {
@@ -43,6 +44,7 @@ public final class NerolandCoreNeoForge {
         // Anonymous, Neroland-Core-only crash reporting (opt-out via config; off-tagged in dev).
         NerolandCoreTelemetry.init();
         NeoForgeRegistrationFactory.registerAll(modEventBus);
+        modEventBus.addListener((FMLCommonSetupEvent event) -> NeoForgeRegistrationFactory.reportUnattached());
         // Flush listeners for the shared entity seam (default attributes + spawn placements). Mod-bus
         // events reach every mod, so this one attachment also serves downstream mods' registrations.
         NeoForgeEntityRegistrationPlumbing.attachBus(modEventBus);

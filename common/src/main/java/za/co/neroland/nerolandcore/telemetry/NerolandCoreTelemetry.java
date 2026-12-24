@@ -131,8 +131,8 @@ public final class NerolandCoreTelemetry {
         scopes = own;
         own.configureScope(scope -> {
             scope.setTag("loader", Services.PLATFORM.getPlatformName().toLowerCase(Locale.ROOT));
-            scope.setTag("dist", Services.PLATFORM.isClient() ? "client" : "dedicated_server");
-            scope.setTag("runtime", dev ? "development" : "production");
+            scope.setTag("mc_side", Services.PLATFORM.isClient() ? "client" : "dedicated_server");
+            scope.setTag("build", dev ? "development" : "production");
             scope.setTag("mc_version", minecraftVersion());
             // Config values — surfaces crashes that only reproduce at non-default settings.
             scope.setTag("cfg_material_hardness", fmt(CoreConfig.MATERIAL_HARDNESS_MULTIPLIER.get()));

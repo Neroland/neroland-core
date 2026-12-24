@@ -11,14 +11,21 @@ import net.minecraftforge.eventbus.api.bus.BusGroup;
 //?} else {
 /*import net.minecraftforge.eventbus.api.IEventBus;
 *///?}
+//? if >=26.4 {
+import net.minecraftforge.fml.ActiveModContainer;
+//?} else {
+/*import net.minecraftforge.fml.ModLoadingContext;
+*///?}
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
+import za.co.neroland.nerolandcore.NerolandCoreCommon;
+
 /**
  * Forge {@link RegistrationProvider.Factory}: each provider wraps a Forge
- * {@link DeferredRegister}. The registers are collected as they are created
- * (during {@code NerolandCoreCommon.init()}) and attached to the mod bus group by
- * the loader entry point via {@link #registerAll(BusGroup)}.
+ * {@link DeferredRegister}. The registers are collected per mod as they are created
+ * (during that mod's {@code init()}) and attached to that mod's bus group by its
+ * loader entry point via {@link #registerAll(BusGroup)}.
  *
  * <p>Registered via {@code META-INF/services/
  * za.co.neroland.nerolandcore.registry.RegistrationProvider$Factory}.
@@ -28,13 +35,32 @@ public final class ForgeRegistrationFactory implements RegistrationProvider.Fact
     // Mod constructors create providers concurrently; additions and attachment must share a lock.
     private static final PendingRegistrations<DeferredRegister<?>> REGISTERS = new PendingRegistrations<>();
 
-    /** Attach every DeferredRegister created so far to the mod bus group. */
+    /**
+     * Attach the calling mod's DeferredRegisters to its bus group. Call it from the mod's constructor: the loader's
+     * active container says which mod is calling, and other mods' registers are left for their own call.
+     */
     //? if >=1.21.6 {
-    public static synchronized void registerAll(BusGroup modBusGroup) {
+    public static void registerAll(BusGroup modBusGroup) {
     //?} else {
-    /*public static synchronized void registerAll(IEventBus modBusGroup) {
+    /*public static void registerAll(IEventBus modBusGroup) {
     *///?}
-        REGISTERS.attachAll(register -> register.register(modBusGroup));
+        REGISTERS.attach(callingMod(), register -> register.register(modBusGroup));
+    }
+
+    private static String callingMod() {
+        //? if >=26.4 {
+        return ActiveModContainer.getNamespace();
+        //?} else {
+        /*return ModLoadingContext.get().getActiveNamespace();
+        *///?}
+    }
+
+    /** Name any mod whose registers never reached an event bus; its content is missing. Called once registration is over. */
+    public static void reportUnattached() {
+        for (String modId : REGISTERS.unattached()) {
+            NerolandCoreCommon.LOGGER.warn("[Neroland Core] {} created registrations but never attached them to its "
+                    + "mod bus, so they were not registered", modId);
+        }
     }
 
     @Override
@@ -49,7 +75,7 @@ public final class ForgeRegistrationFactory implements RegistrationProvider.Fact
     @Override
     public <T> RegistrationProvider<T> create(ResourceKey<? extends Registry<T>> registryKey, String modId) {
         DeferredRegister<T> register = DeferredRegister.create(registryKey, modId);
-        REGISTERS.add(register);
+        REGISTERS.add(modId, register);
         return new Provider<>(register, registryKey, modId);
     }
 
