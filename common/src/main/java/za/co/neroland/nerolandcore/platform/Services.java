@@ -24,6 +24,26 @@ public final class Services {
     private Services() {
     }
 
+    /**
+     * Resolves the capability seams now, during mod construction, instead of on first use.
+     *
+     * <p>{@link #PLATFORM} and {@link #NETWORK} load with this class, but the energy, fluid and gas seams keep
+     * their instance on their own interface, so each stayed unresolved until gameplay first touched it.
+     * {@link ServiceLoader} reads {@code META-INF/services} from the mod jar at that moment: if the jar was
+     * replaced or moved while the server was running, the read threw out of a block-entity tick and stopped the
+     * server (Sentry {@code MC-NEROLAND-CORE-11}). At startup the jar is still there.</p>
+     *
+     * <p>Called after registration, so the registry-facing seams keep their load order.</p>
+     */
+    public static void preload() {
+        final Object[] resolved = {
+            EnergyLookup.INSTANCE,
+            FluidLookup.INSTANCE,
+            GasLookup.INSTANCE,
+        };
+        NerolandCoreCommon.LOGGER.debug("[Neroland Core] {} capability seams resolved during init", resolved.length);
+    }
+
     public static <T> T load(Class<T> clazz) {
         final T loaded = ServiceLoader.load(clazz)
                 .findFirst()
