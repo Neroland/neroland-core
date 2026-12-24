@@ -7,7 +7,8 @@
   "mixins": [
     "CommandsMixin",
     "MappedRegistryLegacyAliasMixin",
-    "ServerPlayerGameModeMixin"
+    "ServerPlayerGameModeMixin",
+    "StructureTemplateManagerMixin"
   ],
   "client": [
     "AbstractContainerScreenMixin"

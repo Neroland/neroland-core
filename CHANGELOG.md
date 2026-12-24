@@ -8,6 +8,14 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.37.3] - 2026-12-24
+
+### Fixed
+
+- A new world, or new terrain, no longer sometimes crashes with "Recursive update" while structures from NeroRuins,
+  NeroFactions or another mod generate. Minecraft upgrades structures saved by an older version while it loads them,
+  and could trip over its own structure cache doing so.
+
 ## [1.37.2] - 2026-12-24
 
 ### Fixed
