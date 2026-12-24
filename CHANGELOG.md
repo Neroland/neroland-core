@@ -8,6 +8,20 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.37.3] - 2026-12-24
+
+### Fixed
+
+- A new world, or new terrain, no longer sometimes crashes with "Recursive update" while structures from NeroRuins,
+  NeroFactions or another mod generate. Minecraft upgrades structures saved by an older version while it loads them,
+  and could trip over its own structure cache doing so.
+- Minecraft 1.21.1 and 1.21.3: 40 of Core's blocks are no longer shown as the purple and black missing texture in the
+  inventory, in hand and in recipe screens.
+
+### Changed
+
+- Updated the Neroland build plugins to 0.6.1.
+
 ## [1.37.2] - 2026-12-24
 
 ### Fixed
