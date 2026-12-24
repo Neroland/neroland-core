@@ -45,6 +45,9 @@ public final class NerolandCoreCommon {
         // then attaches them to the mod bus); on Fabric it registers eagerly.
         CoreRegistries.init();
 
+        // Resolve the energy / fluid / gas seams while the mod jar is certainly readable, not mid-tick on first use.
+        Services.preload();
+
         // Populate the payload registry before each loader wires it to its network API.
         CoreNetwork.init();
 

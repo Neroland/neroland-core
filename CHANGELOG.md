@@ -8,8 +8,17 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.37.4] - 2026-12-24
+
+### Fixed
+
+- A running server no longer crashes when a pipe, generator or machine first moves energy, fluid or gas after the
+  Neroland Core jar in the mods folder was replaced. Core now loads those parts at startup. Still stop the server
+  before you update mods: other parts of a replaced jar can fail while it runs.
+
 ### Changed
 
+- Dependencies: Forge 1.20.6-50.2.17, 1.21.1-52.1.22 and 1.21.11-61.2.6.
 - Rewritten store page description: shorter, current, with a first-hour guide.
 
 ## [1.37.3] - 2026-12-24
