@@ -12,6 +12,7 @@ import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.eventbus.api.IEventBus;
 *///?}
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 
@@ -47,6 +48,11 @@ public final class NerolandCoreForge {
         // Anonymous, Neroland-Core-only crash reporting (opt-out via config; off-tagged in dev).
         NerolandCoreTelemetry.init();
         ForgeRegistrationFactory.registerAll(modBusGroup);
+        //? if >=1.21.6 {
+        FMLCommonSetupEvent.getBus(modBusGroup).addListener(event -> ForgeRegistrationFactory.reportUnattached());
+        //?} else {
+        /*modBusGroup.addListener((FMLCommonSetupEvent event) -> ForgeRegistrationFactory.reportUnattached());
+        *///?}
         // Flush listeners for the shared entity seam (default attributes + spawn placements). Both
         // events share one static bus, so this single installation also serves downstream mods.
         //? if >=1.21.9 {

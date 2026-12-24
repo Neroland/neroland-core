@@ -8,6 +8,22 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.37.2] - 2026-12-24
+
+### Fixed
+
+- NeoForge and Forge: each mod's blocks, items and other registrations are now kept apart until that mod starts.
+  Mods start in parallel, so one mod could pick up another's registrations, and when it then failed to load the
+  other mod lost its content too and was blamed in the crash report.
+
+### Changed
+
+- Core logs a warning naming any mod that created registrations but never attached them.
+- Crash reports name two tags differently (`mc_side` and `build`), because Sentry reserves the old names. They carry
+  the same values as before.
+- Dependencies: NeoForge 26.4.1.5-beta; Forge 26.1.2-64.1.8, 26.2-65.1.10, 26.3-66.1.13 and 26.4.1-68.0.2; Fabric API
+  0.170.0 for 26.3 and 0.170.1 for 26.4.1.
+
 ## [1.37.1] - 2026-12-20
 
 ### Fixed
