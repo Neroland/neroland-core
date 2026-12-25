@@ -1,0 +1,31 @@
+{
+  "modId": "nerolandcore",
+  "shots": [
+    {
+      "slug": "plot",
+      "camera": [
+        -3,
+        7,
+        14
+      ],
+      "target": [
+        6.5,
+        1,
+        4
+      ]
+    },
+    {
+      "slug": "materials",
+      "camera": [
+        6.5,
+        2.4,
+        8.6
+      ],
+      "target": [
+        6.5,
+        2.4,
+        3.5
+      ]
+    }
+  ]
+}

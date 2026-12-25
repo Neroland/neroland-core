@@ -11,7 +11,7 @@ import za.co.neroland.nerolandcore.NerolandCoreCommon;
 import za.co.neroland.nerolandcore.registry.ModBlocks;
 
 /**
- * Core's own small exhibit (Core 1.20.0): the four shared material blocks and the five shared storage
+ * Core's own small exhibit (Core 1.20.0): the six shared material blocks and the five shared storage
  * blocks, each on a plinth with its name above it. Registered by Core in common init; it is always first.
  */
 public final class CoreDemoModule implements DemoModule {
@@ -53,10 +53,11 @@ public final class CoreDemoModule implements DemoModule {
     public void build(DemoBuildContext ctx) {
         // North row: the shared materials. South row: the shared storage blocks.
         List<Block> materials = List.of(ModBlocks.NERO_ALLOY_BLOCK.get(), ModBlocks.STARSTEEL_BLOCK.get(),
+                ModBlocks.FERRONICKEL_BLOCK.get(), ModBlocks.IRIDIUM_BLOCK.get(),
                 ModBlocks.VOID_CRYSTAL_BLOCK.get(), ModBlocks.PLASMA_GLASS_BLOCK.get());
         List<Block> storage = List.of(ModBlocks.BATTERY.get(), ModBlocks.FLUID_TANK.get(), ModBlocks.GAS_TANK.get(),
                 ModBlocks.ITEM_STORE.get(), ModBlocks.TRASH_CAN.get());
-        row(ctx, materials, 3, 3, 2);
+        row(ctx, materials, 1, 3, 2);
         row(ctx, storage, 2, 7, 2);
         ctx.label(ctx.at(6, 4, 1), Component.translatable("demo.nerolandcore.core.label.materials"));
         ctx.label(ctx.at(6, 4, 9), Component.translatable("demo.nerolandcore.core.label.storage"));

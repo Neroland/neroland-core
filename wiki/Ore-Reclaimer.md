@@ -48,6 +48,9 @@ that keep Neroland Core but drop the mod an ore comes from, so leftover ores are
 | Charonite Ore · Raw Charonite | Block of Amethyst · 2 Amethyst Shards | Nerospace |
 | Ganymedite Ore · Raw Ganymedite | Iron Ore · Raw Iron | Nerospace |
 | Callistite Ore · Raw Callistite | Copper Ore · Raw Copper | Nerospace |
+| Ferronickel Ore · Raw Ferronickel | Iron Ore · Raw Iron | Nerospace |
+| Iridium Ore · Raw Iridium | Gold Ore · Raw Gold | Nerospace |
+| Volatile Ice · Volatile Ice Shard | Packed Ice · Ice | Nerospace |
 | Amber Sap Ore · Amber Sap | Honeycomb Block · Honeycomb | Nerospace |
 | Cheese Ore · Moon Cheese | 2 Bread · Bread | Nerospace |
 | Embedded Meteor Ore | Deepslate Iron Ore | NeroEvents |

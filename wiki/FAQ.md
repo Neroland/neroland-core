@@ -18,7 +18,7 @@ Neroland creative tab builds its contents. The same registration fix also applie
 
 ## What materials does Core add?
 
-Nero Alloy, Starsteel, Void Crystal, and Plasma Glass, plus their forms (ingots, nuggets, dusts,
+Nero Alloy, Starsteel, Ferronickel, Iridium, Void Crystal, and Plasma Glass, plus their forms (ingots, nuggets, dusts,
 plates, shards, gems, blocks, panes). See [Materials](Materials.md). Core deliberately ships **no ores** —
 the mods that introduce a material's ore smelt it into these Core items.
 

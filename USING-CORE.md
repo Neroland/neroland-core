@@ -119,6 +119,7 @@ floor loads happily against a Core that is too old and then fails at runtime):
 | Vein mining (`veinmine`, tag `nerolandcore:vein_mineable`) | `1.34.0` |
 | Upgrade slot hints (`upgrade.HintedSlot`, `upgrade.UpgradeHints`, `client.UpgradeSlotTooltip`) | `1.35.0` |
 | Breathable air (`oxygen.BreathableAir`), `gas.NeroGases.OXYGEN`, renamed legacy ids | `1.36.0` |
+| Ferronickel, Iridium, Volatile Ice, Field Repair Kit (`repair.FieldRepairable`), tethers (`tether.TetherRules`), holograms (`client.mesh`, `client.hologram`), `radiation.Radiation` | `1.38.0` |
 
 ## Map layers
 
@@ -444,6 +445,53 @@ Since **1.36.0** `oxygen.BreathableAir` is the shared answer to "can you breathe
 - Oxygen in tanks and pipes is the gas `NeroGases.OXYGEN` (`nerospace:oxygen`).
 
 With no provider installed every dimension has air and supplies are ignored. Core stores nothing.
+
+## Field Repair Kit
+
+Since **1.38.0** a block or block entity that can be damaged implements `repair.FieldRepairable`:
+
+```java
+@Override
+public Result fieldRepair(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player) {
+    if (health >= maxHealth) return Result.NOT_NEEDED;
+    health = Math.min(maxHealth, health + 40);
+    setChanged();
+    return Result.REPAIRED;
+}
+```
+
+If both implement it, the block entity answers. Core asks `ClaimChecks` first, then uses up one kit for `REPAIRED`
+and tells the player what happened. A block that opens a screen on right-click returns `PASS` while
+`FieldRepairKitItem.isKit(stack)` is true, or calls `FieldRepairKitItem.tryRepair(...)` itself.
+
+## Holograms and tethers
+
+Since **1.38.0**, for client rendering code:
+
+- `client.mesh.QuadMesh`: an immutable, capped list of coloured quads (`builder(maxQuads)`, then `quad`, `box`, `edges`
+  and `build`). It has no Minecraft types, so a unit test can check it. `truncated()` says that the cap was reached.
+- `client.hologram.HologramCache`: keeps built meshes by key and version, up to a limit. Clear it when the client
+  leaves a world.
+- `client.hologram.HologramRenderer.submit(mesh, style, texture, poseStack, target)`: draws it full bright, see-through
+  and visible from both sides. `target` is the `SubmitNodeCollector` from 1.21.9 and the `MultiBufferSource` below.
+  Use `PLAIN`, `SCANLINES` or your own texture. `HologramStyle.steady(tint)` or `sweeping(...)` sets colour and
+  strength for the frame without a rebuild.
+- `tether.TetherRules`: pure rules for one tick of a line, from a `Spec` (rest length, break length, pull, top speed):
+  `hold`, `reel`, `snapped`, `arrived`, `tension`, and `share` for a line between two moving things. Run them on the
+  server for anything that matters.
+- `client.tether.TetherRenderer`: `line(to, lineLength, width)` builds the cord, which sags while it is slack, and
+  `submit` draws it.
+
+## Radiation
+
+Since **1.38.0** `radiation.Radiation` is the shared answer to "how radioactive is this place?", 0 to 100, harmful from
+50 (`Radiation.HARMFUL_LEVEL`).
+
+- A mod with radioactive places registers a `RadiationProvider` at init. It answers for a place only, never for a
+  player or what they wear, and must not load a chunk. The highest answer wins.
+- Any other mod calls `Radiation.levelAt(level, pos)` or `Radiation.harmful(level, pos)`.
+
+Core deals no damage and stores nothing.
 
 ## Demo worlds
 

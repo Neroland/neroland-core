@@ -7,12 +7,17 @@
   "license": "All Rights Reserved",
   "environment": "client",
   "entrypoints": {
+    "client": [
+      "za.co.neroland.nerolandcore.gallery.GalleryHologramScene"
+    ],
     "fabric-client-gametest": [
-      "za.co.neroland.nerolandcore.gallery.GalleryCaptureClientGameTest"
+      "za.co.neroland.nerolandcore.gallery.GalleryCaptureClientGameTest",
+      "za.co.neroland.nerolandcore.gallery.DemoWorldClientGameTest"
     ]
   },
   "depends": {
     "nerolandcore": "*",
+    "fabric-rendering-v1": "*",
     "fabric-client-gametest-api-v1": "*"
   }
 }

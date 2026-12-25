@@ -22,6 +22,10 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
   cord), `client.mesh.QuadMesh` and `client.hologram.HologramRenderer` (a capped mesh built once and drawn as a
   hologram on every Minecraft version), and `radiation.Radiation` (how radioactive a place is).
 
+### Changed
+
+- Core's exhibit in the Nero Mods Demo world shows the two new materials.
+
 ## [1.37.4] - 2026-12-24
 
 ### Fixed

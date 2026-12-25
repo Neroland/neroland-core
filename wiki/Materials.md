@@ -2,20 +2,19 @@
 
 ![Every Core material in each of its forms: shards, gems, ingots, dusts, plates and storage blocks](https://raw.githubusercontent.com/Neroland/neroland-core/main/art/gallery/nerolandcore_gallery_03_material_forms.png)
 
-Neroland Core ships four backbone materials for the Neroland ecosystem. Core
-provides the items, blocks, tags, and compaction recipes — but **no ores**.
-Mods that add a material's ore (for example Nerospace planet ores) smelt into
-these Core items by tag, so every mod shares one set of materials.
+Neroland Core ships six backbone materials for the Neroland ecosystem. Core
+provides the items, blocks, tags and recipes, so every mod shares one set of
+materials. Two of them, Ferronickel and Iridium, are smelted from
+[ores](Ores.md) that Core owns and Nerospace places in the world.
 
-The textures shipped in 1.0.0 are procedural placeholder 16x16 textures meant
-to be re-skinned later.
-
-## The four materials
+## The six materials
 
 | Material | Theme | Forms | Storage block |
 | --- | --- | --- | --- |
 | Nero Alloy | Industrial | nugget, ingot, dust, plate | Block of Nero Alloy |
 | Starsteel | Space-era | nugget, ingot, dust, plate | Block of Starsteel |
+| Ferronickel (since 1.38.0) | Asteroid nickel-iron | raw, nugget, ingot, dust, plate | Block of Ferronickel |
+| Iridium (since 1.38.0) | Asteroid precious metal | raw, nugget, ingot, dust, plate | Block of Iridium |
 | Void Crystal | Alien | shard, gem ("Void Crystal"), dust | Block of Void Crystal (faint glow) |
 | Plasma Glass | Transparent | shard | Plasma Glass block + pane |
 
@@ -30,6 +29,17 @@ Both are metals and share the same four forms plus a storage block.
 - dust
 - plate
 - storage block ("Block of Nero Alloy" / "Block of Starsteel")
+
+### Ferronickel and Iridium
+
+![The new ores and storage blocks along the top row, above every other Nero ore](https://raw.githubusercontent.com/Neroland/neroland-core/main/art/gallery/nerolandcore_gallery_05_nero_ores.png)
+
+Both come out of the ground as an [ore](Ores.md), drop their raw form and smelt or blast into an ingot. The dust
+smelts back into an ingot, two ingots side by side make a plate, and nine ingots make a storage block.
+
+- raw (`raw_ferronickel`, `raw_iridium`)
+- nugget, ingot, dust and plate (`ferronickel_ingot`, `iridium_plate` and so on)
+- storage block (`ferronickel_block`, `iridium_block`)
 
 ### Void Crystal
 
