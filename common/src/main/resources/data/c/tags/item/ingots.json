@@ -1,6 +1,8 @@
 {
   "values": [
     "#c:ingots/nero_alloy",
-    "#c:ingots/starsteel"
+    "#c:ingots/starsteel",
+    "#c:ingots/ferronickel",
+    "#c:ingots/iridium"
   ]
 }

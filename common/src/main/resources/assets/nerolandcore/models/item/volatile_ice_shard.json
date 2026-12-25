@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "nerolandcore:item/volatile_ice_shard"
+  }
+}

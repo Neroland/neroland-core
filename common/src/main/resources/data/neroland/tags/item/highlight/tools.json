@@ -4,6 +4,7 @@
     {
       "id": "nerolandcore:configurator",
       "required": false
-    }
+    },
+    "nerolandcore:field_repair_kit"
   ]
 }

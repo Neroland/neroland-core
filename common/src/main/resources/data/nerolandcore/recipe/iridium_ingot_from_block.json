@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "nerolandcore:iridium_block"
+  ],
+  "result": {
+    "id": "nerolandcore:iridium_ingot",
+    "count": 9
+  }
+}

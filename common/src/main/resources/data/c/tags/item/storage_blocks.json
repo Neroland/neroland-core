@@ -3,6 +3,8 @@
     "#c:storage_blocks/nero_alloy",
     "#c:storage_blocks/starsteel",
     "#c:storage_blocks/void_crystal",
-    "nerolandcore:raw_nerosium_block"
+    "nerolandcore:raw_nerosium_block",
+    "#c:storage_blocks/ferronickel",
+    "#c:storage_blocks/iridium"
   ]
 }

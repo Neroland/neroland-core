@@ -22,6 +22,9 @@
     "nerolandcore:abyssite_ore",
     "nerolandcore:charonite_ore",
     "nerolandcore:ganymedite_ore",
-    "nerolandcore:callistite_ore"
+    "nerolandcore:callistite_ore",
+    "nerolandcore:ferronickel_ore",
+    "nerolandcore:iridium_ore",
+    "nerolandcore:volatile_ice"
   ]
 }

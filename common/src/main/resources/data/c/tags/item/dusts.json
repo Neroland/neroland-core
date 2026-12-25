@@ -3,6 +3,8 @@
     "#c:dusts/nero_alloy",
     "#c:dusts/starsteel",
     "#c:dusts/void_crystal",
-    "nerolandcore:brine_salt"
+    "nerolandcore:brine_salt",
+    "#c:dusts/ferronickel",
+    "#c:dusts/iridium"
   ]
 }

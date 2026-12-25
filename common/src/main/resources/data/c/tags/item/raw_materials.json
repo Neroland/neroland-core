@@ -15,6 +15,9 @@
     "nerolandcore:raw_abyssite",
     "nerolandcore:raw_charonite",
     "nerolandcore:raw_ganymedite",
-    "nerolandcore:raw_callistite"
+    "nerolandcore:raw_callistite",
+    "nerolandcore:raw_ferronickel",
+    "nerolandcore:raw_iridium",
+    "nerolandcore:volatile_ice_shard"
   ]
 }
