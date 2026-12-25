@@ -72,7 +72,7 @@ public final class CoreDemoModule implements DemoModule {
             // High enough that the label stand's eyes clear the block (or the name is drawn dark), and every other
             // name higher still, so neighbours with long names stay readable.
             double lift = i % 2 == 0 ? 0.8D : 1.2D;
-            ctx.label(ctx.level(), Vec3.atBottomCenterOf(ctx.at(x, 3, z)).add(0.0D, lift, 0.0D),
+            DemoBuildContext.label(ctx.level(), Vec3.atBottomCenterOf(ctx.at(x, 3, z)).add(0.0D, lift, 0.0D),
                     blocks.get(i).getName());
         }
     }
