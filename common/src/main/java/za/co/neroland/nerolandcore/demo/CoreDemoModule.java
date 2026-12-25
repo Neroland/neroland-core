@@ -6,6 +6,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
 
 import za.co.neroland.nerolandcore.NerolandCoreCommon;
 import za.co.neroland.nerolandcore.registry.ModBlocks;
@@ -59,8 +60,8 @@ public final class CoreDemoModule implements DemoModule {
                 ModBlocks.ITEM_STORE.get(), ModBlocks.TRASH_CAN.get());
         row(ctx, materials, 1, 3, 2);
         row(ctx, storage, 2, 7, 2);
-        ctx.label(ctx.at(6, 4, 1), Component.translatable("demo.nerolandcore.core.label.materials"));
-        ctx.label(ctx.at(6, 4, 9), Component.translatable("demo.nerolandcore.core.label.storage"));
+        ctx.label(ctx.at(6, 5, 1), Component.translatable("demo.nerolandcore.core.label.materials"));
+        ctx.label(ctx.at(6, 5, 9), Component.translatable("demo.nerolandcore.core.label.storage"));
     }
 
     private static void row(DemoBuildContext ctx, List<Block> blocks, int startX, int z, int step) {
@@ -68,7 +69,11 @@ public final class CoreDemoModule implements DemoModule {
             int x = startX + i * step;
             ctx.set(ctx.at(x, 1, z), Blocks.POLISHED_DEEPSLATE.defaultBlockState());
             ctx.set(ctx.at(x, 2, z), blocks.get(i).defaultBlockState());
-            ctx.label(ctx.at(x, 3, z), blocks.get(i).getName());
+            // High enough that the label stand's eyes clear the block (or the name is drawn dark), and every other
+            // name higher still, so neighbours with long names stay readable.
+            double lift = i % 2 == 0 ? 0.8D : 1.2D;
+            ctx.label(ctx.level(), Vec3.atBottomCenterOf(ctx.at(x, 3, z)).add(0.0D, lift, 0.0D),
+                    blocks.get(i).getName());
         }
     }
 }

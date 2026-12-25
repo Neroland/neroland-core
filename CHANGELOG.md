@@ -24,7 +24,8 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ### Changed
 
-- Core's exhibit in the Nero Mods Demo world shows the two new materials.
+- Core's exhibit in the Nero Mods Demo world shows the two new materials, and its block names are brighter and no longer
+  overlap.
 
 ## [1.37.4] - 2026-12-24
 
