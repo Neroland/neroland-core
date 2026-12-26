@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "nerolandcore:ferronickel_block"
+  ],
+  "result": {
+    "id": "nerolandcore:ferronickel_ingot",
+    "count": 9
+  }
+}

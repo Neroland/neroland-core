@@ -21,6 +21,12 @@ released mod jar. Crash reporting is switched off for the capture run's own game
 The images contain no player data: the HUD, hand and chat are hidden, no player names are in frame, and the run uses the
 development placeholder account.
 
+The last shot shows a sample hologram and tether. Core has no block that uses them, so the dev-only
+`GalleryHologramScene` draws them.
+
+`./gradlew :fabric:26.4.1:captureDemo` checks Core's Nero Mods Demo exhibit the same way; its shots are listed in
+`demo_shots.json` and go to `fabric/versions/26.4.1/build/demo-capture/`.
+
 ## How a shot works
 
 The shots are data, in `fabric/src/gametest/resources/gallery_shots.json`:

@@ -1,5 +1,7 @@
 # Ores
 
+![Every Nero ore on one wall](https://raw.githubusercontent.com/Neroland/neroland-core/main/art/gallery/nerolandcore_gallery_05_nero_ores.png)
+
 Since `1.25.0` every Nero ore, and the raw material it drops, is a Neroland Core block or item. They
 use `nerolandcore:` ids and appear in Core's creative tab. Core does **not** generate them: each ore's
 **home mod** still places it in the world exactly where it did before.
@@ -29,14 +31,20 @@ use `nerolandcore:` ids and appear in Core's creative tab. Core does **not** gen
 | Charonite Ore (since 1.29.0) | Raw Charonite | Nerospace | Pluto |
 | Ganymedite Ore (since 1.29.0) | Raw Ganymedite | Nerospace | Ganymede |
 | Callistite Ore (since 1.29.0) | Raw Callistite | Nerospace | Callisto |
+| Ferronickel Ore (since 1.38.0) | Raw Ferronickel | Nerospace | asteroid belt |
+| Iridium Ore (since 1.38.0) | Raw Iridium | Nerospace | asteroid belt |
+| Volatile Ice (since 1.38.0) | Volatile Ice Shards | Nerospace | asteroid belt |
 | Embedded Meteor Ore | Nero Alloy Dust or Starsteel Dust | NeroEvents | meteor craters |
 
 Also moved: the **Block of Raw Nerosium** (with its two compaction recipes) and NeroPower's
 **Pallurite Dust**, which has no ore block (it is centrifuged from tuff and fertile sources).
 
+Volatile Ice is a block of frozen gases with a faint glow.
+
 Every ore needs a pickaxe; the tool tier and the `c:ores/*`, `c:raw_materials/*`, `c:gems/*` and
 `c:dusts/*` tags are the same as before. Smelting and processing recipes stay in the mods that own
-the machines and ingots.
+the machines and ingots. Ferronickel and Iridium are the exception: their ingots are Core's, so Core ships their
+smelting and blasting too.
 
 ## Home-mod behaviour
 

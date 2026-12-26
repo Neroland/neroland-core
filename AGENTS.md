@@ -12,7 +12,7 @@
   build on it. Add shared content under `common/` and wire it through each loader entry point.
 - Mod id: **`nerolandcore`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerolandcore`. Author: **Neroland**.
-- Version: **1.37.4** — the V1 foundation is complete and additive 1.x APIs continue to land. Treat the
+- Version: **1.38.0** — the V1 foundation is complete and additive 1.x APIs continue to land. Treat the
   public API as **frozen between majors**; see [`docs/API-STABILITY.md`](docs/API-STABILITY.md).
 - Targets **MC 1.20 through 26.4.1** (`mc_versions`) on **NeoForge, MinecraftForge/Forge, and Fabric** (NeoForge from 1.20.2;
   Forge without 1.20.5) → **60 cells**.
@@ -24,7 +24,7 @@ Six public systems, each a contract downstream mods code against. Reach every on
 facade; per-loader wiring is Core's job. Deep developer docs live in [`docs/`](docs/); player- and
 pack-maker-facing pages live in [`wiki/`](wiki/Home.md).
 
-- **Materials & tags** — Nero Alloy, Starsteel, Void Crystal, Plasma Glass and their forms, exposed via
+- **Materials & tags** — Nero Alloy, Starsteel, Ferronickel, Iridium, Void Crystal, Plasma Glass and their forms, exposed via
   `c:` (interop) and `neroland:` (ecosystem) tags. `registry/` + `data/`; [`docs/TAGS-AND-DATAPACKS.md`](docs/TAGS-AND-DATAPACKS.md).
 - **Config** — typed schema registration, validation, hot-reload, server→client sync. `config/`
   (`ConfigManager`/`ConfigSchema`/`ConfigValue`/`CoreConfig`); [`docs/CONFIG.md`](docs/CONFIG.md).
@@ -72,6 +72,13 @@ after Core's config sync, `VeinMineSession`). Each loader's server tick calls `C
 
 In 1.35.0 Core adds **upgrade slot hints**: a menu slot implementing `upgrade.HintedSlot` returns lines built with
 `upgrade.UpgradeHints`, and screens show them for an empty hovered slot through `client.UpgradeSlotTooltip`.
+
+In 1.38.0 Core adds Ferronickel, Iridium and Volatile Ice (`ore/CoreOres`, `registry/ModItems`; Nerospace generates
+them), the **Field Repair Kit** (`repair/FieldRepairable`, `FieldRepairKitItem`), **tethers** (pure `tether/TetherRules`,
+`client/tether/`), **holograms** (pure capped `client/mesh/QuadMesh`, `client/hologram/`) and **radiation**
+(`radiation/Radiation`, a place's level from 0 to 100). `tools/gen_textures.py` paints their textures (`--check`). The gallery's
+hologram and tether are drawn by the dev-only `GalleryHologramScene`. Check the exhibit with
+`:fabric:26.4.1:captureDemo`.
 
 Cross-cutting: ServiceLoader platform seams (`platform/`, `network/`), a unified `event/CoreEvents`
 bus facade, and Sentry telemetry (`telemetry/`, opt-out via `telemetryEnabled`). Commands live under

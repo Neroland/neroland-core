@@ -237,6 +237,27 @@ public final class CoreOres {
             //?} else {
             /*p -> p.mapColor(MapColor.COLOR_BROWN).strength(3.0F, 3.0F).sound(SoundType.STONE));
             *///?}
+    /** Ferronickel Ore: the asteroid belt's iron-nickel rock (since 1.38.0). */
+    public static final RegistryEntry<NeroOreBlock> FERRONICKEL_ORE = ore("ferronickel_ore", "nerospace",
+            //? if >=26.4 {
+            p -> p.mapColor(MapColor.METAL).strength(3.0F, 3.0F).sound(BlockSoundSets.STONE));
+            //?} else {
+            /*p -> p.mapColor(MapColor.METAL).strength(3.0F, 3.0F).sound(SoundType.STONE));
+            *///?}
+    /** Iridium Ore: the belt's rare, dense ore (since 1.38.0). */
+    public static final RegistryEntry<NeroOreBlock> IRIDIUM_ORE = ore("iridium_ore", "nerospace",
+            //? if >=26.4 {
+            p -> p.mapColor(MapColor.COLOR_BLACK).strength(4.5F, 6.0F).sound(BlockSoundSets.STONE));
+            //?} else {
+            /*p -> p.mapColor(MapColor.COLOR_BLACK).strength(4.5F, 6.0F).sound(SoundType.STONE));
+            *///?}
+    /** Volatile Ice: frozen gases in the belt, glowing faintly (since 1.38.0). */
+    public static final RegistryEntry<NeroOreBlock> VOLATILE_ICE = ore("volatile_ice", "nerospace",
+            //? if >=26.4 {
+            p -> p.mapColor(MapColor.ICE).strength(1.5F, 1.5F).lightLevel(s -> 3).sound(BlockSoundSets.GLASS));
+            //?} else {
+            /*p -> p.mapColor(MapColor.ICE).strength(1.5F, 1.5F).lightLevel(s -> 3).sound(SoundType.GLASS));
+            *///?}
 
     // --- Block items (creative order follows the blocks above) ------------------------------------------
     public static final RegistryEntry<BlockItem> NEROSIUM_ORE_ITEM = blockItem("nerosium_ore", NEROSIUM_ORE);
@@ -267,6 +288,9 @@ public final class CoreOres {
     public static final RegistryEntry<BlockItem> CHARONITE_ORE_ITEM = blockItem("charonite_ore", CHARONITE_ORE);
     public static final RegistryEntry<BlockItem> GANYMEDITE_ORE_ITEM = blockItem("ganymedite_ore", GANYMEDITE_ORE);
     public static final RegistryEntry<BlockItem> CALLISTITE_ORE_ITEM = blockItem("callistite_ore", CALLISTITE_ORE);
+    public static final RegistryEntry<BlockItem> FERRONICKEL_ORE_ITEM = blockItem("ferronickel_ore", FERRONICKEL_ORE);
+    public static final RegistryEntry<BlockItem> IRIDIUM_ORE_ITEM = blockItem("iridium_ore", IRIDIUM_ORE);
+    public static final RegistryEntry<BlockItem> VOLATILE_ICE_ITEM = blockItem("volatile_ice", VOLATILE_ICE);
 
     // --- Raw materials -----------------------------------------------------------------------------------
     public static final RegistryEntry<Item> RAW_NEROSIUM = item("raw_nerosium", "nerospace");
@@ -305,6 +329,10 @@ public final class CoreOres {
     public static final RegistryEntry<Item> RAW_CHARONITE = item("raw_charonite", "nerospace");
     public static final RegistryEntry<Item> RAW_GANYMEDITE = item("raw_ganymedite", "nerospace");
     public static final RegistryEntry<Item> RAW_CALLISTITE = item("raw_callistite", "nerospace");
+    public static final RegistryEntry<Item> RAW_FERRONICKEL = item("raw_ferronickel", "nerospace");
+    public static final RegistryEntry<Item> RAW_IRIDIUM = item("raw_iridium", "nerospace");
+    /** Volatile Ice Shard: Volatile Ice's drop, water and fuel for whoever can melt it. */
+    public static final RegistryEntry<Item> VOLATILE_ICE_SHARD = item("volatile_ice_shard", "nerospace");
 
     static {
         HOME_MODS.put("moon_cheese", "nerospace");
@@ -333,6 +361,9 @@ public final class CoreOres {
         CREATIVE.add(RAW_CHARONITE);
         CREATIVE.add(RAW_GANYMEDITE);
         CREATIVE.add(RAW_CALLISTITE);
+        CREATIVE.add(RAW_FERRONICKEL);
+        CREATIVE.add(RAW_IRIDIUM);
+        CREATIVE.add(VOLATILE_ICE_SHARD);
     }
 
     private CoreOres() {

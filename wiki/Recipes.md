@@ -12,6 +12,8 @@ the `c:`/`neroland:` tags rather than item ids.
 | --- | --- |
 | Nero Alloy | block <-> ingot (9), ingot <-> nugget (9) |
 | Starsteel | block <-> ingot (9), ingot <-> nugget (9) |
+| Ferronickel | block <-> ingot (9), ingot <-> nugget (9), 2 ingots -> plate |
+| Iridium | block <-> ingot (9), ingot <-> nugget (9), 2 ingots -> plate |
 | Void Crystal | block <-> gem (9), gem <-> shard (9) |
 | Plasma Glass | glass block -> pane |
 
@@ -49,6 +51,16 @@ Since `1.33.0` Core ships recipes for the [Configurator](Configurator.md) and th
 | **Efficiency Module** | Iron Ingots, Amethyst Shards, Nether Quartz + a Nero Alloy Ingot |
 | **Range Module** | Iron Ingots, Ender Pearls, Prismarine Shards + a Nero Alloy Ingot |
 | **Capacity Module** | Iron Ingots, a Chest, Copper Ingots + a Nero Alloy Ingot |
+
+## Field Repair Kit and asteroid metals
+
+Since `1.38.0`:
+
+| Result | Ingredients |
+| --- | --- |
+| **[Field Repair Kit](Field-Repair-Kit.md)** | Leather, 4 Iron Ingots, a Nero Alloy Ingot, Redstone Dust |
+| **Ferronickel Ingot** | smelt or blast Ferronickel Ore, Raw Ferronickel or Ferronickel Dust |
+| **Iridium Ingot** | smelt or blast Iridium Ore, Raw Iridium or Iridium Dust |
 
 ## Overriding and extending
 

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "#c:ingots/iridium"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "nerolandcore:iridium_plate"
+  }
+}

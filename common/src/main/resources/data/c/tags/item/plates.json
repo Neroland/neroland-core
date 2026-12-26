@@ -1,6 +1,8 @@
 {
   "values": [
     "#c:plates/nero_alloy",
-    "#c:plates/starsteel"
+    "#c:plates/starsteel",
+    "#c:plates/ferronickel",
+    "#c:plates/iridium"
   ]
 }

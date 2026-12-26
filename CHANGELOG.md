@@ -8,6 +8,25 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.38.0] - 2026-12-25
+
+### Added
+
+- Ferronickel and Iridium: an ore, raw form, ingot, nugget, dust, plate and storage block each, with their own
+  textures, tags, smelting, compaction and plate recipes, Create processing recipes and Ore Reclaimer recipes.
+- Volatile Ice and its Volatile Ice Shards: a faintly glowing block of frozen gases. As with every Nero ore, Core
+  does not generate these three; Nerospace places them in the world.
+- Field Repair Kit: right-click a block that takes repairs to mend it. One kit is one repair.
+- For mod developers, all additive: `repair.FieldRepairable` (a block or block entity that takes the kit),
+  `tether.TetherRules` and `client.tether.TetherRenderer` (a line that holds, reels, snaps and is drawn as a sagging
+  cord), `client.mesh.QuadMesh` and `client.hologram.HologramRenderer` (a capped mesh built once and drawn as a
+  hologram on every Minecraft version), and `radiation.Radiation` (how radioactive a place is).
+
+### Changed
+
+- Core's exhibit in the Nero Mods Demo world shows the two new materials, and its block names are brighter and no longer
+  overlap.
+
 ## [1.37.4] - 2026-12-24
 
 ### Fixed

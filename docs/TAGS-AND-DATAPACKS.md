@@ -80,17 +80,19 @@ rather than inventing a new name.
 **Rule of thumb:** recipe ingredients and external interop → `c:`. "Is this one of
 our materials?" checks inside the ecosystem → `neroland:`.
 
-## Materials shipped in V1
+## Materials
 
 | Material | Forms | Block forms |
 | -------- | ----- | ----------- |
 | Nero Alloy (industrial) | nugget, ingot, dust, plate | block |
 | Starsteel (space-era) | nugget, ingot, dust, plate | block |
+| Ferronickel (1.38.0) | raw, nugget, ingot, dust, plate | block, ore |
+| Iridium (1.38.0) | raw, nugget, ingot, dust, plate | block, ore |
 | Void Crystal (alien) | shard, gem (`void_crystal`), dust | block (faint glow) |
 | Plasma Glass | shard (`plasma_glass`) | transparent block + pane |
 
-Ores are intentionally **not** in Core — the mods that introduce a material's ore
-(e.g. Nerospace planet ores) smelt into these Core items by tag.
+Since 1.25.0 the Nero ores are Core blocks (`c:ores/*`, `c:raw_materials/*`; see the wiki's *Ores* page), but Core
+generates none of them: the home mod does. Volatile Ice (1.38.0) is one of them.
 
 ## Datapack hooks — retuning without code
 

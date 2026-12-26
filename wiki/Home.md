@@ -19,12 +19,13 @@ Built for **Minecraft 26.1.2 and 26.2** on **NeoForge, Forge, and Fabric**.
 
 ## Content & systems
 
-- [Materials](Materials.md) — Nero Alloy, Starsteel, Void Crystal, Plasma Glass and their forms.
+- [Materials](Materials.md) — Nero Alloy, Starsteel, Void Crystal, Ferronickel, Iridium, Plasma Glass and their forms.
 - [Recipes](Recipes.md) — the compaction recipes Core ships.
 - [Machines, Power & Upgrades](Machines-Power-and-Upgrades.md) — the Nero Flux + machine framework.
 - [Side Configuration](Side-Config.md) — the per-face input/output/power/disabled control every machine shares.
 - [Configurator](Configurator.md) — the one wrench every Nero mod's machines answer to (1.33.0).
 - [Upgrade Modules](Upgrade-Modules.md) — the Speed, Efficiency, Range and Capacity Modules every machine accepts (1.33.0).
+- [Field Repair Kit](Field-Repair-Kit.md) — mends damaged Nero blocks out in the field (1.38.0).
 - [Vein Mining](Vein-Mining.md) — hold a key to break a whole ore vein or tree, costing hunger, with levels (1.34.0).
 - Storage blocks — passive endpoints Core ships: [Battery](Battery.md), [Fluid Tank](Fluid-Tank.md),
   [Gas Tank](Gas-Tank.md), [Item Store](Item-Store.md), [Trash Can](Trash-Can.md), and the [Creative Source Blocks](Creative-Source-Blocks.md).
@@ -36,6 +37,8 @@ Built for **Minecraft 26.1.2 and 26.2** on **NeoForge, Forge, and Fabric**.
 - [Item Highlights](Item-Highlights.md) — the coloured slot borders that mark Nero items in inventories.
 - [HUD Notifications](HUD-Notifications.md) — the one stack where every Nero mod's on-screen notifications appear.
 - [Breathable Air](Breathable-Air.md) — how the Nero mods agree where you can breathe, and how colony oxygen keeps you alive (1.36.0).
+- [Radiation](Radiation.md) — how the Nero mods agree which places are radioactive (1.38.0).
+- [Holograms and Tethers](Holograms-and-Tethers.md) — the shared drawing and line rules behind hologram tables and tether lines (1.38.0).
 - [Configuration](Configuration.md) — the config file and reload command.
 - [Tags & Datapacks](Tags-and-Datapacks.md) — `c:`/`neroland:` tags and pack retuning.
 - [Decor Contracts](Decor-Contracts.md) — palette export, dashboard surfaces, and `neroland:decor/*` tags.

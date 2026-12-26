@@ -31,7 +31,7 @@ import za.co.neroland.nerolandcore.storage.TrashCanBlock;
  * {@link RegistrationProvider}. Properties are configured via a
  * {@link UnaryOperator} so per-block variations stay inline.
  *
- * <p>Core ships only the four backbone materials' storage forms (plus Plasma
+ * <p>Core ships the four backbone materials' storage forms (plus Plasma
  * Glass's transparent block + pane). Every Nero ore lives in
  * {@link za.co.neroland.nerolandcore.ore.CoreOres} since 1.25.0. This is the single source of
  * truth for Nero material blocks — referenced everywhere by tag, never by class.
@@ -54,6 +54,18 @@ public final class ModBlocks {
             p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(6.0F, 7.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.METAL));
             //?} else {
             /*p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(6.0F, 7.0F).requiresCorrectToolForDrops().sound(SoundType.METAL));
+            *///?}
+    public static final RegistryEntry<Block> FERRONICKEL_BLOCK = block("ferronickel_block",
+            //? if >=26.4 {
+            p -> p.mapColor(MapColor.METAL).strength(5.0F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.METAL));
+            //?} else {
+            /*p -> p.mapColor(MapColor.METAL).strength(5.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL));
+            *///?}
+    public static final RegistryEntry<Block> IRIDIUM_BLOCK = block("iridium_block",
+            //? if >=26.4 {
+            p -> p.mapColor(MapColor.COLOR_LIGHT_GRAY).strength(6.0F, 9.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.METAL));
+            //?} else {
+            /*p -> p.mapColor(MapColor.COLOR_LIGHT_GRAY).strength(6.0F, 9.0F).requiresCorrectToolForDrops().sound(SoundType.METAL));
             *///?}
 
     // --- Crystal storage block (faint alien glow) --------------------------

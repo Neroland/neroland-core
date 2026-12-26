@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "#c:ingots/ferronickel"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "nerolandcore:ferronickel_plate"
+  }
+}

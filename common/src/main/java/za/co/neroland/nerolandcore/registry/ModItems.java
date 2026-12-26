@@ -28,6 +28,8 @@ public final class ModItems {
     // --- Block items --------------------------------------------------------
     public static final RegistryEntry<BlockItem> NERO_ALLOY_BLOCK_ITEM = blockItem("nero_alloy_block", ModBlocks.NERO_ALLOY_BLOCK);
     public static final RegistryEntry<BlockItem> STARSTEEL_BLOCK_ITEM = blockItem("starsteel_block", ModBlocks.STARSTEEL_BLOCK);
+    public static final RegistryEntry<BlockItem> FERRONICKEL_BLOCK_ITEM = blockItem("ferronickel_block", ModBlocks.FERRONICKEL_BLOCK);
+    public static final RegistryEntry<BlockItem> IRIDIUM_BLOCK_ITEM = blockItem("iridium_block", ModBlocks.IRIDIUM_BLOCK);
     public static final RegistryEntry<BlockItem> VOID_CRYSTAL_BLOCK_ITEM = blockItem("void_crystal_block", ModBlocks.VOID_CRYSTAL_BLOCK);
     public static final RegistryEntry<BlockItem> PLASMA_GLASS_BLOCK_ITEM = blockItem("plasma_glass_block", ModBlocks.PLASMA_GLASS_BLOCK);
     public static final RegistryEntry<BlockItem> PLASMA_GLASS_PANE_ITEM = blockItem("plasma_glass_pane", ModBlocks.PLASMA_GLASS_PANE);
@@ -61,6 +63,18 @@ public final class ModItems {
     public static final RegistryEntry<Item> STARSTEEL_DUST = item("starsteel_dust");
     public static final RegistryEntry<Item> STARSTEEL_PLATE = item("starsteel_plate");
 
+    // --- Ferronickel (the belt's tough structural metal, 1.38.0) ---------
+    public static final RegistryEntry<Item> FERRONICKEL_NUGGET = item("ferronickel_nugget");
+    public static final RegistryEntry<Item> FERRONICKEL_INGOT = item("ferronickel_ingot");
+    public static final RegistryEntry<Item> FERRONICKEL_DUST = item("ferronickel_dust");
+    public static final RegistryEntry<Item> FERRONICKEL_PLATE = item("ferronickel_plate");
+
+    // --- Iridium (the belt's rare, heat-proof metal, 1.38.0) -------------
+    public static final RegistryEntry<Item> IRIDIUM_NUGGET = item("iridium_nugget");
+    public static final RegistryEntry<Item> IRIDIUM_INGOT = item("iridium_ingot");
+    public static final RegistryEntry<Item> IRIDIUM_DUST = item("iridium_dust");
+    public static final RegistryEntry<Item> IRIDIUM_PLATE = item("iridium_plate");
+
     // --- Void Crystal (late/alien gem) -------------------------------------
     public static final RegistryEntry<Item> VOID_CRYSTAL_SHARD = item("void_crystal_shard");
     public static final RegistryEntry<Item> VOID_CRYSTAL = item("void_crystal");
@@ -80,6 +94,10 @@ public final class ModItems {
     public static final RegistryEntry<UpgradeModuleItem> RANGE_MODULE = module("range_module", UpgradeType.RANGE);
     public static final RegistryEntry<UpgradeModuleItem> CAPACITY_MODULE =
             module("capacity_module", UpgradeType.CAPACITY);
+    /** Mends any block that takes repairs (1.38.0). */
+    public static final RegistryEntry<za.co.neroland.nerolandcore.repair.FieldRepairKitItem> FIELD_REPAIR_KIT =
+            ITEMS.register("field_repair_kit", key -> new za.co.neroland.nerolandcore.repair.FieldRepairKitItem(
+                    PropertiesCompat.item(key).stacksTo(16)));
 
     private static RegistryEntry<Item> item(String name) {
         return ITEMS.register(name, key -> new Item(PropertiesCompat.item(key)));
@@ -100,12 +118,16 @@ public final class ModItems {
     private static List<RegistryEntry<? extends ItemLike>> creativeOrder() {
         return List.<RegistryEntry<? extends ItemLike>>of(
                 // blocks
-                NERO_ALLOY_BLOCK_ITEM, STARSTEEL_BLOCK_ITEM, VOID_CRYSTAL_BLOCK_ITEM,
+                NERO_ALLOY_BLOCK_ITEM, STARSTEEL_BLOCK_ITEM, FERRONICKEL_BLOCK_ITEM, IRIDIUM_BLOCK_ITEM,
+                VOID_CRYSTAL_BLOCK_ITEM,
                 PLASMA_GLASS_BLOCK_ITEM, PLASMA_GLASS_PANE_ITEM,
                 // Nero Alloy
                 NERO_ALLOY_NUGGET, NERO_ALLOY_INGOT, NERO_ALLOY_DUST, NERO_ALLOY_PLATE,
                 // Starsteel
                 STARSTEEL_NUGGET, STARSTEEL_INGOT, STARSTEEL_DUST, STARSTEEL_PLATE,
+                // Ferronickel and Iridium
+                FERRONICKEL_NUGGET, FERRONICKEL_INGOT, FERRONICKEL_DUST, FERRONICKEL_PLATE,
+                IRIDIUM_NUGGET, IRIDIUM_INGOT, IRIDIUM_DUST, IRIDIUM_PLATE,
                 // Void Crystal
                 VOID_CRYSTAL_SHARD, VOID_CRYSTAL, VOID_CRYSTAL_DUST,
                 // Plasma Glass ingredient
@@ -115,7 +137,7 @@ public final class ModItems {
                 CREATIVE_BATTERY_ITEM, CREATIVE_FLUID_TANK_ITEM, CREATIVE_GAS_TANK_ITEM, CREATIVE_ITEM_STORE_ITEM,
                 TRASH_CAN_ITEM, ORE_RECLAIMER_ITEM,
                 // Shared machine tools
-                CONFIGURATOR, SPEED_MODULE, EFFICIENCY_MODULE, RANGE_MODULE, CAPACITY_MODULE);
+                CONFIGURATOR, FIELD_REPAIR_KIT, SPEED_MODULE, EFFICIENCY_MODULE, RANGE_MODULE, CAPACITY_MODULE);
     }
 
     /**

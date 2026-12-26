@@ -115,6 +115,22 @@
     "nerolandcore:ganymedite_ore",
     "nerolandcore:raw_ganymedite",
     "nerolandcore:callistite_ore",
-    "nerolandcore:raw_callistite"
+    "nerolandcore:raw_callistite",
+    "nerolandcore:ferronickel_ore",
+    "nerolandcore:raw_ferronickel",
+    "nerolandcore:iridium_ore",
+    "nerolandcore:raw_iridium",
+    "nerolandcore:volatile_ice",
+    "nerolandcore:volatile_ice_shard",
+    "nerolandcore:ferronickel_block",
+    "nerolandcore:ferronickel_ingot",
+    "nerolandcore:ferronickel_nugget",
+    "nerolandcore:ferronickel_dust",
+    "nerolandcore:ferronickel_plate",
+    "nerolandcore:iridium_block",
+    "nerolandcore:iridium_ingot",
+    "nerolandcore:iridium_nugget",
+    "nerolandcore:iridium_dust",
+    "nerolandcore:iridium_plate"
   ]
 }
