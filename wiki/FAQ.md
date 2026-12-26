@@ -8,7 +8,16 @@ Neroland mods build on. Install it because a mod you want requires it. See
 
 ## Which Minecraft versions and loaders are supported?
 
-Minecraft **26.1.2 and 26.2** on **NeoForge, Forge, and Fabric**. On Fabric you also need Fabric API.
+Minecraft **1.20 to 26.4.1** on **NeoForge, Forge, and Fabric** (NeoForge from 1.20.2, Forge without 1.20.5). On Fabric
+you also need Fabric API.
+
+## Can I open my world on a newer Minecraft version?
+
+Yes. Make a backup, install the builds of your Nero mods for the new version together with Neroland Core **1.38.2** or
+newer, and open the world. Core brings along what the Nero mods keep in it: items in their blocks, backpacks and
+machines, and what they remember about the world. Use at least that Core version the **first** time you open the world on
+the new Minecraft version, because an older one leaves those items damaged. Going back to an older Minecraft version is
+not possible, as with any world.
 
 ## Why does Forge crash with `Registry Object not present: nerolandcore:nero_alloy_block`?
 

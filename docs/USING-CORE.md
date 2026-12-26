@@ -75,3 +75,15 @@ registry-backed data back up correctly on 26.x; pass a `HolderLookup.Provider` (
 not throw for an undecodable file: it hands back an empty store. `get` re-checks each store's
 primary file the first time it is loaded, restores the backup if the codec rejects the file, and
 reports it.
+
+### Worlds from an older Minecraft version (1.38.2)
+
+Vanilla upgrades only the data it knows. Core upgrades the rest for every mod whose id starts with `nero`: item stacks,
+block states and carried block entities inside a block entity or entity of yours, inside your item components, under your
+keys on a player, and in `SavedData` files read through `SavedDataRecovery` (which also moves them from the file name
+used before 26.1). There is nothing to call, but the data has to be recognisable:
+
+- Write item stacks with `ItemStack`'s own codec, so they have vanilla's shape (`id` and `count`).
+- Put your data under a key with your namespace (`mymod:contents`) wherever it sits beside another mod's.
+- Below 1.20.5, keep what will become an item component in the item tag under the component's id. Core moves it from
+  `minecraft:custom_data` to the component when the world is upgraded.
