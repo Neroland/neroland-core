@@ -8,6 +8,13 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.38.1] - 2026-12-26
+
+### Fixed
+
+- Crash reports: when another mod's broken mixin stops a screen from opening and the button is clicked again, Core no
+  longer reports the crash as its own.
+
 ## [1.38.0] - 2026-12-25
 
 ### Added
