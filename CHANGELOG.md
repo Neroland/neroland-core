@@ -8,6 +8,11 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+### Changed
+
+- For contributors: the Run, Debug and Server tasks in the workspace now build the Neroland mods they need before the game
+  starts, through `tools/launch.py`. They also cover Minecraft 26.4.1.
+
 ## [1.39.0] - 2026-12-27
 
 ### Added
