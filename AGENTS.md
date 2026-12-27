@@ -12,7 +12,7 @@
   build on it. Add shared content under `common/` and wire it through each loader entry point.
 - Mod id: **`nerolandcore`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerolandcore`. Author: **Neroland**.
-- Version: **1.38.2** — the V1 foundation is complete and additive 1.x APIs continue to land. Treat the
+- Version: **1.39.0** — the V1 foundation is complete and additive 1.x APIs continue to land. Treat the
   public API as **frozen between majors**; see [`docs/API-STABILITY.md`](docs/API-STABILITY.md).
 - Targets **MC 1.20 through 26.4.1** (`mc_versions`) on **NeoForge, MinecraftForge/Forge, and Fabric** (NeoForge from 1.20.2;
   Forge without 1.20.5) → **60 cells**.
@@ -84,6 +84,10 @@ In 1.38.2 Core carries the Nero mods' data through a **Minecraft upgrade**: `Dat
 `data/NestedDataUpgrade` after every vanilla data fix, and `SavedDataRecovery` runs `data/SavedDataUpgrade` on a store's
 first access (moves pre-26.1 files, upgrades the items in them). Both find a mod's data by the `nero` prefix of its keys
 and ids, so save under a namespaced key and store items with `ItemStack`'s own codec.
+
+In 1.39.0 Core adds **freight** (`freight/`: the `Freight` facade, the `FreightProvider` SPI, `FreightHold` for a
+provider's goods in care, `FreightConformance`) and the entity type tag `neroland:raiders` (`entity/EntityTags`). Goods
+exist once, a failed run returns them, and no player id appears in the contract; Core moves and stores nothing.
 
 Cross-cutting: ServiceLoader platform seams (`platform/`, `network/`), a unified `event/CoreEvents`
 bus facade, and Sentry telemetry (`telemetry/`, opt-out via `telemetryEnabled`). Commands live under

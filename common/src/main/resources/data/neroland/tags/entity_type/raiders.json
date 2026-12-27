@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:raiders",
+    { "id": "minecraft:vex", "required": false },
+    { "id": "nerocreatures:space_pirate", "required": false },
+    { "id": "nerocreatures:rogue_drone", "required": false },
+    { "id": "nerocreatures:rogue_android", "required": false },
+    { "id": "neroevents:scavenger", "required": false }
+  ]
+}

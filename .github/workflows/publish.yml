@@ -586,6 +586,8 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           github-tag: v${{ needs.detect.outputs.version }}
+          # The tag goes on the commit that was built, not on whatever main is by then.
+          github-commitish: ${{ github.sha }}
           name: NerolandCore ${{ needs.detect.outputs.version }}
           version: ${{ needs.detect.outputs.version }}
           version-type: ${{ needs.package_release.outputs.version_type }}

@@ -38,6 +38,7 @@ Built for **Minecraft 26.1.2 and 26.2** on **NeoForge, Forge, and Fabric**.
 - [HUD Notifications](HUD-Notifications.md) — the one stack where every Nero mod's on-screen notifications appear.
 - [Breathable Air](Breathable-Air.md) — how the Nero mods agree where you can breathe, and how colony oxygen keeps you alive (1.36.0).
 - [Radiation](Radiation.md) — how the Nero mods agree which places are radioactive (1.38.0).
+- [Freight](Freight.md) — how the Nero mods carry goods for each other (1.39.0).
 - [Holograms and Tethers](Holograms-and-Tethers.md) — the shared drawing and line rules behind hologram tables and tether lines (1.38.0).
 - [Configuration](Configuration.md) — the config file and reload command.
 - [Tags & Datapacks](Tags-and-Datapacks.md) — `c:`/`neroland:` tags and pack retuning.
