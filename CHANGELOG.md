@@ -8,6 +8,15 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.39.1] - 2026-12-27
+
+### Fixed
+
+- On Forge for Minecraft 1.21.8 and 1.21.10, newly generated chunks could fail to save when they held a block with stored
+  data (a chest, a vault, a spawner) and any mod adds Forge capabilities to such blocks. Forge asks the block for its
+  world while saving, and a block in a chunk that is still being generated has none yet. Core now leaves out those
+  capabilities for such a block, so the chunk is saved.
+
 ### Changed
 
 - For contributors: the Run, Debug and Server tasks in the workspace now build the Neroland mods they need before the game

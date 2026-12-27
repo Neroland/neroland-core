@@ -54,6 +54,7 @@ final class ForeignMixinFailure {
             "net.minecraft.server.level.ServerPlayerGameMode",
             "net.minecraft.util.datafix.DataFixTypes",
             "net.minecraft.world.entity.ai.attributes.DefaultAttributes",
+            "net.minecraft.world.level.block.entity.BlockEntity",
             "net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager",
             "net.minecraftforge.registries.ForgeRegistry");
 
