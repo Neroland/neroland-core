@@ -8,6 +8,22 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.38.2] - 2026-12-27
+
+### Fixed
+
+- Opening a world on a newer Minecraft version no longer damages what the Nero mods keep in it. Items inside a Nero
+  mod's block, backpack or other item, on a player and in a mod's saved data are now upgraded together with the world.
+  Before, a stack could shrink to a single item, lose its enchantments and name, or disappear, and a filled backpack
+  or crate item from before Minecraft 1.20.5 came out empty.
+- Opening a world from before Minecraft 26.1 on 26.1 or newer no longer resets what the Nero mods remember about it
+  (progression, balances, colonies, shared storage and so on). The saved data is moved to its new place, and erasing a
+  player's data also removes copies left at the old one.
+
+### Changed
+
+- Built against NeoForge 26.4.1.7-beta and version 0.6.3 of the Neroland build plugins.
+
 ## [1.38.1] - 2026-12-26
 
 ### Fixed

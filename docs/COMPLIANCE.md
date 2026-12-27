@@ -68,7 +68,8 @@ When a primary `.dat` cannot be read at all (truncated or corrupt), `SavedDataRe
 aside as `<file>.dat.corrupt` before vanilla reads it, so the store loads from the backup (or
 starts fresh) and the broken file does not trip recovery again on every load. Only one
 quarantined copy is kept per store. It can still hold player-keyed rows, so the same forced backup
-refresh (`SavedDataRecovery.backupNow`) also deletes it, and fails the erasure if it cannot.
+refresh (`SavedDataRecovery.backupNow`) also deletes it, and fails the erasure if it cannot. The same
+refresh deletes files that a world from before Minecraft 26.1 still has at their old place.
 
 ### Erasure reaches the disk before the request returns (1.18.0)
 

@@ -9,13 +9,13 @@ plugins {
     id("za.co.neroland.fabric")
 }
 
-// 1.20.x: run the two codec tests that cover the legacy network and trophy code paths (the full suite runs on
+// 1.20.x: run the tests that cover the legacy network, trophy and saved-data code paths (the full suite runs on
 // NeoForge only, and NeoForge has no 1.20/1.20.1 node).
 val mc = nerolandNode.mc
 if (mc == "1.20" || mc.startsWith("1.20.")) {
     sourceSets.test.get().java {
         srcDir("${rootProject.projectDir}/common/src/test/java")
-        include("**/LegacyNetworkCodecTest.java", "**/TrophyTriggerCodecTest.java")
+        include("**/LegacyNetworkCodecTest.java", "**/SavedDataUpgradeTest.java", "**/TrophyTriggerCodecTest.java")
     }
     dependencies {
         testImplementation(platform("org.junit:junit-bom:6.1.3"))

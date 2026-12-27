@@ -5,12 +5,13 @@ import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
-import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
@@ -26,10 +27,12 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtAccounter;
 //?}
 import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.datafix.DataFixers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -150,7 +153,11 @@ public final class SavedDataRecovery {
         }
         // First access in this storage: read the primary ourselves before vanilla does, so an
         // unreadable file is moved aside instead of being read (and logged as an error) by vanilla.
-        Preflight preflight = firstAccess(level, name) ? preflight(level, type, name) : null;
+        Preflight preflight = null;
+        if (firstAccess(level, name)) {
+            upgrade(level, type, name);
+            preflight = preflight(level, type, name);
+        }
         T instance;
         try {
             instance = SavedDataCompat.computeIfAbsent(level, type);
@@ -192,7 +199,7 @@ public final class SavedDataRecovery {
         if (level == null || type == null || instance == null || name == null || name.isBlank()) {
             throw new IllegalArgumentException("SavedData backup arguments must be present");
         }
-        discardQuarantine(level, type);
+        discardOldCopies(level, type, name);
         maybeBackup(level, type, instance, name, true, null);
     }
 
@@ -209,7 +216,7 @@ public final class SavedDataRecovery {
         if (level == null || type == null || instance == null || name == null || name.isBlank()) {
             throw new IllegalArgumentException("SavedData backup arguments must be present");
         }
-        discardQuarantine(level, type);
+        discardOldCopies(level, type, name);
         maybeBackup(level, type, instance, name, true, registries);
     }
 
@@ -220,6 +227,49 @@ public final class SavedDataRecovery {
         synchronized (VERIFIED) {
             return VERIFIED.computeIfAbsent(storage, ignored -> new HashSet<>()).add(name);
         }
+    }
+
+    /** Brings the store's files from an older Minecraft version to this one ({@link SavedDataUpgrade}). */
+    private static void upgrade(ServerLevel level, SavedDataType<?> type, String name) {
+        try {
+            Path backup = backupFile(level, name);
+            List<Path> oldPrimaries = new ArrayList<>();
+            List<Path> oldBackups = new ArrayList<>();
+            for (Path folder : oldDataFolders(level)) {
+                oldPrimaries.add(folder.resolve(oldFileName(type)));
+                oldBackups.add(folder.resolve(backup.getFileName()));
+            }
+            Path primary = primaryFile(level, SavedDataCompat.fileStem(type));
+            SavedDataUpgrade.prepare(DataFixers.getDataFixer(),
+                    primary != null ? primary : primaryCandidates(level, SavedDataCompat.fileStem(type))[0],
+                    oldPrimaries, backup, oldBackups, name);
+        } catch (Exception lookupFailure) {
+            NerolandCoreCommon.LOGGER.debug("[Neroland Core] Could not look for older saved data '{}'", name,
+                    lookupFailure);
+        }
+    }
+
+    /** The store's file name before Minecraft 26.1. */
+    private static String oldFileName(SavedDataType<?> type) {
+        return SavedDataCompat.fileStem(type).replace('/', '_') + ".dat";
+    }
+
+    /**
+     * Where a store of this dimension may lie after a Minecraft upgrade: the folder in use now, and the ones used
+     * before 26.1 (the world folder itself, {@code DIM-1} and {@code DIM1} for the three vanilla dimensions).
+     */
+    private static List<Path> oldDataFolders(ServerLevel level) {
+        Path worldRoot = level.getServer().getWorldPath(LevelResource.ROOT);
+        List<Path> folders = new ArrayList<>();
+        folders.add(DimensionType.getStorageFolder(level.dimension(), worldRoot).resolve("data"));
+        if (level.dimension() == Level.OVERWORLD) {
+            folders.add(worldRoot.resolve("data"));
+        } else if (level.dimension() == Level.NETHER) {
+            folders.add(worldRoot.resolve("DIM-1").resolve("data"));
+        } else if (level.dimension() == Level.END) {
+            folders.add(worldRoot.resolve("DIM1").resolve("data"));
+        }
+        return folders;
     }
 
     /**
@@ -295,18 +345,32 @@ public final class SavedDataRecovery {
     }
 
     /**
-     * Deletes this store's quarantined {@code .corrupt} copy, if any. Called from {@link #backupNow}
-     * (the erasure hook): the copy may still hold the erased player's rows.
+     * Deletes this store's quarantined {@code .corrupt} copy, if any, and files an older Minecraft version left
+     * behind. Called from {@link #backupNow} (the erasure hook): the copies may still hold the erased player's rows.
      *
-     * @throws IllegalStateException if a quarantined copy exists but could not be deleted
+     * @throws IllegalStateException if such a copy exists but could not be deleted
      */
-    private static void discardQuarantine(ServerLevel level, SavedDataType<?> type) {
+    private static void discardOldCopies(ServerLevel level, SavedDataType<?> type, String name) {
         try {
             for (Path candidate : primaryCandidates(level, SavedDataCompat.fileStem(type))) {
                 Files.deleteIfExists(quarantineFile(candidate));
             }
+            // A world upgraded to 26.1 or newer before Core moved the old files still has them, unread: they may
+            // hold the erased player's rows too.
+            Path primary = primaryFile(level, SavedDataCompat.fileStem(type));
+            Path backup = backupFile(level, name);
+            for (Path folder : oldDataFolders(level)) {
+                Path oldPrimary = folder.resolve(oldFileName(type));
+                if (primary != null && !oldPrimary.equals(primary)) {
+                    Files.deleteIfExists(oldPrimary);
+                }
+                Path oldBackup = folder.resolve(backup.getFileName());
+                if (!oldBackup.equals(backup)) {
+                    Files.deleteIfExists(oldBackup);
+                }
+            }
         } catch (Exception deleteFailure) {
-            throw new IllegalStateException("Could not delete a quarantined saved-data copy", deleteFailure);
+            throw new IllegalStateException("Could not delete an old saved-data copy", deleteFailure);
         }
     }
 
@@ -381,7 +445,7 @@ public final class SavedDataRecovery {
      * Reads a saved-data file the way vanilla's storage does: gzip-compressed NBT, or plain NBT when the
      * file does not start with the gzip magic (vanilla accepts both, so a plain file is not corrupt).
      */
-    private static CompoundTag readTag(Path file) throws IOException {
+    static CompoundTag readTag(Path file) throws IOException {
         if (!isGzip(file)) {
             try (DataInputStream in = new DataInputStream(new BufferedInputStream(Files.newInputStream(file)))) {
                 return NbtIo.read(in);
@@ -494,7 +558,7 @@ public final class SavedDataRecovery {
         state.lastAttemptMs = now;
         try {
             Path file = backupFile(level, name);
-            CompoundTag tag = new CompoundTag();
+            CompoundTag tag = NbtUtils.addCurrentDataVersion(new CompoundTag());
             tag.put("data", SavedDataCompat.codec(type, level).encodeStart(ops(level, registries), instance)
                     .result().orElseThrow(() -> new IllegalStateException("Saved data backup could not be encoded")));
             int hash = tag.hashCode();
@@ -502,15 +566,7 @@ public final class SavedDataRecovery {
                 return; // unchanged since the last written backup, and that backup is still there
             }
             Files.createDirectories(file.getParent());
-            Path tmp = file.resolveSibling(file.getFileName() + ".tmp");
-            try (var output = Files.newOutputStream(tmp)) {
-                NbtIo.writeCompressed(tag, output);
-            }
-            try {
-                Files.move(tmp, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
-            } catch (AtomicMoveNotSupportedException unsupported) {
-                Files.move(tmp, file, StandardCopyOption.REPLACE_EXISTING);
-            }
+            SavedDataUpgrade.write(tag, file);
             state.lastWrittenHash = hash;
             state.written = true;
         } catch (Exception backupFailure) {
