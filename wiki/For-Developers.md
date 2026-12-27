@@ -37,6 +37,8 @@ Every system is reached through a small facade; per-loader wiring is Core's job.
 | Draw a hologram | `QuadMesh` + `HologramCache` + `HologramRenderer` | [Holograms and Tethers](Holograms-and-Tethers.md) | [USING-CORE](../USING-CORE.md#holograms-and-tethers) |
 | Tie something to a line | `TetherRules` + `TetherRenderer` | [Holograms and Tethers](Holograms-and-Tethers.md) | [USING-CORE](../USING-CORE.md#holograms-and-tethers) |
 | Ask or say how radioactive a place is | `Radiation.levelAt(level, pos)` / `Radiation.register(provider)` | [Radiation](Radiation.md) | [USING-CORE](../USING-CORE.md#radiation) |
+| Send goods, or carry them for others | `Freight.quotes` / `Freight.ship`, or `Freight.register(provider)` | [Freight](Freight.md) | [USING-CORE](../USING-CORE.md#freight) |
+| Ask whether a mob raids bases | `EntityTags.RAIDERS` (`neroland:raiders`) | [Tags & Datapacks](Tags-and-Datapacks.md) | [TAGS-AND-DATAPACKS](../docs/TAGS-AND-DATAPACKS.md) |
 | Ask "is this place off-Earth?" | `SpaceTags.isSpace(level)` / `SpaceTags.biomeIn(...)` | [Space Tags & Entity Registration](Space-Tags-and-Entities.md) | [SPACE-TAGS-AND-ENTITIES](../docs/SPACE-TAGS-AND-ENTITIES.md) |
 | Register mob attributes / spawn placement | `EntityRegistrationSupport.get(modId)` | [Space Tags & Entity Registration](Space-Tags-and-Entities.md) | [SPACE-TAGS-AND-ENTITIES](../docs/SPACE-TAGS-AND-ENTITIES.md) |
 | Put your things on a map | `MapLayerRegistry.register(provider)` + `MapLayerConformance` in tests | [Map Layers](Map-Layers.md) | [USING-CORE](../USING-CORE.md#map-layers) |
