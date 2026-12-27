@@ -14,6 +14,8 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
  * <ul>
  *   <li>MinecraftForge: {@code forge.ForgeRegistryLegacyAliasMixin}, which keeps a saved Forge registry alias for
  *       a moved id ({@link LegacyIds}) from hiding the old id while its home mod still registers it.</li>
+ *   <li>MinecraftForge for 1.21.6 to 1.21.10: {@code forge.BlockEntityCapsSaveMixin}, which lets a chunk that is still
+ *       being generated save a block entity that has capabilities.</li>
  * </ul>
  *
  * <p>The loader is recognised by a resource lookup, so no loader class is loaded early.
@@ -46,7 +48,11 @@ public final class CoreMixinPlugin implements IMixinConfigPlugin {
     public List<String> getMixins() {
         ClassLoader loader = CoreMixinPlugin.class.getClassLoader();
         if (loader != null && loader.getResource(FORGE_REGISTRY) != null) {
+            //? if >=1.21.6 && <1.21.11 {
+            /*return List.of("forge.ForgeRegistryLegacyAliasMixin", "forge.BlockEntityCapsSaveMixin");
+            *///?} else {
             return List.of("forge.ForgeRegistryLegacyAliasMixin");
+            //?}
         }
         return null;
     }
