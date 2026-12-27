@@ -104,6 +104,10 @@ major:
   `LinkEvent`, `LinkEventBus`, `LinkAlert` (+ `LinkAlert.Severity`). `LinkAlerts` (the `SavedData`
   store) is `@ApiStatus.Internal` — reach it only through `LinkAlerts.get(server)`.
 
+- **Freight** (`za.co.neroland.nerolandcore.freight`, added in 1.39.0) — `Freight`, `FreightProvider`, `FreightPlace`,
+  `FreightQuote`, `FreightTicket`, `FreightState`, `FreightStatus`, `FreightHold` (+ `Shipment`) and
+  `FreightConformance` (+ `Carrier`). The saved forms of `FreightTicket` and `FreightHold` stay readable.
+- **Entity tags** (added in 1.39.0) — `entity.EntityTags.RAIDERS`, the entity type tag `neroland:raiders`.
 - **Map layer API** (`za.co.neroland.nerolandcore.map`, added in 1.19.0) — `MapLayerProvider`,
   `MapLayerRegistry`, `MapLayerInfo`, `MapScope`, `MapMarker` (+ `Builder`), `MapArea` (`Rect`, `Circle`,
   `Chunks`, `Polygon`), `MapAreaStyle`, `MapLabel`, `MapBounds`, `MapViewer`, `MapLayerSink`

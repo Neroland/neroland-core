@@ -35,6 +35,12 @@ tag `neroland:materials/<material>` means "everything that is this material, in
 any form." Use it for ecosystem-internal "is this one of our materials?"
 checks.
 
+### `neroland:raiders` — who attacks your base
+
+Since `1.39.0` this entity type tag lists the mobs that raid bases: Minecraft's raiders and vexes, the pirates and rogue
+machines of NeroCreatures and the Scavengers of NeroEvents. Defences in other Nero mods read it, so a datapack can add
+or remove attackers for all of them at once.
+
 ### Rule of thumb
 
 - recipe ingredients and external interop -> `c:`

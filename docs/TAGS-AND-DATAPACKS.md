@@ -94,6 +94,13 @@ our materials?" checks inside the ecosystem → `neroland:`.
 Since 1.25.0 the Nero ores are Core blocks (`c:ores/*`, `c:raw_materials/*`; see the wiki's *Ores* page), but Core
 generates none of them: the home mod does. Volatile Ice (1.38.0) is one of them.
 
+## Entity type tags
+
+`neroland:raiders` (1.39.0, `entity.EntityTags.RAIDERS`) lists the mobs that come to attack a base:
+`#minecraft:raiders`, the vex, NeroCreatures' Space Pirate, Rogue Drone and Rogue Android, and NeroEvents' Scavenger. The
+entries of other mods are optional. Add your own raiders in
+`data/neroland/tags/entity_type/raiders.json` with `"replace": false`. Wild fauna does not belong in it.
+
 ## Datapack hooks — retuning without code
 
 Everything below is plain data in `common/src/main/resources` and is fully

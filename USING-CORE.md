@@ -120,6 +120,7 @@ floor loads happily against a Core that is too old and then fails at runtime):
 | Upgrade slot hints (`upgrade.HintedSlot`, `upgrade.UpgradeHints`, `client.UpgradeSlotTooltip`) | `1.35.0` |
 | Breathable air (`oxygen.BreathableAir`), `gas.NeroGases.OXYGEN`, renamed legacy ids | `1.36.0` |
 | Ferronickel, Iridium, Volatile Ice, Field Repair Kit (`repair.FieldRepairable`), tethers (`tether.TetherRules`), holograms (`client.mesh`, `client.hologram`), `radiation.Radiation` | `1.38.0` |
+| Freight (`za.co.neroland.nerolandcore.freight`), entity type tag `neroland:raiders` (`entity.EntityTags`) | `1.39.0` |
 
 ## Map layers
 
@@ -492,6 +493,43 @@ Since **1.38.0** `radiation.Radiation` is the shared answer to "how radioactive 
 - Any other mod calls `Radiation.levelAt(level, pos)` or `Radiation.harmful(level, pos)`.
 
 Core deals no damage and stores nothing.
+
+## Freight
+
+Since **1.39.0** `freight.Freight` answers "can anything carry goods from here to there?", so that a sender needs no
+code for trains, rockets or ships.
+
+**To send goods:**
+
+```java
+FreightPlace from = new FreightPlace(level.dimension(), centre, claimRadius);   // ground you have authority over
+for (FreightQuote quote : Freight.quotes(server, from, to)) {                   // best first
+    List<ItemStack> goods = ...;                                                // whole stacks, at most quote.maxStacks()
+    Optional<FreightTicket> ticket = Freight.ship(server, quote.provider(), from, to, goods);
+    if (ticket.isPresent()) {
+        // The goods are the provider's now: drop your own copy and save the ticket (FreightTicket.CODEC).
+        break;
+    }
+}
+```
+
+Later, `Freight.status(server, ticket)` says where the goods are: `WAITING`, `MOVING`, `ARRIVED`, `RETURNED` or
+`UNKNOWN`. When `state().collectable()` is true, `Freight.collect(server, ticket)` hands them out once. At `ARRIVED` they
+are at the destination, at `RETURNED` back at the origin. `Freight.recall` calls back a shipment that still waits. Keep a
+ticket that answers `UNKNOWN`: its provider's mod may be missing for the moment.
+
+**To carry goods**, register a `FreightProvider` at init:
+
+- `quote` finds your own station, pad or berth inside both places and answers empty when either end has none. Do not load a
+  chunk: keep a saved record of your stations. Use only equipment that its owner lets anyone use, or that has no owner.
+- A run without a timetable, such as a ship with a captain, quotes `FreightQuote.NEXT_CARRIER`.
+- `accept` takes all of the goods or none. Hold them in your own `SavedData` until `collect`; a `FreightHold` in it does
+  the bookkeeping: `accept`, `depart`, `delay`, `arrive` or `tick`, `turnBack`, `recall`, `collect`. Give it
+  `onChange(this::setDirty)` after creating or loading it.
+- A run that can't be finished ends in `RETURNED`. Never drop or delete goods, and never store a player for a shipment.
+- Run `FreightConformance` in a test.
+
+All of it runs on the server thread. Times are the overworld's game time. Core moves and stores nothing.
 
 ## Demo worlds
 

@@ -8,6 +8,18 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.39.0] - 2026-12-27
+
+### Added
+
+- For mod developers, all additive: `freight.Freight`, a shared way to ask whether trains, rockets or ships can carry
+  goods from one place to another, and to send them. A mod with a way of moving goods registers a `FreightProvider`;
+  `FreightHold` keeps the goods it has in its care and `FreightConformance` checks it. Goods exist once, and a run that
+  can't be finished returns them. Core moves and stores nothing.
+- The entity type tag `neroland:raiders` (`entity.EntityTags.RAIDERS`): mobs that come to attack a base. It holds
+  Minecraft's raiders and vexes, NeroCreatures' Space Pirates, Rogue Drones and Rogue Androids, and NeroEvents'
+  Scavengers.
+
 ## [1.38.2] - 2026-12-27
 
 ### Fixed
