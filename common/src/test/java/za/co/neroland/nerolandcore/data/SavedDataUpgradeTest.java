@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
+import java.lang.reflect.Constructor;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -32,8 +33,35 @@ class SavedDataUpgradeTest {
     private Path world;
 
     @BeforeAll
-    static void detectVersion() {
-        SharedConstants.tryDetectVersion();
+    static void detectVersion() throws Exception {
+        try (AutoCloseable loader = neoForgeLoader()) {
+            SharedConstants.tryDetectVersion();
+        }
+    }
+
+    /**
+     * NeoForge for Minecraft 1.21.10 to 26.3 asks its running loader whether this is a development build while
+     * {@code SharedConstants} loads, and a plain unit test has no loader. This gives it an empty one for that moment.
+     */
+    private static AutoCloseable neoForgeLoader() throws ReflectiveOperationException {
+        Class<?> loader;
+        try {
+            loader = Class.forName("net.neoforged.fml.loading.FMLLoader");
+        } catch (ClassNotFoundException e) {
+            return () -> { };
+        }
+        if (!AutoCloseable.class.isAssignableFrom(loader)) {
+            return () -> { };
+        }
+        for (Constructor<?> constructor : loader.getDeclaredConstructors()) {
+            if (constructor.getParameterCount() == 5) {
+                constructor.setAccessible(true);
+                Object client = constructor.getParameterTypes()[2].getEnumConstants()[0];
+                return (AutoCloseable) constructor.newInstance(
+                        SavedDataUpgradeTest.class.getClassLoader(), new String[0], client, false, Path.of("."));
+            }
+        }
+        return () -> { };
     }
 
     @Test
