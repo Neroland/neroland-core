@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeFalse;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -31,9 +32,18 @@ class SavedDataUpgradeTest {
     @TempDir
     private Path world;
 
+    /**
+     * NeoForge for Minecraft 1.21.10 to 26.3 patches {@link SharedConstants} to ask the running mod loader whether it is
+     * in development, so the class cannot be initialised in a plain JVM there. The other lines run these tests.
+     */
     @BeforeAll
     static void detectVersion() {
-        SharedConstants.tryDetectVersion();
+        try {
+            SharedConstants.tryDetectVersion();
+        } catch (ExceptionInInitializerError e) {
+            assumeFalse(e.getCause() instanceof IllegalStateException, "no mod loader is running");
+            throw e;
+        }
     }
 
     @Test
