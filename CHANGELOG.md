@@ -13,8 +13,12 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 ### Changed
 
 - Block textures have new, slightly brighter shading. Every block keeps its own colours.
-- Ores, Volatile Ice, Plasma Glass and the Block of Void Crystal look exactly as before.
-- For contributors: block textures are finished by `tools/neroland_style.py` (`--check` finds an unfinished one).
+- Ores now sit in the stone around them. Each ore keeps its own crystals and colours, but the rock behind them is the rock
+  it is found in: Minecraft's own stone or deepslate (from your resource pack, if you use one), or the stone of its
+  planet. Ilmenite is redrawn as chunky slate plates, so you can spot it on the Moon.
+- Volatile Ice, Embedded Meteor Ore, Plasma Glass and the Block of Void Crystal look exactly as before.
+- For contributors: block textures are finished by `tools/neroland_style.py` (`--check` finds an unfinished one). Ores are put
+  together by `tools/gen_textures.py` from the minerals and planet stones in `tools/ore_art/`.
 
 ## [1.39.2] - 2026-12-28
 

@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
-"""Paints the asteroid-belt textures and the Field Repair Kit model.
+"""Paints the ore blocks, the asteroid-belt textures and the Field Repair Kit model.
 
-This script owns ONLY the files listed in ``outputs()`` below: the ferronickel
-and iridium ores, storage blocks and item forms, Volatile Ice (animated) with
-its shard, and the Field Repair Kit texture sheet and element model. It never
-reads, lists or rewrites any other texture, so art made elsewhere is safe.
+This script owns ONLY the files listed in ``outputs()`` below: every ore block
+but the Embedded Meteor Ore (texture and block model), the ferronickel and
+iridium storage blocks and item forms, Volatile Ice (animated) with its shard,
+and the Field Repair Kit texture sheet and element model. It never lists or
+rewrites any other texture, so art made elsewhere is safe.
 
-Everything is drawn from explicit pixel maps (rows of palette letters), so the
-output is the same on every run.
+Everything is drawn from explicit pixel maps (rows of palette letters) and from
+the small input pictures in ``tools/ore_art``, so the output is the same on
+every run. See "Ores" below for how an ore is put together.
 
 Usage (from the repository root, needs Pillow)::
 
     python3 tools/gen_textures.py            # write the files
     python3 tools/gen_textures.py --check    # exit 1 if a file is missing or differs
+    python3 tools/gen_textures.py --sync-hosts ../nerospace    # copy the other worlds' stones first
 
 ``--check`` compares decoded pixels for the PNGs and parsed JSON for the model
 and the animation file, so a re-encoded but identical image still passes.
@@ -36,6 +39,10 @@ ASSETS = ROOT / "common" / "src" / "main" / "resources" / "assets" / "nerolandco
 BLOCK = ASSETS / "textures" / "block"
 ITEM = ASSETS / "textures" / "item"
 MODEL = ASSETS / "models" / "item"
+BLOCK_MODEL = ASSETS / "models" / "block"
+ORE_MODEL_1_21_11 = (ROOT / "common" / "src" / "main" / "resources-1.21.11" / "assets" / "nerolandcore" / "models" / "block"
+                     / "ore_in_stone.json")
+ORE_ART = ROOT / "tools" / "ore_art"
 
 
 def rgb(code: str) -> tuple[int, int, int, int]:
@@ -59,6 +66,9 @@ FERRO_BLOCK = dict(FERRO, m="bcb4a2", n="958d7f")
 # Iridium: cold white. t/u/v = the thin iridescent edge (teal, blue, violet).
 IRID = {"1": "ffffff", "2": "e3ebf5", "3": "b5c2d6", "4": "7d8ba8", "5": "4b5777", "O": "242a42",
         "t": "45e0cc", "u": "58a4f6", "v": "a472f2"}
+
+# Ilmenite: dark slate metal. 1 = cleavage edge, 5 = deep shade.
+ILMEN = {"1": "c9c9c2", "2": "9a9a94", "3": "6e6e7c", "4": "4d4d58", "5": "2f2f36"}
 
 # Volatile ice: pale mint ice, dark cracks, light from inside them.
 ICE = {"P": "e6fff5", "Q": "b6f3e3", "R": "84dccd", "S": "54b3ab", "T": "58767e", "k": "113540",
@@ -131,49 +141,49 @@ def rock() -> Image.Image:
     return paint(ROCK_ROWS, palette(ROCK))
 
 
-def ferronickel_ore() -> Image.Image:
-    pal = palette(ROCK, FERRO)
-    image = rock()
+def ferronickel_mineral() -> Image.Image:
+    pal = palette(FERRO)
+    image = Image.new("RGBA", (16, 16), CLEAR)
     # Angular slabs; the 2/4 diagonals are the etched crossing bands.
     stamp(image, 1, 1, [
         "...1111111",
         "..12422435",
-        ".14224235a",
-        "12242245a.",
-        "5555555a..",
+        ".14224235.",
+        "12242245..",
+        "5555555...",
     ], pal)
     stamp(image, 10, 7, [
         ".111.",
         "1245.",
-        "1425a",
-        "1245a",
-        "1425a",
-        "1245a",
-        "555a.",
+        "1425.",
+        "1245.",
+        "1425.",
+        "1245.",
+        "555..",
     ], pal)
     stamp(image, 2, 9, [
         ".11111",
         "124245",
-        "14245a",
-        "5555a.",
+        "14245.",
+        "5555..",
     ], pal)
     stamp(image, 13, 2, ["12", "45"], pal)
     return image
 
 
-def iridium_ore() -> Image.Image:
-    pal = palette(ROCK, IRID)
-    image = rock()
+def iridium_mineral() -> Image.Image:
+    pal = palette(IRID)
+    image = Image.new("RGBA", (16, 16), CLEAR)
     crystal = [
         ".11.",
         "t123",
         "t234",
-        ".uva",
+        ".uv.",
     ]
     bead = [
         ".1.",
         "t13",
-        ".va",
+        ".v.",
     ]
     stamp(image, 2, 1, crystal, pal)
     stamp(image, 9, 9, crystal, pal)
@@ -184,6 +194,162 @@ def iridium_ore() -> Image.Image:
     stamp(image, 13, 6, ["1", "v"], pal)
     stamp(image, 13, 13, ["1", "u"], pal)
     return image
+
+
+def ilmenite_mineral() -> Image.Image:
+    """Slate-grey metal plates, each with a bright cleavage edge."""
+    pal = palette(ILMEN)
+    image = Image.new("RGBA", (16, 16), CLEAR)
+    stamp(image, 1, 2, [
+        "..1111.",
+        ".123334",
+        "1233345",
+        "233345.",
+        "55555..",
+    ], pal)
+    stamp(image, 10, 6, [
+        ".111.",
+        "12334",
+        "23345",
+        "2345.",
+        "555..",
+    ], pal)
+    stamp(image, 3, 10, [
+        "..111..",
+        ".123341",
+        "1233345",
+        ".55555.",
+    ], pal)
+    stamp(image, 11, 1, ["11.", "234", ".55"], pal)
+    stamp(image, 12, 13, ["111", "235"], pal)
+    return image
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# Ores
+# --------------------------------------------------------------------------------------------------------------------
+#
+# An ore is its mineral, always the same pixels, set into the stone it is found in, with a dark edge of one pixel.
+#
+# * Ores of vanilla stone (``STONE_ORES``): the texture holds the mineral and its edge only, the rest is clear. The block
+#   model draws the game's own stone by id and lays the texture over it, so the stone always matches its surroundings,
+#   with a resource pack too. NEVER bake a vanilla texture into one of these files.
+# * Ores of other worlds (``WORLD_ORES``): the stone is Neroland art from Nerospace, copied to ``tools/ore_art/host`` and
+#   baked in, because Core has to work without Nerospace. ``--sync-hosts <nerospace checkout>`` copies it again.
+#
+# The minerals are pictures in ``tools/ore_art/mineral``, or drawn above.
+
+STONE_ORES = {
+    "nerosium": "stone", "deepslate_nerosium": "deepslate", "nerosteel": "stone", "xertz_quartz": "stone",
+    "cindrite": "stone", "glacite": "stone", "amber_sap": "stone",
+}
+WORLD_ORES = {
+    "hematite": "red_regolith", "ilmenite": "lunar_basalt", "cheese": "regolith",
+    "ferronickel": "asteroid_rock", "iridium": "asteroid_rock", "cinnabar": "scorched_basalt",
+    "europium": "vent_basalt", "vent_sulfide": "vent_basalt", "brine_salt": "shell_ice",
+    "callistite": "callisto_ice", "ganymedite": "ganymede_ice", "jovium": "metallic_hydrogen",
+    "cronium": "saturn_ice", "caelite": "uranus_ice", "abyssite": "neptune_ice", "charonite": "nitrogen_ice",
+    "clathrate": "titan_ice", "voidglass": "nyx_stone", "tesserite": "venus_basalt",
+}
+DRAWN_MINERALS = {"ferronickel": ferronickel_mineral, "iridium": iridium_mineral, "ilmenite": ilmenite_mineral}
+
+# The edge on vanilla stone, where nothing may be mixed with the stone below: (shadow side, light side), opaque.
+STONE_EDGE = {"stone": (rgb("555558"), rgb("68686b")), "deepslate": (rgb("2a2a2e"), rgb("3c3c40"))}
+# The edge on baked stone: how much of the stone's light is left, in percent, on the shadow side and the light side.
+WORLD_EDGE = (58, 80)
+# Softer on bright stone; stronger where the mineral's colours are close to the stone's.
+WORLD_EDGES = {"caelite": (72, 90), "charonite": (74, 92), "brine_salt": (72, 88), "cronium": (56, 78),
+               "callistite": (38, 66), "ganymedite": (48, 74), "voidglass": (45, 75)}
+
+
+def mineral(ore: str) -> Image.Image:
+    if ore in DRAWN_MINERALS:
+        return DRAWN_MINERALS[ore]()
+    with Image.open(ORE_ART / "mineral" / f"{ore}.png") as image:
+        return image.convert("RGBA")
+
+
+def edge(art: Image.Image, x: int, y: int) -> int | None:
+    """0 = just below or right of the mineral (in its shadow), 1 = another direct neighbour, None = neither."""
+    top = y - y % 16
+
+    def at(dx: int, dy: int) -> bool:
+        return art.getpixel(((x + dx) % 16, top + (y + dy) % 16))[3] > 0
+
+    if at(0, 0):
+        return None
+    if at(0, -1) or at(-1, 0):
+        return 0
+    return 1 if at(0, 1) or at(1, 0) else None
+
+
+def stone_ore(ore: str) -> Image.Image:
+    image = mineral(ore)
+    art = image.copy()
+    for y in range(image.height):
+        for x in range(16):
+            side = edge(art, x, y)
+            if side is not None:
+                image.putpixel((x, y), STONE_EDGE[STONE_ORES[ore]][side])
+    return image
+
+
+def world_ore(ore: str) -> Image.Image:
+    with Image.open(ORE_ART / "host" / f"{WORLD_ORES[ore]}.png") as host:
+        image = host.convert("RGBA")
+    art = mineral(ore)
+    light = WORLD_EDGES.get(ore, WORLD_EDGE)
+    for y in range(16):
+        for x in range(16):
+            side = edge(art, x, y)
+            if side is not None:
+                r, g, b, a = image.getpixel((x, y))
+                image.putpixel((x, y), tuple(c * light[side] // 100 for c in (r, g, b)) + (a,))
+    image.alpha_composite(art)
+    return image
+
+
+def ore_overlay_model(layer: str) -> dict:
+    """A full block drawn twice in the same place: the stone, then the ore's texture over it."""
+    def cube(texture: str) -> dict:
+        return {"from": [0, 0, 0], "to": [16, 16, 16], "faces": {
+            side: {"uv": [0, 0, 16, 16], "texture": texture, "cullface": side}
+            for side in ("down", "up", "north", "south", "west", "east")}}
+    return {
+        "parent": "minecraft:block/block",
+        "render_type": layer,
+        "textures": {"particle": "#stone"},
+        "elements": [cube("#stone"), cube("#ore")],
+    }
+
+
+def ore_outputs() -> dict[Path, object]:
+    # Forge and NeoForge read the layer from the model. The mipped one keeps the stone calm in the distance; 1.21.11
+    # merged it into the plain one. (Fabric sets it in its client entry point, and from 26.1 the sprites decide.)
+    files: dict[Path, object] = {
+        BLOCK_MODEL / "ore_in_stone.json": ore_overlay_model("minecraft:cutout_mipped"),
+        ORE_MODEL_1_21_11: ore_overlay_model("minecraft:cutout"),
+    }
+    for ore, stone in STONE_ORES.items():
+        files[BLOCK / f"{ore}_ore.png"] = stone_ore(ore)
+        files[BLOCK_MODEL / f"{ore}_ore.json"] = {
+            "parent": "nerolandcore:block/ore_in_stone",
+            "textures": {"stone": f"minecraft:block/{stone}", "ore": f"nerolandcore:block/{ore}_ore"},
+        }
+    for ore in WORLD_ORES:
+        files[BLOCK / f"{ore}_ore.png"] = world_ore(ore)
+        files[BLOCK_MODEL / f"{ore}_ore.json"] = {
+            "parent": "minecraft:block/cube_all", "textures": {"all": f"nerolandcore:block/{ore}_ore"}}
+    return files
+
+
+def sync_hosts(nerospace: Path) -> int:
+    """Copies the stones of the other worlds from a Nerospace checkout."""
+    source = nerospace / "common" / "src" / "main" / "resources" / "assets" / "nerospace" / "textures" / "block"
+    for stone in sorted(set(WORLD_ORES.values())):
+        with Image.open(source / f"{stone}.png") as image:
+            image.convert("RGBA").save(ORE_ART / "host" / f"{stone}.png", format="PNG", optimize=True)
+    return 0
 
 
 def ferronickel_block() -> Image.Image:
@@ -780,8 +946,7 @@ def hologram_scanlines() -> Image.Image:
 def outputs() -> dict[Path, object]:
     """Every file this script owns, mapped to its content (an image or a JSON value)."""
     return {
-        BLOCK / "ferronickel_ore.png": ferronickel_ore(),
-        BLOCK / "iridium_ore.png": iridium_ore(),
+        **ore_outputs(),
         BLOCK / "ferronickel_block.png": ferronickel_block(),
         BLOCK / "iridium_block.png": iridium_block(),
         BLOCK / "volatile_ice.png": volatile_ice(),
@@ -827,6 +992,8 @@ def matches(path: Path, content: object) -> bool:
 
 
 def main(argv: list[str]) -> int:
+    if "--sync-hosts" in argv:
+        sync_hosts(Path(argv[argv.index("--sync-hosts") + 1]))
     check = "--check" in argv
     stale = []
     for path, content in outputs().items():

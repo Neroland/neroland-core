@@ -41,6 +41,13 @@ Also moved: the **Block of Raw Nerosium** (with its two compaction recipes) and 
 
 Volatile Ice is a block of frozen gases with a faint glow.
 
+## How the ores look
+
+Since 1.40.0 each ore sits in the stone it is found in. The Overworld-style ores (Nerosium, Deepslate Nerosium, Nerosteel,
+Xertz Quartz, Cindrite, Glacite and Amber Sap) are drawn as crystals on top of Minecraft's own stone or deepslate, so they
+follow your resource pack. The ores of a single world show that world's stone. An ore that turns up in more than one kind
+of stone always shows the same one.
+
 Every ore needs a pickaxe; the tool tier and the `c:ores/*`, `c:raw_materials/*`, `c:gems/*` and
 `c:dusts/*` tags are the same as before. Smelting and processing recipes stay in the mods that own
 the machines and ingots. Ferronickel and Iridium are the exception: their ingots are Core's, so Core ships their
