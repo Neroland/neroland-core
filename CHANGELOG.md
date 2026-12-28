@@ -8,6 +8,14 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.40.0] - 2026-12-28
+
+### Changed
+
+- Block textures have new, slightly brighter shading. Every block keeps its own colours.
+- Ores, Volatile Ice, Plasma Glass and the Block of Void Crystal look exactly as before.
+- For contributors: block textures are finished by `tools/neroland_style.py` (`--check` finds an unfinished one).
+
 ## [1.39.2] - 2026-12-28
 
 ### Fixed

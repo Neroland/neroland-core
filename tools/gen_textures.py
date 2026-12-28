@@ -16,6 +16,9 @@ Usage (from the repository root, needs Pillow)::
 
 ``--check`` compares decoded pixels for the PNGs and parsed JSON for the model
 and the animation file, so a re-encoded but identical image still passes.
+
+Block textures are written through ``neroland_style.save_block``, the shared
+finishing step, and compared in their finished form.
 """
 
 from __future__ import annotations
@@ -25,6 +28,8 @@ import sys
 from pathlib import Path
 
 from PIL import Image
+
+from neroland_style import finish, is_finished, save_block
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "common" / "src" / "main" / "resources" / "assets" / "nerolandcore"
@@ -809,6 +814,10 @@ def matches(path: Path, content: object) -> bool:
         return False
     if isinstance(content, Image.Image):
         with Image.open(path) as found:
+            if path.parent == BLOCK:
+                if not is_finished(found):
+                    return False
+                content = finish(content, path.stem, ASSETS.name)
             found = found.convert("RGBA")
             return found.size == content.size and found.tobytes() == content.tobytes()
     try:
@@ -826,7 +835,9 @@ def main(argv: list[str]) -> int:
         stale.append(path.relative_to(ROOT).as_posix())
         if not check:
             path.parent.mkdir(parents=True, exist_ok=True)
-            if isinstance(content, Image.Image):
+            if isinstance(content, Image.Image) and path.parent == BLOCK:
+                save_block(content, str(path))
+            elif isinstance(content, Image.Image):
                 content.save(path, format="PNG", optimize=True)
             else:
                 path.write_text(json_text(content), encoding="utf-8", newline="\n")
