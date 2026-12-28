@@ -8,6 +8,18 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.39.2] - 2026-12-28
+
+### Fixed
+
+- On Forge, joining a server that does not have one of the Nero mods you have installed no longer crashes the game with
+  "Registry Object not present". Forge takes the content of such a mod away while you are connected, and a mod that
+  looked for its own item in your hand (NeroCreatures and its Field Scanner, for one) failed on it.
+
+### Changed
+
+- Updated NeoForge for 1.21.1 to 21.1.269, and NeoForm for 26.1.2 and 26.3.
+
 ## [1.39.1] - 2026-12-27
 
 ### Fixed

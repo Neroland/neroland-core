@@ -25,6 +25,9 @@ Update Neroland Core to **1.17.1** or newer for your Minecraft version and loade
 a race during parallel mod loading that could leave Core's items unregistered and crash when the
 Neroland creative tab builds its contents. The same registration fix also applies to NeoForge.
 
+If the crash comes when you **join a server** that does not have all of your Nero mods, update Neroland Core to
+**1.39.2** or newer. You can then play there; the content of the mods the server lacks is simply not there.
+
 ## What materials does Core add?
 
 Nero Alloy, Starsteel, Ferronickel, Iridium, Void Crystal, and Plasma Glass, plus their forms (ingots, nuggets, dusts,
