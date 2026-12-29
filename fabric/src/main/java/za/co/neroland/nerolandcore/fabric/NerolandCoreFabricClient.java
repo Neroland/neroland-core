@@ -71,29 +71,27 @@ public final class NerolandCoreFabricClient implements ClientModInitializer {
                         net.fabricmc.fabric.api.client.screen.v1.Screens.getWidgets(screen)::add));
         //?}
     }
-    //? if >=26.1 {
+    // From 26.1 the chunk layer follows the sprites' transparency by itself: no layer to set, so no method here.
+    //? if <1.21.6 {
 
-    // From 26.1 the chunk layer follows the sprites' transparency by itself: no layer to set.
-    //?} else if >=1.21.11 {
-
-    /*// A single cutout layer, which keeps the stone calm in the distance like the stone around it.
+    /*// The mipped layer keeps the stone calm in the distance like the stone around it.
     private static void cutout(net.minecraft.world.level.block.Block block) {
-        net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap.putBlock(block,
-                net.minecraft.client.renderer.chunk.ChunkSectionLayer.CUTOUT);
+        net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap.INSTANCE.putBlock(block,
+                net.minecraft.client.renderer.RenderType.cutoutMipped());
     }
-    *///?} else if >=1.21.6 {
+    *///?} else if <1.21.11 {
 
     /*// The mipped layer keeps the stone calm in the distance like the stone around it.
     private static void cutout(net.minecraft.world.level.block.Block block) {
         net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap.putBlock(block,
                 net.minecraft.client.renderer.chunk.ChunkSectionLayer.CUTOUT_MIPPED);
     }
-    *///?} else {
+    *///?} else if <26.1 {
 
-    /*// The mipped layer keeps the stone calm in the distance like the stone around it.
+    /*// A single cutout layer, which keeps the stone calm in the distance like the stone around it.
     private static void cutout(net.minecraft.world.level.block.Block block) {
-        net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap.INSTANCE.putBlock(block,
-                net.minecraft.client.renderer.RenderType.cutoutMipped());
+        net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap.putBlock(block,
+                net.minecraft.client.renderer.chunk.ChunkSectionLayer.CUTOUT);
     }
     *///?}
     //? if >=26.4 {
