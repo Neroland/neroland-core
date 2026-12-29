@@ -126,7 +126,8 @@ public final class NerolandCoreTelemetry {
         String modVersion = Services.PLATFORM.getModVersion();
         boolean dev = Services.PLATFORM.isDevelopmentEnvironment();
         SentryOptions options = baseOptions(modVersion, dev ? "development" : environmentOf(modVersion));
-        options.setBeforeSend((event, hint) -> ForeignMixinFailure.matches(event) ? null : filterAndScrub(event));
+        options.setBeforeSend((event, hint) -> ForeignMixinFailure.matches(event)
+                || RegistrationKnockOn.matches(event.getThrowable()) ? null : filterAndScrub(event));
         IScopes own = isolatedScopes(options, "nerolandcore");
         scopes = own;
         own.configureScope(scope -> {

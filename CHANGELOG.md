@@ -8,6 +8,14 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.39.3] - 2026-12-29
+
+### Changed
+
+- On Forge and NeoForge, when another mod fails while the game registers its blocks and items, every mod after it fails
+  too. Core no longer sends a crash report for that, because nothing in Core caused it. Other Neroland mods can use the
+  same check (`telemetry/RegistrationKnockOn`).
+
 ## [1.39.2] - 2026-12-28
 
 ### Fixed
