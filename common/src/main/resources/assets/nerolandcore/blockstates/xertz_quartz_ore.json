@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "host=stone": {
       "model": "nerolandcore:block/xertz_quartz_ore"
+    },
+    "host=deepslate": {
+      "model": "nerolandcore:block/xertz_quartz_ore_deepslate"
     }
   }
 }

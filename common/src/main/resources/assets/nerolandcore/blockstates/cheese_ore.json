@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "host=regolith": {
       "model": "nerolandcore:block/cheese_ore"
+    },
+    "host=anorthosite": {
+      "model": "nerolandcore:block/cheese_ore_anorthosite"
     }
   }
 }

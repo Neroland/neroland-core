@@ -18,6 +18,9 @@ import net.minecraft.resources.Identifier;
 import za.co.neroland.nerolandcore.NerolandCoreCommon;
 import za.co.neroland.nerolandcore.client.TrashCanScreen;
 import za.co.neroland.nerolandcore.client.notify.NotificationHud;
+//? if <26.1 {
+/*import za.co.neroland.nerolandcore.ore.CoreOres;
+*///?}
 import za.co.neroland.nerolandcore.registry.ModMenuTypes;
 
 /** Fabric client entry point for Neroland Core. */
@@ -28,6 +31,13 @@ public final class NerolandCoreFabricClient implements ClientModInitializer {
         NerolandCoreCommon.LOGGER.info("[Neroland Core] Fabric client bootstrap");
         // Clientbound receivers (client-only API) — registered here, off the dedicated server.
         FabricNetwork.registerClient();
+        // Ores in vanilla stone draw the stone and, over it, the see-through ore texture.
+        //? if <26.1 {
+        /*java.util.List.of(CoreOres.NEROSIUM_ORE, CoreOres.DEEPSLATE_NEROSIUM_ORE, CoreOres.NEROSTEEL_ORE,
+                CoreOres.XERTZ_QUARTZ_ORE, CoreOres.CINDRITE_ORE, CoreOres.GLACITE_ORE, CoreOres.AMBER_SAP_ORE,
+                CoreOres.HEMATITE_ORE, CoreOres.VOIDGLASS_ORE)
+                .forEach(ore -> cutout(ore.get()));
+        *///?}
         // Menu screens for Core's shared block GUIs.
         //? if >=26.4 {
         menuScreen(ModMenuTypes.TRASH_CAN.get(), TrashCanScreen::new);
@@ -61,6 +71,31 @@ public final class NerolandCoreFabricClient implements ClientModInitializer {
                         net.fabricmc.fabric.api.client.screen.v1.Screens.getWidgets(screen)::add));
         //?}
     }
+    //? if >=26.1 {
+
+    // From 26.1 the chunk layer follows the sprites' transparency by itself: no layer to set.
+    //?} else if >=1.21.11 {
+
+    /*// A single cutout layer, which keeps the stone calm in the distance like the stone around it.
+    private static void cutout(net.minecraft.world.level.block.Block block) {
+        net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap.putBlock(block,
+                net.minecraft.client.renderer.chunk.ChunkSectionLayer.CUTOUT);
+    }
+    *///?} else if >=1.21.6 {
+
+    /*// The mipped layer keeps the stone calm in the distance like the stone around it.
+    private static void cutout(net.minecraft.world.level.block.Block block) {
+        net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap.putBlock(block,
+                net.minecraft.client.renderer.chunk.ChunkSectionLayer.CUTOUT_MIPPED);
+    }
+    *///?} else {
+
+    /*// The mipped layer keeps the stone calm in the distance like the stone around it.
+    private static void cutout(net.minecraft.world.level.block.Block block) {
+        net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap.INSTANCE.putBlock(block,
+                net.minecraft.client.renderer.RenderType.cutoutMipped());
+    }
+    *///?}
     //? if >=26.4 {
 
     // 26.4 keeps menu screens in a client registry; Fabric leaves it open until mod initialisation ends.

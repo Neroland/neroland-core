@@ -1,7 +1,16 @@
 {
   "variants": {
-    "": {
+    "host=stone": {
       "model": "nerolandcore:block/nerosteel_ore"
+    },
+    "host=deepslate": {
+      "model": "nerolandcore:block/nerosteel_ore_deepslate"
+    },
+    "host=anorthosite": {
+      "model": "nerolandcore:block/nerosteel_ore_anorthosite"
+    },
+    "host=lunar_basalt": {
+      "model": "nerolandcore:block/nerosteel_ore_lunar_basalt"
     }
   }
 }

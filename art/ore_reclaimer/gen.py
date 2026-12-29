@@ -1,5 +1,7 @@
-import random, sys
+import os, random, sys
 from PIL import Image
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','tools'))
+from neroland_style import save_block
 OUT=sys.argv[1]
 H=(0xa0,0xb0,0xd2); S=(0x1c,0x20,0x2c)
 STONE=[(0x56,0x5c,0x64),(0x62,0x68,0x70),(0x6e,0x74,0x7c)]
@@ -102,11 +104,12 @@ def bottom():
     for x,y in ((2,2),(13,2),(2,13),(13,13)): put(p,x,y,I2)
     for i in range(1,4): put(p,i,7,S); put(p,i,8,S); put(p,15-i,7,S); put(p,15-i,8,S)
     return im
-side().save(OUT+'/ore_reclaimer_side.png'); front().save(OUT+'/ore_reclaimer_front.png')
-top().save(OUT+'/ore_reclaimer_top.png'); bottom().save(OUT+'/ore_reclaimer_bottom.png')
+def save(im,name): save_block(im,OUT+'/'+name+'.png','nerolandcore')
+save(side(),'ore_reclaimer_side'); save(front(),'ore_reclaimer_front')
+save(top(),'ore_reclaimer_top'); save(bottom(),'ore_reclaimer_bottom')
 st=Image.new('RGBA',(16,64))
 for f in range(4): st.paste(front(f),(0,16*f))
-st.save(OUT+'/ore_reclaimer_front_on.png')
+save(st,'ore_reclaimer_front_on')
 # contact sheet
 from PIL import ImageDraw
 C=sys.argv[2]

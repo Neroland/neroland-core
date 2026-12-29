@@ -41,6 +41,7 @@ final class SentryLogAppender extends AbstractAppender {
         }
         Throwable thrown = event.getThrown();
         if (thrown != null) {
+            RegistrationKnockOn.observe(thrown);
             if (NerolandCoreTelemetry.touchesNeroland(thrown)) {
                 NerolandCoreTelemetry.capture(thrown);
             }

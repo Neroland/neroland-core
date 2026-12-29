@@ -12,7 +12,7 @@
   build on it. Add shared content under `common/` and wire it through each loader entry point.
 - Mod id: **`nerolandcore`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerolandcore`. Author: **Neroland**.
-- Version: **1.39.2** — the V1 foundation is complete and additive 1.x APIs continue to land. Treat the
+- Version: **1.40.0** — the V1 foundation is complete and additive 1.x APIs continue to land. Treat the
   public API as **frozen between majors**; see [`docs/API-STABILITY.md`](docs/API-STABILITY.md).
 - Targets **MC 1.20 through 26.4.1** (`mc_versions`) on **NeoForge, MinecraftForge/Forge, and Fabric** (NeoForge from 1.20.2;
   Forge without 1.20.5) → **60 cells**.
@@ -136,6 +136,19 @@ bus facade, and Sentry telemetry (`telemetry/`, opt-out via `telemetryEnabled`).
 
 - **Resources are HAND-AUTHORED in `common/src/main/resources`** — the multiloader does not run datagen.
   Validate JSON after edits.
+- **Block textures go through `tools/neroland_style.py`** (`save_block(img, path)` in a generator; `--check` finds an
+  unfinished one). It keeps every pixel's colour and changes only shading, with one fixed curve for every texture.
+  Natural blocks (by name) and see-through textures are left as drawn. Never run a hue change over a block.
+- **Ores are set into their host stone by `tools/gen_textures.py`** (1.40.0): an ore's own mineral (`tools/ore_art/mineral/`,
+  never recoloured) over every stone it generates in. `ORES` there lists each ore's stones, the default first; an ore with
+  more than one is a `HostedOreBlock` with the block state property `host` (`ore/OreHost`, same stones, same order;
+  `OreHostTest`), and the generator writes its block state, models (`<ore>_ore_<host>`) and textures. One block id per ore:
+  never add a block for another stone. The mod with the worldgen names the host in every target. **Never ship Mojang's
+  pixels:** on stone, deepslate and blackstone the texture is a clear overlay on `models/block/ore_in_stone.json`, which
+  names vanilla's texture by id; the others are baked on Nerospace's stones (`tools/ore_art/host/`, refreshed with
+  `--sync-hosts ../nerospace`; Core never names a `nerospace:` texture). The overlay is a cutout: the model's `render_type`
+  on Forge and NeoForge (`cutout` in `resources-1.21.11/`), `NerolandCoreFabricClient` on Fabric below 26.1. A new ore in
+  vanilla stone goes in that class.
 - **Platform seams via ServiceLoader (no Architectury).** Put loader-agnostic code in `common/`; ship one
   impl per loader plus a `META-INF/services` entry. Keep `common/` free of `net.neoforged.*` /
   `net.fabricmc.*` / `net.minecraftforge.*` imports.

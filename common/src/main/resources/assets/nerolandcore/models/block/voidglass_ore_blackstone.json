@@ -1,0 +1,8 @@
+{
+  "parent": "nerolandcore:block/ore_in_stone",
+  "textures": {
+    "stone": "minecraft:block/blackstone",
+    "ore": "nerolandcore:block/voidglass_ore_blackstone",
+    "end": "minecraft:block/blackstone_top"
+  }
+}

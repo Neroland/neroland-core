@@ -8,6 +8,25 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.40.0] - 2026-12-29
+
+### Changed
+
+- Block textures have new, slightly brighter shading. Every block keeps its own colours.
+- Ores now sit in the stone around them. Each ore keeps its own crystals and colours, but the rock behind them is the rock
+  it is found in: Minecraft's own stone or deepslate (from your resource pack, if you use one), or the stone of its
+  planet. Ilmenite is redrawn as chunky slate plates, so you can spot it on the Moon.
+- Eleven ores are found in more than one rock, and they now show the one they are in: Nerosteel in deepslate looks
+  like deepslate, not like stone. An ore that you place, and one from an older world, shows its usual rock.
+- Volatile Ice, Embedded Meteor Ore, Plasma Glass and the Block of Void Crystal look exactly as before.
+- For contributors: block textures are finished by `tools/neroland_style.py` (`--check` finds an unfinished one). Ores are put
+  together by `tools/gen_textures.py` from the minerals and planet stones in `tools/ore_art/`.
+- For mod developers: those eleven ores have a `host` block state property (`ore.OreHost`), which the mod that generates
+  the ore sets in its worldgen data. See `USING-CORE.md`.
+- On Forge and NeoForge, when another mod fails while the game registers its blocks and items, every mod after it fails
+  too. Core no longer sends a crash report for that, because nothing in Core caused it. Other Neroland mods can use the
+  same check (`telemetry/RegistrationKnockOn`).
+
 ## [1.39.2] - 2026-12-28
 
 ### Fixed

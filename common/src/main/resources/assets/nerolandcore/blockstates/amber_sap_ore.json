@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "host=stone": {
       "model": "nerolandcore:block/amber_sap_ore"
+    },
+    "host=deepslate": {
+      "model": "nerolandcore:block/amber_sap_ore_deepslate"
     }
   }
 }

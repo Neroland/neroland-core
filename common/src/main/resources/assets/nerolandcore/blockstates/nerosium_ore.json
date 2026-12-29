@@ -1,7 +1,13 @@
 {
   "variants": {
-    "": {
+    "host=stone": {
       "model": "nerolandcore:block/nerosium_ore"
+    },
+    "host=anorthosite": {
+      "model": "nerolandcore:block/nerosium_ore_anorthosite"
+    },
+    "host=lunar_basalt": {
+      "model": "nerolandcore:block/nerosium_ore_lunar_basalt"
     }
   }
 }

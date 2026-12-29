@@ -1,0 +1,8 @@
+{
+  "parent": "nerolandcore:block/ore_in_stone",
+  "textures": {
+    "stone": "minecraft:block/deepslate",
+    "ore": "nerolandcore:block/nerosteel_ore_deepslate",
+    "end": "minecraft:block/deepslate_top"
+  }
+}

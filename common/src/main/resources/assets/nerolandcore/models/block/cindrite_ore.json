@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "nerolandcore:block/ore_in_stone",
   "textures": {
-    "all": "nerolandcore:block/cindrite_ore"
+    "stone": "minecraft:block/stone",
+    "ore": "nerolandcore:block/cindrite_ore"
   }
 }
