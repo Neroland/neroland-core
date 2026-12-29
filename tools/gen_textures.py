@@ -5,7 +5,7 @@ This script owns ONLY the files listed in ``outputs()`` below: every ore block
 but the Embedded Meteor Ore (textures, block models and, for an ore found in
 more than one stone, the block state), the ferronickel and
 iridium storage blocks and item forms, Volatile Ice (animated) with its shard,
-and the Field Repair Kit texture sheet and element model. It never lists or
+Living Planks, Heartsap and the Field Repair Kit texture sheet and element model. It never lists or
 rewrites any other texture, so art made elsewhere is safe.
 
 Everything is drawn from explicit pixel maps (rows of palette letters) and from
@@ -87,6 +87,16 @@ KIT = {"0": "12171c", "1": "1c232a", "2": "2b353d", "3": "3a4852", "4": "4d5f6b"
        "6": "8fa7b6", "L": "20272e", "M": "161b20", "t": "1aaebd", "T": "24d0de", "U": "82f8ff",
        "W": "d8ffff", "y": "ffce2c", "Y": "ffe98a", "z": "b8861a", "s": "b9c4cc", "S": "e6edf1",
        "g": "74808a"}
+
+
+# Living wood: honey-coloured planks. 1 = lit edge, 5 = the gap between two boards, h/v/w = the glowing vein from its warm
+# edge to its bright core.
+LIVING = {"1": "fbcf94", "2": "f0b878", "3": "e6a763", "4": "d08a48", "5": "a85c2c", "h": "ffc873", "v": "ffe08a",
+          "w": "fffad2"}
+
+# Heartsap: a drop of amber around a light. o = outline, 1 = highlight, r = deep edge, c/w = the light inside.
+HEARTSAP = {"o": "a8501c", "1": "fff0cf", "2": "ffd296", "3": "ffb36b", "4": "f79443", "r": "e07a2c", "c": "ffdc7a",
+            "w": "fffbe0"}
 
 
 def palette(*parts: dict[str, str]) -> dict[str, tuple[int, int, int, int]]:
@@ -472,6 +482,31 @@ def volatile_ice_mcmeta() -> dict:
     return {"animation": {"interpolate": True, "frametime": ICE_FRAMETIME}}
 
 
+# Two wide boards, tileable both ways. The vein of each runs along the grain and off both sides.
+LIVING_PLANKS = [
+    "1111111111115111",
+    "2222332222225322",
+    "33hvwwvh22335223",
+    "hvwh33hvh322544h",
+    "vh322233vwwwvvvv",
+    "3344422233hhhh33",
+    "4444444444445444",
+    "5555555555555555",
+    "1111511111111111",
+    "3222522wwv223322",
+    "23325vvh3hvh2222",
+    "hh3vvh332233vwh3",
+    "wvvwh223344223vv",
+    "3hh4332222233hh3",
+    "4444544444444444",
+    "5555555555555555",
+]
+
+
+def living_planks() -> Image.Image:
+    return paint(LIVING_PLANKS, palette(LIVING))
+
+
 # --------------------------------------------------------------------------------------------------------------------
 # Items
 # --------------------------------------------------------------------------------------------------------------------
@@ -715,6 +750,30 @@ def volatile_ice_shard() -> Image.Image:
         "..OOO...........",
         "................",
     ], pal)
+
+
+HEARTSAP_DROP = [
+    "................",
+    ".......o........",
+    ".......oo.......",
+    "......o2o.......",
+    "......o23o......",
+    ".....o1233o.....",
+    ".....o1c33o.....",
+    "....o12cc33o....",
+    "...o112cwc34o...",
+    "...o11cwwc34o...",
+    "...o12cwwc34o...",
+    "...o223cc334o...",
+    "...o3233334ro...",
+    "....o33344ro....",
+    ".....oorroo.....",
+    ".......oo.......",
+]
+
+
+def heartsap() -> Image.Image:
+    return paint(HEARTSAP_DROP, palette(HEARTSAP))
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -987,6 +1046,8 @@ def outputs() -> dict[Path, object]:
         BLOCK / "iridium_block.png": iridium_block(),
         BLOCK / "volatile_ice.png": volatile_ice(),
         BLOCK / "volatile_ice.png.mcmeta": volatile_ice_mcmeta(),
+        BLOCK / "living_planks.png": living_planks(),
+        ITEM / "heartsap.png": heartsap(),
         ITEM / "raw_ferronickel.png": raw_ferronickel(),
         ITEM / "ferronickel_ingot.png": ferronickel_ingot(),
         ITEM / "ferronickel_nugget.png": ferronickel_nugget(),

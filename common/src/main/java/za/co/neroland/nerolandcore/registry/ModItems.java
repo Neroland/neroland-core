@@ -7,6 +7,9 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+//? if >=26.3 {
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
+//?}
 
 import za.co.neroland.nerolandcore.NerolandCoreCommon;
 import za.co.neroland.nerolandcore.registry.RegistrationProvider.RegistryEntry;
@@ -33,6 +36,11 @@ public final class ModItems {
     public static final RegistryEntry<BlockItem> VOID_CRYSTAL_BLOCK_ITEM = blockItem("void_crystal_block", ModBlocks.VOID_CRYSTAL_BLOCK);
     public static final RegistryEntry<BlockItem> PLASMA_GLASS_BLOCK_ITEM = blockItem("plasma_glass_block", ModBlocks.PLASMA_GLASS_BLOCK);
     public static final RegistryEntry<BlockItem> PLASMA_GLASS_PANE_ITEM = blockItem("plasma_glass_pane", ModBlocks.PLASMA_GLASS_PANE);
+
+    // --- Living wood (1.41.0) ----
+    public static final RegistryEntry<BlockItem> LIVING_PLANKS_ITEM = woodItem("living_planks", ModBlocks.LIVING_PLANKS, false);
+    public static final RegistryEntry<BlockItem> LIVING_STAIRS_ITEM = woodItem("living_stairs", ModBlocks.LIVING_STAIRS, false);
+    public static final RegistryEntry<BlockItem> LIVING_SLAB_ITEM = woodItem("living_slab", ModBlocks.LIVING_SLAB, true);
 
     /** Give-only Sentry diagnostic block item — intentionally NOT added to the creative tab (obtain via /give). */
     public static final RegistryEntry<BlockItem> SENTRY_TEST_ITEM = blockItem("sentry_test", ModBlocks.SENTRY_TEST);
@@ -83,6 +91,9 @@ public final class ModItems {
     // --- Plasma Glass (ingredient form; block + pane registered in ModBlocks) ----
     public static final RegistryEntry<Item> PLASMA_GLASS = item("plasma_glass");
 
+    // --- Heartsap (1.41.0): the glowing sap of living trees ----------------
+    public static final RegistryEntry<Item> HEARTSAP = item("heartsap");
+
     // --- Shared machine tools (1.33.0; moved from the content mods) ----------
     /** The side-config wrench every Nero machine answers to. Single-stack tool. */
     public static final RegistryEntry<za.co.neroland.nerolandcore.sideconfig.ConfiguratorItem> CONFIGURATOR =
@@ -114,6 +125,17 @@ public final class ModItems {
         return ITEMS.register(name, key -> new BlockItem(block.get(), PropertiesCompat.item(key)));
     }
 
+    /** A wooden block item that burns in a furnace as long as other wood does: a slab half as long as a full block. */
+    private static RegistryEntry<BlockItem> woodItem(String name, RegistryEntry<? extends Block> block, boolean slab) {
+        //? if >=26.3 {
+        // From 26.3 fuel is a property of the item; older lines read it from the planks, stairs and slabs item tags.
+        return ITEMS.register(name, key -> new BlockItem(block.get(), PropertiesCompat.item(key).cookingFuel(
+                slab ? ContextIntProviders.COOKING_TIME_WOOD_SLABS : ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)));
+        //?} else {
+        /*return blockItem(name, block);
+        *///?}
+    }
+
     /** Every Core item entry, in display order, for the shared {@link CoreCreativeTab}. */
     private static List<RegistryEntry<? extends ItemLike>> creativeOrder() {
         return List.<RegistryEntry<? extends ItemLike>>of(
@@ -121,6 +143,7 @@ public final class ModItems {
                 NERO_ALLOY_BLOCK_ITEM, STARSTEEL_BLOCK_ITEM, FERRONICKEL_BLOCK_ITEM, IRIDIUM_BLOCK_ITEM,
                 VOID_CRYSTAL_BLOCK_ITEM,
                 PLASMA_GLASS_BLOCK_ITEM, PLASMA_GLASS_PANE_ITEM,
+                LIVING_PLANKS_ITEM, LIVING_STAIRS_ITEM, LIVING_SLAB_ITEM,
                 // Nero Alloy
                 NERO_ALLOY_NUGGET, NERO_ALLOY_INGOT, NERO_ALLOY_DUST, NERO_ALLOY_PLATE,
                 // Starsteel
@@ -132,6 +155,8 @@ public final class ModItems {
                 VOID_CRYSTAL_SHARD, VOID_CRYSTAL, VOID_CRYSTAL_DUST,
                 // Plasma Glass ingredient
                 PLASMA_GLASS,
+                // Living trees
+                HEARTSAP,
                 // Storage blocks + their Creative testing variants
                 BATTERY_ITEM, FLUID_TANK_ITEM, GAS_TANK_ITEM, ITEM_STORE_ITEM,
                 CREATIVE_BATTERY_ITEM, CREATIVE_FLUID_TANK_ITEM, CREATIVE_GAS_TANK_ITEM, CREATIVE_ITEM_STORE_ITEM,

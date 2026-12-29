@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.sounds.BlockSoundSets;
 /*import net.minecraft.world.level.block.SoundType;
 *///?}
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 
 import za.co.neroland.nerolandcore.NerolandCoreCommon;
@@ -25,6 +26,9 @@ import za.co.neroland.nerolandcore.storage.FluidTankBlock;
 import za.co.neroland.nerolandcore.storage.GasTankBlock;
 import za.co.neroland.nerolandcore.storage.ItemStoreBlock;
 import za.co.neroland.nerolandcore.storage.TrashCanBlock;
+import za.co.neroland.nerolandcore.wood.LivingWoodBlock;
+import za.co.neroland.nerolandcore.wood.LivingWoodSlabBlock;
+import za.co.neroland.nerolandcore.wood.LivingWoodStairBlock;
 
 /**
  * Neroland Core's shared material blocks, registered cross-loader through
@@ -92,6 +96,15 @@ public final class ModBlocks {
                     //?} else {
                     /*.sound(SoundType.GLASS).lightLevel(s -> 4).noOcclusion()));
                     *///?}
+
+    // --- Living wood (1.41.0): warm planks with a faint glow in their veins --
+    public static final RegistryEntry<LivingWoodBlock> LIVING_PLANKS =
+            BLOCKS.register("living_planks", key -> new LivingWoodBlock(livingWoodProps(key)));
+    public static final RegistryEntry<LivingWoodStairBlock> LIVING_STAIRS =
+            BLOCKS.register("living_stairs", key -> new LivingWoodStairBlock(
+                    LIVING_PLANKS.get().defaultBlockState(), livingWoodProps(key)));
+    public static final RegistryEntry<LivingWoodSlabBlock> LIVING_SLAB =
+            BLOCKS.register("living_slab", key -> new LivingWoodSlabBlock(livingWoodProps(key)));
 
     // --- Hidden Sentry diagnostic block (give-only: /give @s nerolandcore:sentry_test) ---
     public static final RegistryEntry<za.co.neroland.nerolandcore.telemetry.SentryTestBlock> SENTRY_TEST =
@@ -164,6 +177,17 @@ public final class ModBlocks {
                 .sound(BlockSoundSets.METAL).noOcclusion();
                 //?} else {
                 /*.sound(SoundType.METAL).noOcclusion();
+                *///?}
+    }
+
+    /** Properties for the living wood blocks: like other planks, with a faint light of their own. */
+    private static BlockBehaviour.Properties livingWoodProps(ResourceKey<Block> key) {
+        return PropertiesCompat.block(key)
+                .mapColor(MapColor.COLOR_ORANGE).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F)
+                //? if >=26.4 {
+                .sound(BlockSoundSets.WOOD).lightLevel(s -> 3).ignitedByLava();
+                //?} else {
+                /*.sound(SoundType.WOOD).lightLevel(s -> 3).ignitedByLava();
                 *///?}
     }
 

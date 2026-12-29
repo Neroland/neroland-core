@@ -1,5 +1,7 @@
 package za.co.neroland.nerolandcore.fabric;
 
+import java.util.List;
+
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -7,15 +9,19 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 //? if >=1.21.9 {
 import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 //?}
+import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.level.block.Block;
 
 import za.co.neroland.nerolandcore.NerolandCoreCommon;
 import za.co.neroland.nerolandcore.command.CoreCommands;
 import za.co.neroland.nerolandcore.network.CoreNetwork;
 import za.co.neroland.nerolandcore.recipe.RecipeViewerSync;
+import za.co.neroland.nerolandcore.registry.ModBlocks;
 import za.co.neroland.nerolandcore.telemetry.NerolandCoreTelemetry;
+import za.co.neroland.nerolandcore.wood.WoodFire;
 
 /** Fabric entry point for Neroland Core. */
 public final class NerolandCoreFabric implements ModInitializer {
@@ -29,6 +35,12 @@ public final class NerolandCoreFabric implements ModInitializer {
         FabricNetwork.registerCommon();
         // Expose the shared storage blocks' energy/fluid/gas/item handlers cross-mod.
         FabricCoreCapabilities.register();
+
+        // Living wood burns like other wood (Forge and NeoForge ask the blocks themselves).
+        for (Block wood : List.of(ModBlocks.LIVING_PLANKS.get(), ModBlocks.LIVING_STAIRS.get(),
+                ModBlocks.LIVING_SLAB.get())) {
+            FlammableBlockRegistry.getDefaultInstance().add(wood, WoodFire.IGNITE, WoodFire.BURN);
+        }
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
                 CoreCommands.register(dispatcher));

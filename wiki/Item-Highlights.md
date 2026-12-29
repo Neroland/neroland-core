@@ -19,7 +19,7 @@ wins:
 | Upgrade modules & augments | `neroland:highlight/upgrades` | Green |
 | Crafting materials | `neroland:highlight/materials` | Teal |
 
-Core tags its own content out of the box: the four materials and all their
+Core tags its own content out of the box: its materials, living wood and Heartsap in all their
 forms (teal) and the passive storage blocks — Battery, Fluid Tank, Gas Tank,
 Item Store, Trash Can and their creative variants (amber). Downstream Nero mods
 add their items to the same tags, so highlights work uniformly across the whole

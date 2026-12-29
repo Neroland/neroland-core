@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "nerolandcore:block/living_slab"
+    },
+    "type=double": {
+      "model": "nerolandcore:block/living_planks"
+    },
+    "type=top": {
+      "model": "nerolandcore:block/living_slab_top"
+    }
+  }
+}

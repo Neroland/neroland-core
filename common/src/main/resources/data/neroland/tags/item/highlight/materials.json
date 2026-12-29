@@ -131,6 +131,10 @@
     "nerolandcore:iridium_ingot",
     "nerolandcore:iridium_nugget",
     "nerolandcore:iridium_dust",
-    "nerolandcore:iridium_plate"
+    "nerolandcore:iridium_plate",
+    "nerolandcore:living_planks",
+    "nerolandcore:living_stairs",
+    "nerolandcore:living_slab",
+    "nerolandcore:heartsap"
   ]
 }
