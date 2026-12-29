@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "host=stone": {
       "model": "nerolandcore:block/glacite_ore"
+    },
+    "host=deepslate": {
+      "model": "nerolandcore:block/glacite_ore_deepslate"
     }
   }
 }

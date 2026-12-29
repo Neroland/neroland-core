@@ -1,7 +1,16 @@
 {
   "variants": {
-    "": {
+    "host=nyx_stone": {
       "model": "nerolandcore:block/voidglass_ore"
+    },
+    "host=blackstone": {
+      "model": "nerolandcore:block/voidglass_ore_blackstone"
+    },
+    "host=stone": {
+      "model": "nerolandcore:block/voidglass_ore_stone"
+    },
+    "host=deepslate": {
+      "model": "nerolandcore:block/voidglass_ore_deepslate"
     }
   }
 }

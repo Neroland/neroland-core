@@ -1,7 +1,13 @@
 {
   "variants": {
-    "": {
+    "host=shell_ice": {
       "model": "nerolandcore:block/brine_salt_ore"
+    },
+    "host=europa_ice": {
+      "model": "nerolandcore:block/brine_salt_ore_europa_ice"
+    },
+    "host=lineae_salt": {
+      "model": "nerolandcore:block/brine_salt_ore_lineae_salt"
     }
   }
 }

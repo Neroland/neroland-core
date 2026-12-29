@@ -2,7 +2,8 @@
 """Paints the ore blocks, the asteroid-belt textures and the Field Repair Kit model.
 
 This script owns ONLY the files listed in ``outputs()`` below: every ore block
-but the Embedded Meteor Ore (texture and block model), the ferronickel and
+but the Embedded Meteor Ore (textures, block models and, for an ore found in
+more than one stone, the block state), the ferronickel and
 iridium storage blocks and item forms, Volatile Ice (animated) with its shard,
 and the Field Repair Kit texture sheet and element model. It never lists or
 rewrites any other texture, so art made elsewhere is safe.
@@ -27,6 +28,7 @@ finishing step, and compared in their finished form.
 from __future__ import annotations
 
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -40,6 +42,7 @@ BLOCK = ASSETS / "textures" / "block"
 ITEM = ASSETS / "textures" / "item"
 MODEL = ASSETS / "models" / "item"
 BLOCK_MODEL = ASSETS / "models" / "block"
+BLOCKSTATE = ASSETS / "blockstates"
 ORE_MODEL_1_21_11 = (ROOT / "common" / "src" / "main" / "resources-1.21.11" / "assets" / "nerolandcore" / "models" / "block"
                      / "ore_in_stone.json")
 ORE_ART = ROOT / "tools" / "ore_art"
@@ -231,35 +234,50 @@ def ilmenite_mineral() -> Image.Image:
 #
 # An ore is its mineral, always the same pixels, set into the stone it is found in, with a dark edge of one pixel.
 #
-# * Ores of vanilla stone (``STONE_ORES``): the texture holds the mineral and its edge only, the rest is clear. The block
+# * In vanilla stone (``VANILLA_STONES``): the texture holds the mineral and its edge only, the rest is clear. The block
 #   model draws the game's own stone by id and lays the texture over it, so the stone always matches its surroundings,
 #   with a resource pack too. NEVER bake a vanilla texture into one of these files.
-# * Ores of other worlds (``WORLD_ORES``): the stone is Neroland art from Nerospace, copied to ``tools/ore_art/host`` and
-#   baked in, because Core has to work without Nerospace. ``--sync-hosts <nerospace checkout>`` copies it again.
+# * In the stone of another world: the stone is Neroland art from Nerospace, copied to ``tools/ore_art/host`` and baked
+#   in, because Core has to work without Nerospace. ``--sync-hosts <nerospace checkout>`` copies it again.
+#
+# An ore that is found in more than one stone has a texture and a model for each, picked by its ``host`` block state
+# property. ``ORES`` must list the same stones in the same order as ``ore/OreHost.java`` (``OreHostTest`` checks it).
 #
 # The minerals are pictures in ``tools/ore_art/mineral``, or drawn above.
 
-STONE_ORES = {
-    "nerosium": "stone", "deepslate_nerosium": "deepslate", "nerosteel": "stone", "xertz_quartz": "stone",
-    "cindrite": "stone", "glacite": "stone", "amber_sap": "stone",
-}
-WORLD_ORES = {
-    "hematite": "red_regolith", "ilmenite": "lunar_basalt", "cheese": "regolith",
-    "ferronickel": "asteroid_rock", "iridium": "asteroid_rock", "cinnabar": "scorched_basalt",
-    "europium": "vent_basalt", "vent_sulfide": "vent_basalt", "brine_salt": "shell_ice",
-    "callistite": "callisto_ice", "ganymedite": "ganymede_ice", "jovium": "metallic_hydrogen",
-    "cronium": "saturn_ice", "caelite": "uranus_ice", "abyssite": "neptune_ice", "charonite": "nitrogen_ice",
-    "clathrate": "titan_ice", "voidglass": "nyx_stone", "tesserite": "venus_basalt",
+# Every ore and the stones it is found in. The first one is the default: a placed ore, and the item.
+ORES = {
+    "nerosium": ("stone", "anorthosite", "lunar_basalt"),
+    "deepslate_nerosium": ("deepslate",),
+    "nerosteel": ("stone", "deepslate", "anorthosite", "lunar_basalt"),
+    "xertz_quartz": ("stone", "deepslate"), "cindrite": ("stone", "deepslate"), "glacite": ("stone", "deepslate"),
+    "amber_sap": ("stone", "deepslate"),
+    "ilmenite": ("lunar_basalt", "anorthosite", "regolith"),
+    "cheese": ("regolith", "anorthosite"),
+    "hematite": ("red_regolith", "martian_sandstone", "stone", "deepslate"),
+    "voidglass": ("nyx_stone", "blackstone", "stone", "deepslate"),
+    "brine_salt": ("shell_ice", "europa_ice", "lineae_salt"),
+    "ferronickel": ("asteroid_rock",), "iridium": ("asteroid_rock",), "cinnabar": ("scorched_basalt",),
+    "europium": ("vent_basalt",), "vent_sulfide": ("vent_basalt",), "callistite": ("callisto_ice",),
+    "ganymedite": ("ganymede_ice",), "jovium": ("metallic_hydrogen",), "cronium": ("saturn_ice",),
+    "caelite": ("uranus_ice",), "abyssite": ("neptune_ice",), "charonite": ("nitrogen_ice",),
+    "clathrate": ("titan_ice",), "tesserite": ("venus_basalt",),
 }
 DRAWN_MINERALS = {"ferronickel": ferronickel_mineral, "iridium": iridium_mineral, "ilmenite": ilmenite_mineral}
 
-# The edge on vanilla stone, where nothing may be mixed with the stone below: (shadow side, light side), opaque.
-STONE_EDGE = {"stone": (rgb("555558"), rgb("68686b")), "deepslate": (rgb("2a2a2e"), rgb("3c3c40"))}
+# The game's own stones, with the texture of their top and bottom where it is another one.
+VANILLA_STONES = {"stone": None, "deepslate": "deepslate_top", "blackstone": "blackstone_top"}
+# The edge on them, where nothing may be mixed with the stone below: (shadow side, light side), opaque.
+STONE_EDGE = {"stone": (rgb("555558"), rgb("68686b")), "deepslate": (rgb("2a2a2e"), rgb("3c3c40")),
+              "blackstone": (rgb("120e12"), rgb("1c171c"))}
 # The edge on baked stone: how much of the stone's light is left, in percent, on the shadow side and the light side.
 WORLD_EDGE = (58, 80)
 # Softer on bright stone; stronger where the mineral's colours are close to the stone's.
 WORLD_EDGES = {"caelite": (72, 90), "charonite": (74, 92), "brine_salt": (72, 88), "cronium": (56, 78),
-               "callistite": (38, 66), "ganymedite": (48, 74), "voidglass": (45, 75)}
+               "callistite": (38, 66), "ganymedite": (48, 74), "voidglass": (45, 75),
+               # One stone where the ore would sink into it with its usual edge.
+               "brine_salt europa_ice": (62, 78), "hematite martian_sandstone": (34, 52),
+               "ilmenite anorthosite": (46, 64)}
 
 
 def mineral(ore: str) -> Image.Image:
@@ -283,43 +301,44 @@ def edge(art: Image.Image, x: int, y: int) -> int | None:
     return 1 if at(0, 1) or at(1, 0) else None
 
 
-def stone_ore(ore: str) -> Image.Image:
+def stone_ore(ore: str, stone: str) -> Image.Image:
     image = mineral(ore)
     art = image.copy()
     for y in range(image.height):
         for x in range(16):
             side = edge(art, x, y)
             if side is not None:
-                image.putpixel((x, y), STONE_EDGE[STONE_ORES[ore]][side])
+                image.putpixel((x, y), STONE_EDGE[stone][side])
     return image
 
 
-def world_ore(ore: str) -> Image.Image:
-    with Image.open(ORE_ART / "host" / f"{WORLD_ORES[ore]}.png") as host:
+def world_ore(ore: str, stone: str) -> Image.Image:
+    with Image.open(ORE_ART / "host" / f"{stone}.png") as host:
         image = host.convert("RGBA")
     art = mineral(ore)
-    light = WORLD_EDGES.get(ore, WORLD_EDGE)
-    for y in range(16):
-        for x in range(16):
-            side = edge(art, x, y)
-            if side is not None:
-                r, g, b, a = image.getpixel((x, y))
-                image.putpixel((x, y), tuple(c * light[side] // 100 for c in (r, g, b)) + (a,))
-    image.alpha_composite(art)
+    light = WORLD_EDGES.get(f"{ore} {stone}") or WORLD_EDGES.get(ore, WORLD_EDGE)
+    for top in range(0, image.height, 16):  # a stone that moves is a strip of frames, and its ore moves with it
+        for y in range(16):
+            for x in range(16):
+                side = edge(art, x, y)
+                if side is not None:
+                    r, g, b, a = image.getpixel((x, top + y))
+                    image.putpixel((x, top + y), tuple(c * light[side] // 100 for c in (r, g, b)) + (a,))
+        image.alpha_composite(art, (0, top))
     return image
 
 
 def ore_overlay_model(layer: str) -> dict:
     """A full block drawn twice in the same place: the stone, then the ore's texture over it."""
-    def cube(texture: str) -> dict:
+    def cube(texture: str, end: str) -> dict:
         return {"from": [0, 0, 0], "to": [16, 16, 16], "faces": {
-            side: {"uv": [0, 0, 16, 16], "texture": texture, "cullface": side}
+            side: {"uv": [0, 0, 16, 16], "texture": end if side in ("down", "up") else texture, "cullface": side}
             for side in ("down", "up", "north", "south", "west", "east")}}
     return {
         "parent": "minecraft:block/block",
         "render_type": layer,
-        "textures": {"particle": "#stone"},
-        "elements": [cube("#stone"), cube("#ore")],
+        "textures": {"particle": "#stone", "end": "#stone"},
+        "elements": [cube("#stone", "#end"), cube("#ore", "#ore")],
     }
 
 
@@ -330,25 +349,42 @@ def ore_outputs() -> dict[Path, object]:
         BLOCK_MODEL / "ore_in_stone.json": ore_overlay_model("minecraft:cutout_mipped"),
         ORE_MODEL_1_21_11: ore_overlay_model("minecraft:cutout"),
     }
-    for ore, stone in STONE_ORES.items():
-        files[BLOCK / f"{ore}_ore.png"] = stone_ore(ore)
-        files[BLOCK_MODEL / f"{ore}_ore.json"] = {
-            "parent": "nerolandcore:block/ore_in_stone",
-            "textures": {"stone": f"minecraft:block/{stone}", "ore": f"nerolandcore:block/{ore}_ore"},
-        }
-    for ore in WORLD_ORES:
-        files[BLOCK / f"{ore}_ore.png"] = world_ore(ore)
-        files[BLOCK_MODEL / f"{ore}_ore.json"] = {
-            "parent": "minecraft:block/cube_all", "textures": {"all": f"nerolandcore:block/{ore}_ore"}}
+    for ore, stones in ORES.items():
+        for stone in stones:
+            name = f"{ore}_ore" if stone == stones[0] else f"{ore}_ore_{stone}"
+            # A strip of frames (Amber Sap, Martian Sandstone) shows squashed without its animation file.
+            for animation in (ORE_ART / "mineral" / f"{ore}.png.mcmeta", ORE_ART / "host" / f"{stone}.png.mcmeta"):
+                if animation.exists():
+                    files[BLOCK / f"{name}.png.mcmeta"] = json.loads(animation.read_text(encoding="utf-8"))
+            if stone in VANILLA_STONES:
+                files[BLOCK / f"{name}.png"] = stone_ore(ore, stone)
+                textures = {"stone": f"minecraft:block/{stone}", "ore": f"nerolandcore:block/{name}"}
+                if VANILLA_STONES[stone]:
+                    textures["end"] = f"minecraft:block/{VANILLA_STONES[stone]}"
+                files[BLOCK_MODEL / f"{name}.json"] = {"parent": "nerolandcore:block/ore_in_stone", "textures": textures}
+            else:
+                files[BLOCK / f"{name}.png"] = world_ore(ore, stone)
+                files[BLOCK_MODEL / f"{name}.json"] = {
+                    "parent": "minecraft:block/cube_all", "textures": {"all": f"nerolandcore:block/{name}"}}
+        if len(stones) > 1:
+            files[BLOCKSTATE / f"{ore}_ore.json"] = {"variants": {
+                f"host={stone}": {"model": f"nerolandcore:block/{ore}_ore" + ("" if stone == stones[0] else f"_{stone}")}
+                for stone in stones}}
     return files
 
 
 def sync_hosts(nerospace: Path) -> int:
     """Copies the stones of the other worlds from a Nerospace checkout."""
     source = nerospace / "common" / "src" / "main" / "resources" / "assets" / "nerospace" / "textures" / "block"
-    for stone in sorted(set(WORLD_ORES.values())):
+    for stone in sorted({stone for stones in ORES.values() for stone in stones} - set(VANILLA_STONES)):
+        target = ORE_ART / "host" / f"{stone}.png"
         with Image.open(source / f"{stone}.png") as image:
-            image.convert("RGBA").save(ORE_ART / "host" / f"{stone}.png", format="PNG", optimize=True)
+            stone_art = image.convert("RGBA")
+        if not target.exists() or Image.open(target).convert("RGBA").tobytes() != stone_art.tobytes():
+            stone_art.save(target, format="PNG", optimize=True)
+        animation = source / f"{stone}.png.mcmeta"
+        if animation.exists():
+            shutil.copyfile(animation, target.with_name(animation.name))
     return 0
 
 

@@ -45,8 +45,24 @@ Volatile Ice is a block of frozen gases with a faint glow.
 
 Since 1.40.0 each ore sits in the stone it is found in. The Overworld-style ores (Nerosium, Deepslate Nerosium, Nerosteel,
 Xertz Quartz, Cindrite, Glacite and Amber Sap) are drawn as crystals on top of Minecraft's own stone or deepslate, so they
-follow your resource pack. The ores of a single world show that world's stone. An ore that turns up in more than one kind
-of stone always shows the same one.
+follow your resource pack. The ores of a single world show that world's stone.
+
+Eleven ores turn up in more than one kind of rock, and each shows the rock it generated in:
+
+| Ore | Rocks (the first is what a placed ore shows) |
+|-----|----------------------------------------------|
+| Nerosium | Stone, Anorthosite, Lunar Basalt (deepslate has its own block) |
+| Nerosteel | Stone, deepslate, Anorthosite, Lunar Basalt |
+| Xertz Quartz, Cindrite, Glacite, Amber Sap | Stone, deepslate |
+| Ilmenite | Lunar Basalt, Anorthosite, Regolith |
+| Cheese | Regolith, Anorthosite |
+| Hematite | Red Regolith, Martian Sandstone, stone, deepslate |
+| Voidglass | Nyx Stone, blackstone, stone, deepslate |
+| Brine Salt | Shell Ice, Europa Ice, Lineae Salt |
+
+It is one ore whatever the rock: the same block, the same drops, and it stacks in one pile. An ore you mined with Silk
+Touch and place again shows the first rock, and so do ores that generated before 1.40.0. To build with another look, use
+the block state `host`, for example `/setblock ~ ~ ~ nerolandcore:nerosteel_ore[host=deepslate]`.
 
 Every ore needs a pickaxe; the tool tier and the `c:ores/*`, `c:raw_materials/*`, `c:gems/*` and
 `c:dusts/*` tags are the same as before. Smelting and processing recipes stay in the mods that own

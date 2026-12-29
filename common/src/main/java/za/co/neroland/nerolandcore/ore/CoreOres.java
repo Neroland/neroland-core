@@ -27,6 +27,7 @@ import net.minecraft.world.level.block.sounds.BlockSoundSets;
 /*import net.minecraft.world.level.block.SoundType;
 *///?}
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.MapColor;
 
 import za.co.neroland.nerolandcore.registry.ModBlocks;
@@ -56,7 +57,7 @@ public final class CoreOres {
     private static final List<RegistryEntry<? extends ItemLike>> CREATIVE = new ArrayList<>();
 
     // --- Nerospace: Overworld and Greenxertz -----------------------------------------------------------
-    public static final RegistryEntry<NeroOreBlock> NEROSIUM_ORE = ore("nerosium_ore", "nerospace",
+    public static final RegistryEntry<NeroOreBlock> NEROSIUM_ORE = ore("nerosium_ore", "nerospace", OreHost.NEROSIUM,
             //? if >=26.4 {
             p -> p.mapColor(MapColor.STONE).strength(3.0F, 3.0F).sound(BlockSoundSets.STONE));
             //?} else {
@@ -75,13 +76,13 @@ public final class CoreOres {
                     //?} else {
                     /*.sound(SoundType.METAL));
                     *///?}
-    public static final RegistryEntry<NeroOreBlock> NEROSTEEL_ORE = ore("nerosteel_ore", "nerospace",
+    public static final RegistryEntry<NeroOreBlock> NEROSTEEL_ORE = ore("nerosteel_ore", "nerospace", OreHost.NEROSTEEL,
             //? if >=26.4 {
             p -> p.mapColor(MapColor.STONE).strength(3.0F, 3.0F).sound(BlockSoundSets.STONE));
             //?} else {
             /*p -> p.mapColor(MapColor.STONE).strength(3.0F, 3.0F).sound(SoundType.STONE));
             *///?}
-    public static final RegistryEntry<NeroOreBlock> XERTZ_QUARTZ_ORE = ore("xertz_quartz_ore", "nerospace",
+    public static final RegistryEntry<NeroOreBlock> XERTZ_QUARTZ_ORE = ore("xertz_quartz_ore", "nerospace", OreHost.OVERWORLD_STONES,
             //? if >=26.4 {
             p -> p.mapColor(MapColor.STONE).strength(3.0F, 3.0F).sound(BlockSoundSets.NETHER_ORE));
             //?} else {
@@ -96,13 +97,13 @@ public final class CoreOres {
                     *///?}
 
     // --- Nerospace: Luna ---------------------------------------------------------------------------------
-    public static final RegistryEntry<NeroOreBlock> ILMENITE_ORE = ore("ilmenite_ore", "nerospace",
+    public static final RegistryEntry<NeroOreBlock> ILMENITE_ORE = ore("ilmenite_ore", "nerospace", OreHost.ILMENITE,
             //? if >=26.4 {
             p -> p.mapColor(MapColor.STONE).strength(3.0F, 3.0F).sound(BlockSoundSets.STONE));
             //?} else {
             /*p -> p.mapColor(MapColor.STONE).strength(3.0F, 3.0F).sound(SoundType.STONE));
             *///?}
-    public static final RegistryEntry<NeroOreBlock> CHEESE_ORE = ore("cheese_ore", "nerospace",
+    public static final RegistryEntry<NeroOreBlock> CHEESE_ORE = ore("cheese_ore", "nerospace", OreHost.CHEESE,
             //? if >=26.4 {
             p -> p.mapColor(MapColor.STONE).strength(3.0F, 3.0F).sound(BlockSoundSets.STONE));
             //?} else {
@@ -110,7 +111,7 @@ public final class CoreOres {
             *///?}
 
     // --- Nerospace: Mars ---------------------------------------------------------------------------------
-    public static final RegistryEntry<NeroOreBlock> HEMATITE_ORE = ore("hematite_ore", "nerospace",
+    public static final RegistryEntry<NeroOreBlock> HEMATITE_ORE = ore("hematite_ore", "nerospace", OreHost.HEMATITE,
             //? if >=26.4 {
             p -> p.mapColor(MapColor.TERRACOTTA_RED).strength(3.0F, 3.0F).sound(BlockSoundSets.STONE));
             //?} else {
@@ -118,19 +119,19 @@ public final class CoreOres {
             *///?}
 
     // --- Nerospace: Cindara, Glacira, Nyxara --------------------------------------------------------------
-    public static final RegistryEntry<NeroOreBlock> CINDRITE_ORE = ore("cindrite_ore", "nerospace",
+    public static final RegistryEntry<NeroOreBlock> CINDRITE_ORE = ore("cindrite_ore", "nerospace", OreHost.OVERWORLD_STONES,
             //? if >=26.4 {
             p -> p.mapColor(MapColor.COLOR_BLACK).strength(3.5F, 3.0F).sound(BlockSoundSets.STONE));
             //?} else {
             /*p -> p.mapColor(MapColor.COLOR_BLACK).strength(3.5F, 3.0F).sound(SoundType.STONE));
             *///?}
-    public static final RegistryEntry<NeroOreBlock> GLACITE_ORE = ore("glacite_ore", "nerospace",
+    public static final RegistryEntry<NeroOreBlock> GLACITE_ORE = ore("glacite_ore", "nerospace", OreHost.OVERWORLD_STONES,
             //? if >=26.4 {
             p -> p.mapColor(MapColor.ICE).strength(3.5F, 3.0F).sound(BlockSoundSets.STONE));
             //?} else {
             /*p -> p.mapColor(MapColor.ICE).strength(3.5F, 3.0F).sound(SoundType.STONE));
             *///?}
-    public static final RegistryEntry<NeroOreBlock> VOIDGLASS_ORE = ore("voidglass_ore", "nerospace",
+    public static final RegistryEntry<NeroOreBlock> VOIDGLASS_ORE = ore("voidglass_ore", "nerospace", OreHost.VOIDGLASS,
             //? if >=26.4 {
             p -> p.mapColor(MapColor.COLOR_PURPLE).strength(3.5F, 3.5F).sound(BlockSoundSets.STONE).lightLevel(s -> 1));
             //?} else {
@@ -138,7 +139,7 @@ public final class CoreOres {
             *///?}
 
     // --- Nerospace: Europa -------------------------------------------------------------------------------
-    public static final RegistryEntry<NeroOreBlock> BRINE_SALT_ORE = ore("brine_salt_ore", "nerospace",
+    public static final RegistryEntry<NeroOreBlock> BRINE_SALT_ORE = ore("brine_salt_ore", "nerospace", OreHost.BRINE_SALT,
             //? if >=26.4 {
             p -> p.mapColor(MapColor.LAPIS).strength(3.0F, 3.0F).sound(BlockSoundSets.GLASS));
             //?} else {
@@ -406,6 +407,18 @@ public final class CoreOres {
     private static RegistryEntry<NeroOreBlock> ore(String name, String homeMod,
             UnaryOperator<BlockBehaviour.Properties> props) {
         return block(name, homeMod, NeroOreBlock::new, p -> props.apply(p).requiresCorrectToolForDrops());
+    }
+
+    /** An ore that is found in more than one rock. */
+    private static RegistryEntry<NeroOreBlock> ore(String name, String homeMod, EnumProperty<OreHost> hosts,
+            UnaryOperator<BlockBehaviour.Properties> props) {
+        return block(name, homeMod, p -> new HostedOreBlock(p) {
+            // A captured variable is in place before the super constructor asks for it.
+            @Override
+            public EnumProperty<OreHost> hostProperty() {
+                return hosts;
+            }
+        }, p -> props.apply(p).requiresCorrectToolForDrops());
     }
 
     private static <B extends Block> RegistryEntry<B> block(String name, String homeMod,

@@ -7,6 +7,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 
 import za.co.neroland.nerolandcore.registry.BlockCodecs;
 
@@ -16,7 +17,7 @@ import za.co.neroland.nerolandcore.registry.BlockCodecs;
  *
  * @since 1.25.0
  */
-public class DrippingOreBlock extends NeroOreBlock {
+public class DrippingOreBlock extends HostedOreBlock {
 
     public static final MapCodec<DrippingOreBlock> CODEC = BlockCodecs.simple(DrippingOreBlock::new);
 
@@ -29,6 +30,11 @@ public class DrippingOreBlock extends NeroOreBlock {
     @Override
     protected MapCodec<? extends DrippingOreBlock> codec() {
         return CODEC;
+    }
+
+    @Override
+    public EnumProperty<OreHost> hostProperty() {
+        return OreHost.OVERWORLD_STONES;
     }
 
     @Override

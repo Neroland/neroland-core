@@ -34,7 +34,8 @@ public final class NerolandCoreFabricClient implements ClientModInitializer {
         // Ores in vanilla stone draw the stone and, over it, the see-through ore texture.
         //? if <26.1 {
         /*java.util.List.of(CoreOres.NEROSIUM_ORE, CoreOres.DEEPSLATE_NEROSIUM_ORE, CoreOres.NEROSTEEL_ORE,
-                CoreOres.XERTZ_QUARTZ_ORE, CoreOres.CINDRITE_ORE, CoreOres.GLACITE_ORE, CoreOres.AMBER_SAP_ORE)
+                CoreOres.XERTZ_QUARTZ_ORE, CoreOres.CINDRITE_ORE, CoreOres.GLACITE_ORE, CoreOres.AMBER_SAP_ORE,
+                CoreOres.HEMATITE_ORE, CoreOres.VOIDGLASS_ORE)
                 .forEach(ore -> cutout(ore.get()));
         *///?}
         // Menu screens for Core's shared block GUIs.

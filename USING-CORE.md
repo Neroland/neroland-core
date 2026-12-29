@@ -398,6 +398,17 @@ A home mod that needs extra ore behaviour registers it at init:
 OreBehaviours.register(CoreOres.HEMATITE_ORE.id(), new MyOreBehaviour()); // modifyDrops / afterPlayerBreak
 ```
 
+An ore that is found in more than one rock has a `host` block state property since `1.40.0` (`ore.OreHost`, blocks of the
+type `ore.HostedOreBlock`); it only changes how the block looks. Name the rock in every target of the ore feature:
+
+```json
+{"state": {"Name": "nerolandcore:nerosteel_ore", "Properties": {"host": "deepslate"}},
+ "target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:deepslate_ore_replaceables"}}
+```
+
+From Minecraft 26.3 the state is written `{"id": "nerolandcore:nerosteel_ore", "properties": {"host": "deepslate"}}`.
+Without it the ore shows its first rock. Always compare the block, never the state, to find an ore.
+
 Add an Ore Reclaimer conversion for a new ore with a datapack file in `data/<namespace>/neroland/ore_reclaiming/`
 (see the wiki's *Ore Reclaimer* page).
 

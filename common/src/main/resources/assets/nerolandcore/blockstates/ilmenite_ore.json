@@ -1,7 +1,13 @@
 {
   "variants": {
-    "": {
+    "host=lunar_basalt": {
       "model": "nerolandcore:block/ilmenite_ore"
+    },
+    "host=anorthosite": {
+      "model": "nerolandcore:block/ilmenite_ore_anorthosite"
+    },
+    "host=regolith": {
+      "model": "nerolandcore:block/ilmenite_ore_regolith"
     }
   }
 }

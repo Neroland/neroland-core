@@ -2,6 +2,7 @@
   "parent": "nerolandcore:block/ore_in_stone",
   "textures": {
     "stone": "minecraft:block/deepslate",
-    "ore": "nerolandcore:block/deepslate_nerosium_ore"
+    "ore": "nerolandcore:block/deepslate_nerosium_ore",
+    "end": "minecraft:block/deepslate_top"
   }
 }

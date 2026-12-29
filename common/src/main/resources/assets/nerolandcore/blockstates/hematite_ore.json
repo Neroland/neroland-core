@@ -1,7 +1,16 @@
 {
   "variants": {
-    "": {
+    "host=red_regolith": {
       "model": "nerolandcore:block/hematite_ore"
+    },
+    "host=martian_sandstone": {
+      "model": "nerolandcore:block/hematite_ore_martian_sandstone"
+    },
+    "host=stone": {
+      "model": "nerolandcore:block/hematite_ore_stone"
+    },
+    "host=deepslate": {
+      "model": "nerolandcore:block/hematite_ore_deepslate"
     }
   }
 }

@@ -2,7 +2,8 @@
   "parent": "minecraft:block/block",
   "render_type": "minecraft:cutout_mipped",
   "textures": {
-    "particle": "#stone"
+    "particle": "#stone",
+    "end": "#stone"
   },
   "elements": [
     {
@@ -24,7 +25,7 @@
             16,
             16
           ],
-          "texture": "#stone",
+          "texture": "#end",
           "cullface": "down"
         },
         "up": {
@@ -34,7 +35,7 @@
             16,
             16
           ],
-          "texture": "#stone",
+          "texture": "#end",
           "cullface": "up"
         },
         "north": {

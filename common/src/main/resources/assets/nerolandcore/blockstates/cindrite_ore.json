@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "host=stone": {
       "model": "nerolandcore:block/cindrite_ore"
+    },
+    "host=deepslate": {
+      "model": "nerolandcore:block/cindrite_ore_deepslate"
     }
   }
 }
