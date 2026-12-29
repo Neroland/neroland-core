@@ -63,6 +63,32 @@ things other than items:
   planet mods are installed and are legitimately **empty** on a Core-only server. See
   [`SPACE-TAGS-AND-ENTITIES.md`](SPACE-TAGS-AND-ENTITIES.md).
 
+### Living trees
+
+Since 1.41.0 (`wood.LivingWoodTags`):
+
+| Tag | Registry | Core ships |
+| --- | --- | --- |
+| `neroland:heartsap` | item | `nerolandcore:heartsap` |
+| `neroland:living_wood` | block, item | Living Planks, Living Stairs, Living Slab |
+| `neroland:living_logs` | item | nothing |
+
+`neroland:living_logs` holds the logs and wood that can be made into Living Planks. Core has no such log, so it ships the tag
+empty and **no** planks recipe: with an empty tag, recipe viewers would show a recipe nobody can use. A mod that grows living
+trees adds its logs with `"replace": false` and ships the recipe itself:
+
+```json
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [ "#neroland:living_logs" ],
+  "result": { "count": 4, "id": "nerolandcore:living_planks" }
+}
+```
+
+(Older Minecraft lines want `{ "tag": "neroland:living_logs" }` as the ingredient; the shared build conventions rewrite it.)
+
 ### Fluid tags owned by Nero mods
 
 Core does not register these fluids or ship these tags; the first Nero mod that makes the fluid
@@ -90,6 +116,7 @@ our materials?" checks inside the ecosystem → `neroland:`.
 | Iridium (1.38.0) | raw, nugget, ingot, dust, plate | block, ore |
 | Void Crystal (alien) | shard, gem (`void_crystal`), dust | block (faint glow) |
 | Plasma Glass | shard (`plasma_glass`) | transparent block + pane |
+| Living wood (1.41.0) | Heartsap | planks, stairs, slab (faint glow) |
 
 Since 1.25.0 the Nero ores are Core blocks (`c:ores/*`, `c:raw_materials/*`; see the wiki's *Ores* page), but Core
 generates none of them: the home mod does. Volatile Ice (1.38.0) is one of them.

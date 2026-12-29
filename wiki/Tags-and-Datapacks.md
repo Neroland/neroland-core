@@ -41,6 +41,11 @@ Since `1.39.0` this entity type tag lists the mobs that raid bases: Minecraft's 
 machines of NeroCreatures and the Scavengers of NeroEvents. Defences in other Nero mods read it, so a datapack can add
 or remove attackers for all of them at once.
 
+### Living wood and Heartsap
+
+Since `1.41.0`: `neroland:heartsap`, `neroland:living_wood` and `neroland:living_logs`. The last one is empty until a mod with
+living trees fills it. See [Living Wood and Heartsap](Living-Wood-and-Heartsap.md).
+
 ### Rule of thumb
 
 - recipe ingredients and external interop -> `c:`

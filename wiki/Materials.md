@@ -57,6 +57,11 @@ A crystal, so it has **no plate**.
 - transparent block "Plasma Glass" (`plasma_glass_block`)
 - pane "Plasma Glass Pane" (`plasma_glass_pane`)
 
+### Living wood and Heartsap
+
+Since `1.41.0` Core also holds the wood and the sap of living trees. See
+[Living Wood and Heartsap](Living-Wood-and-Heartsap.md).
+
 ## Always reference by tag
 
 Never depend on a material item id. Reference materials through tags so packs

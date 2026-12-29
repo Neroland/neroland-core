@@ -8,6 +8,17 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.41.0] - 2026-12-29
+
+### Added
+
+- Heartsap, the glowing sap of living trees, and living wood: Living Planks, Living Stairs and Living Slabs. The wood is
+  warm and honey-coloured with a faint light in its veins. It burns, and works as fuel, like other wood. Core has no
+  source of its own for them: Nero mods that grow living trees supply them.
+- For mod developers: the tags `neroland:heartsap`, `neroland:living_wood` and `neroland:living_logs`, as constants in
+  `wood.LivingWoodTags`. `neroland:living_logs` ships empty, and the mod that fills it also ships the recipe from its logs
+  to Living Planks. See the wiki page Living Wood and Heartsap.
+
 ## [1.40.0] - 2026-12-29
 
 ### Changed

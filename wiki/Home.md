@@ -20,6 +20,7 @@ Built for **Minecraft 26.1.2 and 26.2** on **NeoForge, Forge, and Fabric**.
 ## Content & systems
 
 - [Materials](Materials.md) — Nero Alloy, Starsteel, Void Crystal, Ferronickel, Iridium, Plasma Glass and their forms.
+- [Living Wood and Heartsap](Living-Wood-and-Heartsap.md) — glowing planks and the sap of living trees (1.41.0).
 - [Recipes](Recipes.md) — the compaction recipes Core ships.
 - [Machines, Power & Upgrades](Machines-Power-and-Upgrades.md) — the Nero Flux + machine framework.
 - [Side Configuration](Side-Config.md) — the per-face input/output/power/disabled control every machine shares.

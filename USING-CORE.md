@@ -121,6 +121,7 @@ floor loads happily against a Core that is too old and then fails at runtime):
 | Breathable air (`oxygen.BreathableAir`), `gas.NeroGases.OXYGEN`, renamed legacy ids | `1.36.0` |
 | Ferronickel, Iridium, Volatile Ice, Field Repair Kit (`repair.FieldRepairable`), tethers (`tether.TetherRules`), holograms (`client.mesh`, `client.hologram`), `radiation.Radiation` | `1.38.0` |
 | Freight (`za.co.neroland.nerolandcore.freight`), entity type tag `neroland:raiders` (`entity.EntityTags`) | `1.39.0` |
+| Heartsap and living wood, tags `neroland:heartsap`, `neroland:living_wood`, `neroland:living_logs` (`wood.LivingWoodTags`) | `1.41.0` |
 
 ## Map layers
 

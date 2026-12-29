@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "nerolandcore:block/living_planks",
+    "side": "nerolandcore:block/living_planks",
+    "top": "nerolandcore:block/living_planks"
+  }
+}

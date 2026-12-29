@@ -62,6 +62,18 @@ Since `1.38.0`:
 | **Ferronickel Ingot** | smelt or blast Ferronickel Ore, Raw Ferronickel or Ferronickel Dust |
 | **Iridium Ingot** | smelt or blast Iridium Ore, Raw Iridium or Iridium Dust |
 
+## Living wood
+
+Since `1.41.0`:
+
+| Result | Ingredients |
+| --- | --- |
+| **4 Living Stairs** | 6 Living Planks |
+| **6 Living Slabs** | 3 Living Planks |
+
+Living Planks come from the logs of living trees, in the mods that grow them. See
+[Living Wood and Heartsap](Living-Wood-and-Heartsap.md).
+
 ## Overriding and extending
 
 Because recipes are plain data and ingredients are tag-based, a pack can:
@@ -82,6 +94,7 @@ by default; packs can override these for silk touch or bonus drops.
 Mining tags list the solid blocks so tool requirements are pack-tunable:
 
 - `minecraft:mineable/pickaxe`
+- `minecraft:mineable/axe` (living wood)
 - `needs_iron_tool`
 
 ## For developers
