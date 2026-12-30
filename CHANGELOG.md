@@ -8,6 +8,19 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+## [1.41.1] - 2026-12-30
+
+### Fixed
+
+- On Minecraft 1.20 to 1.21.4, data that a mod saves as a plain list was put back to an older backup each time the world
+  loaded, although its file was fine. This affected Scrap Eggs incubating in NeroCompanion: an egg could lose progress,
+  disappear or come back.
+- The same data was not read after a world moved from one of those versions to Minecraft 1.21.5 or newer.
+
+### Changed
+
+- Updated Forge for Minecraft 1.21.1, 1.21.11, 26.1.2, 26.2, 26.3 and 26.4.1.
+
 ## [1.41.0] - 2026-12-29
 
 ### Added

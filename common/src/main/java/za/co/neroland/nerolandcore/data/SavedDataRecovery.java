@@ -313,7 +313,8 @@ public final class SavedDataRecovery {
             if (data == null) {
                 return instance; // not the layout this check understands; do not judge it
             }
-            DataResult<T> parsed = SavedDataCompat.codec(type, level).parse(ops(level, null), data);
+            DataResult<T> parsed = SavedDataCompat.codec(type, level)
+                    .parse(ops(level, null), SavedDataCompat.unwrap(data));
             if (parsed.error().isEmpty()) {
                 return instance;
             }

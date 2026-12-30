@@ -155,6 +155,40 @@ class SavedDataUpgradeTest {
         assertFalse(Files.exists(backup));
     }
 
+    @Test
+    void aListStoreIsReadFromTheEntryOlderVersionsWriteItUnder() {
+        ListTag eggs = list(stack("minecraft:egg", 1));
+        CompoundTag wrapped = new CompoundTag();
+        wrapped.put(SavedDataCompat.WRAPPED_KEY, eggs);
+
+        assertEquals(eggs, SavedDataCompat.unwrap(wrapped));
+        assertEquals(eggs, SavedDataCompat.unwrap(eggs));
+        CompoundTag plain = stack("minecraft:egg", 1);
+        assertEquals(plain, SavedDataCompat.unwrap(plain));
+    }
+
+    @Test
+    void aWrappedListStoreIsLeftAsThisVersionReadsIt() throws IOException {
+        // 1.21.5 (data version 4325) is the first line whose vanilla stores a list directly.
+        boolean direct = NestedDataUpgrade.currentVersion() >= 4325;
+        for (int version : new int[] {OLD, NestedDataUpgrade.currentVersion()}) {
+            Path file = this.world.resolve("nerocompanion_incubators_" + version + ".dat");
+            CompoundTag data = new CompoundTag();
+            data.put(SavedDataCompat.WRAPPED_KEY, list(stack("minecraft:egg", 1)));
+            CompoundTag root = new CompoundTag();
+            root.put("data", data);
+            root.putInt("DataVersion", version);
+            SavedDataUpgrade.write(root, file);
+
+            SavedDataUpgrade.upgradeFile(DataFixers.getDataFixer(), file, version);
+
+            Tag after = SavedDataRecovery.readTag(file).get("data");
+            assertNotNull(after);
+            assertEquals(direct, after instanceof ListTag);
+            assertEquals(1, ((ListTag) SavedDataCompat.unwrap(after)).size());
+        }
+    }
+
     private static void save(Path file, Integer version) throws IOException {
         CompoundTag data = new CompoundTag();
         data.put("items", list(stack("minecraft:stone", 64)));
