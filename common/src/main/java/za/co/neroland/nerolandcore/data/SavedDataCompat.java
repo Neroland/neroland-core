@@ -6,6 +6,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DynamicOps;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.Identifier;
@@ -32,6 +33,12 @@ import net.minecraft.world.level.saveddata.SavedDataType;
  * <p>Pre-26.x ids are {@code <namespace>_<path>}, so they never collide with vanilla or other mods.
  */
 public final class SavedDataCompat {
+
+    /**
+     * The entry a store that is not a compound (a list, say) is written under before 1.21.5, where a file's
+     * {@code data} must be a compound. 1.21.5 and newer store any tag there directly.
+     */
+    public static final String WRAPPED_KEY = "nerolandcore:value";
 
     private SavedDataCompat() {
     }
@@ -64,6 +71,12 @@ public final class SavedDataCompat {
         //?} else {
         /*return type.id();
         *///?}
+    }
+
+    /** What a store's codec reads, from a file's {@code data} tag: the value under {@link #WRAPPED_KEY}, if any. */
+    static Tag unwrap(Tag data) {
+        Tag wrapped = data instanceof CompoundTag compound ? compound.get(WRAPPED_KEY) : null;
+        return wrapped != null ? wrapped : data;
     }
 
     /** The store's codec, resolved for {@code level} where Minecraft wants a context. */

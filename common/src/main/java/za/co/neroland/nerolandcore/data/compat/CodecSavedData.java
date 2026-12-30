@@ -53,7 +53,7 @@ public abstract class CodecSavedData extends net.minecraft.world.level.saveddata
         } else {
             // 1.21.5+ vanilla stores any tag under "data"; here the file's "data" entry must be a compound,
             // so a store whose codec encodes to a list or a value goes under WRAPPED_KEY instead.
-            tag.put(SavedDataType.WRAPPED_KEY, encoded);
+            tag.put(SavedDataCompat.WRAPPED_KEY, encoded);
         }
         return tag;
     }

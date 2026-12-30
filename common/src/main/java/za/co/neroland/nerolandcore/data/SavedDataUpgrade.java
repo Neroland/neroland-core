@@ -57,7 +57,9 @@ final class SavedDataUpgrade {
     }
 
     /**
-     * Upgrades the content of {@code file} when an older Minecraft version wrote it, and writes it back.
+     * Upgrades the content of {@code file} when an older Minecraft version wrote it, and writes it back. From 1.21.5
+     * on, a store an older version had to wrap ({@link SavedDataCompat#WRAPPED_KEY}) is unwrapped too: vanilla reads
+     * these files itself and does not know the wrapper.
      *
      * @param unmarked the data version of a file that names none (Core's backups before 1.38.2)
      * @return the data version the file was written with
@@ -73,9 +75,18 @@ final class SavedDataUpgrade {
         }
         int current = NestedDataUpgrade.currentVersion();
         int saved = NbtUtils.getDataVersion(root, unmarked);
-        if (saved < current) {
-            root.put(DATA, NestedDataUpgrade.upgradeOwned(fixer, data, saved, current));
+        //? if >=1.21.5 {
+        Tag content = SavedDataCompat.unwrap(data);
+        //?} else {
+        /*Tag content = data;
+        *///?}
+        boolean older = saved < current;
+        if (older) {
+            content = NestedDataUpgrade.upgradeOwned(fixer, content, saved, current);
             root.putInt(DATA_VERSION, current);
+        }
+        if (older || content != data) {
+            root.put(DATA, content);
             write(root, file);
         }
         return saved;
