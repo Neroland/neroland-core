@@ -8,6 +8,10 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+### Fixed
+
+- For contributors: `tools/launch.py`, which the Run, Debug and Server tasks use, also starts on Python 3.8.
+
 ## [1.41.1] - 2026-12-30
 
 ### Fixed
