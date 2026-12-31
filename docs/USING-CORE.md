@@ -37,6 +37,7 @@ Every system is reached through a small facade; the per-loader wiring is Core's 
 | Store player data | register a `PlayerDataEraser` | [COMPLIANCE](COMPLIANCE.md) |
 | Count/draw a player's items across mods | `item.ItemSources` (register an `ItemSource`) | [ECONOMY-REPUTATION](ECONOMY-REPUTATION.md) |
 | Publish/observe a threshold crossing | `event.ThresholdEvents` (`fire(sourceModId, crossing)`) | [ECONOMY-REPUTATION](ECONOMY-REPUTATION.md) |
+| Report what a player does again and again, or count it | `deed.Deeds` (`report`, `listen`) | [../USING-CORE.md#deeds](../USING-CORE.md#deeds) |
 
 Put loader-agnostic logic in your `common` module and reach loader specifics through
 Core's seams (or your own), mirroring Core's structure.
