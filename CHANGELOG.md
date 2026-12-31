@@ -8,6 +8,11 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ## [Unreleased]
 
+### Added
+
+- For developers: deeds. A mod can report what a player did, every time they do it, and another mod can count it. Neroland
+  Core passes it on and stores nothing. Trophy Seasons in NeroTrophies use it.
+
 ### Fixed
 
 - For contributors: `tools/launch.py`, which the Run, Debug and Server tasks use, also starts on Python 3.8.

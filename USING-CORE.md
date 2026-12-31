@@ -122,6 +122,7 @@ floor loads happily against a Core that is too old and then fails at runtime):
 | Ferronickel, Iridium, Volatile Ice, Field Repair Kit (`repair.FieldRepairable`), tethers (`tether.TetherRules`), holograms (`client.mesh`, `client.hologram`), `radiation.Radiation` | `1.38.0` |
 | Freight (`za.co.neroland.nerolandcore.freight`), entity type tag `neroland:raiders` (`entity.EntityTags`) | `1.39.0` |
 | Heartsap and living wood, tags `neroland:heartsap`, `neroland:living_wood`, `neroland:living_logs` (`wood.LivingWoodTags`) | `1.41.0` |
+| Deeds (`za.co.neroland.nerolandcore.deed`) | `1.42.0` |
 
 ## Map layers
 
@@ -542,6 +543,27 @@ ticket that answers `UNKNOWN`: its provider's mod may be missing for the moment.
 - Run `FreightConformance` in a test.
 
 All of it runs on the server thread. Times are the overworld's game time. Core moves and stores nothing.
+
+## Deeds
+
+A progression gate opens once. Since **1.42.0** `deed.Deeds` is for what a player does again and again, so that another
+mod (NeroTrophies' seasons) can count it:
+
+```java
+Deeds.report(player, Identifier.fromNamespaceAndPath("mymod", "wreck_salvaged"));       // once
+Deeds.report(player, Identifier.fromNamespaceAndPath("mymod", "crops_sold"), 64);       // many at once
+Deeds.reportTimed(player, Identifier.fromNamespaceAndPath("mymod", "lap"), ticks);      // and how long it took
+Deeds.report(server, uuid, id, amount, Deed.UNTIMED);                                   // a player who may be offline
+```
+
+- Report where your mod already knows who did it, never the nearest player, and only when it is done.
+- Never report for a gallery, an exhibit or a command.
+- A deed id is a public contract: never rename one. Mods list theirs on their own wiki.
+- A report never throws, and costs next to nothing while nobody listens.
+
+**To count deeds**, call `Deeds.listen((server, deed) -> ...)` at init. The listener runs inside the reporting mod's call,
+on the server thread. `deed.player()` is personal data: a store that keeps it needs erasure, export and a retention limit
+(see [`docs/COMPLIANCE.md`](docs/COMPLIANCE.md)). Core itself stores nothing.
 
 ## Demo worlds
 

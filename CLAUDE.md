@@ -93,6 +93,9 @@ In 1.41.0 Core adds **Heartsap and living wood** (`wood/`: `LivingWoodTags`, the
 item `heartsap` and the blocks `living_planks`, `living_stairs` and `living_slab`. Core has no source for them. The item tag
 `neroland:living_logs` stays empty here; the mod that fills it ships the planks recipe, so Core never has a dead recipe.
 
+In 1.42.0 Core adds **deeds** (`deed/`: the `Deeds` facade, `Deed`, `DeedListener`): a mod reports what a player did, every
+time, and another mod may count it. Core passes it on and stores nothing; `Deed.toString()` leaves the player out.
+
 Cross-cutting: ServiceLoader platform seams (`platform/`, `network/`), a unified `event/CoreEvents`
 bus facade, and Sentry telemetry (`telemetry/`, opt-out via `telemetryEnabled`). Commands live under
 `/neroland …` (`command/CoreCommands`).
