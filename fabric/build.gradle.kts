@@ -108,4 +108,20 @@ if (nerolandNode.mc == "26.4.1") {
             }
         }
     }
+
+    // Plans (docs/BUILDING-PLANS.md) with the real blocks of the game, in a world of its own.
+    //   ./gradlew :fabric:26.4.1:testPlans
+    tasks.register("testPlans") {
+        group = "verification"
+        description = "Opens the game (Fabric 26.4.1) and draws, shares and rebuilds a room. Local only."
+        dependsOn(prepareGalleryRun, "runClientGameTest")
+    }
+    val testPlansPath = "${project.path}:testPlans"
+    gradle.taskGraph.whenReady {
+        if (hasTask(testPlansPath)) {
+            tasks.named<JavaExec>("runClientGameTest").configure {
+                systemProperty("neroland.plans.test", "true")
+            }
+        }
+    }
 }

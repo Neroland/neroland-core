@@ -279,5 +279,13 @@
   "commands.nerolandcore.veinmine.info": "Vein mining level %s of %s: veins of up to %s blocks, %s XP to the next level",
   "commands.nerolandcore.veinmine.info_max": "Vein mining level %s (highest): veins of up to %s blocks",
   "commands.nerolandcore.veinmine.disabled": "Vein mining is turned off on this server",
-  "commands.nerolandcore.veinmine.set": "Your vein mining level is now %s"
+  "commands.nerolandcore.veinmine.set": "Your vein mining level is now %s",
+  "plan.nerolandcore.problem.empty": "There is nothing here that a plan can hold",
+  "plan.nerolandcore.problem.not_a_code": "This is not a plan code",
+  "plan.nerolandcore.problem.damaged": "This plan code is damaged. Copy all of it again",
+  "plan.nerolandcore.problem.newer_version": "This plan was made with a newer version of Neroland Core",
+  "plan.nerolandcore.problem.too_large": "This is too large",
+  "plan.nerolandcore.problem.too_many_blocks": "This has too many blocks",
+  "plan.nerolandcore.problem.too_many_kinds": "This has too many different blocks",
+  "plan.nerolandcore.problem.not_loaded": "Part of this place is not loaded. Go closer"
 }
