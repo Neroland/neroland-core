@@ -12,7 +12,7 @@
   build on it. Add shared content under `common/` and wire it through each loader entry point.
 - Mod id: **`nerolandcore`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerolandcore`. Author: **Neroland**.
-- Version: **1.41.1** — the V1 foundation is complete and additive 1.x APIs continue to land. Treat the
+- Version: **1.42.0** — the V1 foundation is complete and additive 1.x APIs continue to land. Treat the
   public API as **frozen between majors**; see [`docs/API-STABILITY.md`](docs/API-STABILITY.md).
 - Targets **MC 1.20 through 26.4.1** (`mc_versions`) on **NeoForge, MinecraftForge/Forge, and Fabric** (NeoForge from 1.20.2;
   Forge without 1.20.5) → **60 cells**.
@@ -93,7 +93,10 @@ In 1.41.0 Core adds **Heartsap and living wood** (`wood/`: `LivingWoodTags`, the
 item `heartsap` and the blocks `living_planks`, `living_stairs` and `living_slab`. Core has no source for them. The item tag
 `neroland:living_logs` stays empty here; the mod that fills it ships the planks recipe, so Core never has a dead recipe.
 
-In 1.42.0 Core adds **deeds** (`deed/`: the `Deeds` facade, `Deed`, `DeedListener`): a mod reports what a player did, every
+In 1.42.0 Core adds **building plans** (`plan/`: the pure `Plan`, `Placement` and `PlanCode`, share codes `NP1-`; `PlanBlocks`
+for the world side: capture, turning, two-block pieces, materials): never the contents of a block, never a player, never a chunk
+loaded. A code comes from a stranger, so cap every size while reading. The format of `NP1-` codes only ever grows. Check it with
+`:fabric:26.4.1:testPlans`. It also adds **deeds** (`deed/`: the `Deeds` facade, `Deed`, `DeedListener`): a mod reports what a player did, every
 time, and another mod may count it. Core passes it on and stores nothing; `Deed.toString()` leaves the player out.
 
 Cross-cutting: ServiceLoader platform seams (`platform/`, `network/`), a unified `event/CoreEvents`

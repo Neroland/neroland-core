@@ -122,6 +122,7 @@ floor loads happily against a Core that is too old and then fails at runtime):
 | Ferronickel, Iridium, Volatile Ice, Field Repair Kit (`repair.FieldRepairable`), tethers (`tether.TetherRules`), holograms (`client.mesh`, `client.hologram`), `radiation.Radiation` | `1.38.0` |
 | Freight (`za.co.neroland.nerolandcore.freight`), entity type tag `neroland:raiders` (`entity.EntityTags`) | `1.39.0` |
 | Heartsap and living wood, tags `neroland:heartsap`, `neroland:living_wood`, `neroland:living_logs` (`wood.LivingWoodTags`) | `1.41.0` |
+| Building plans (`za.co.neroland.nerolandcore.plan`), block tag `nerolandcore:never_in_plans` | `1.42.0` |
 | Deeds (`za.co.neroland.nerolandcore.deed`) | `1.42.0` |
 
 ## Map layers
@@ -543,6 +544,47 @@ ticket that answers `UNKNOWN`: its provider's mod may be missing for the moment.
 - Run `FreightConformance` in a test.
 
 All of it runs on the server thread. Times are the overworld's game time. Core moves and stores nothing.
+
+## Building plans
+
+Since **1.42.0** `plan` holds what a mod needs to copy a small building and put it up again somewhere else. A `Plan` is a
+box of blocks with a name and the side its front is on. It never holds what is inside a block (chest contents, sign text,
+energy, owners) and never a player.
+
+```java
+PlanResult drawn = PlanBlocks.capture(level, cornerA, cornerB, front, PlanLimits.ROOM, state -> true);
+if (drawn.plan() == null) {
+    player.sendSystemMessage(Component.translatable(drawn.problem().langKey()));   // why not
+}
+String code = PlanCode.encode(plan);                               // "NP1-...", null when it is too long for a text
+PlanResult read = PlanCode.decode(pasted, PlanLimits.ROOM);        // never throws, whatever was pasted
+Map<Item, Integer> cost = PlanBlocks.materials(plan);
+List<String> unknown = PlanBlocks.missing(plan);                   // blocks of mods that are not installed
+
+Placement at = Placement.ahead(plan, x, y, z, towards, turns);     // in front of the player, front to them
+List<BlockState> states = PlanBlocks.states(plan);                 // null where a block is missing here
+for (Plan.Cell cell : plan.cells()) {
+    BlockPos pos = new BlockPos(at.worldX(cell.x(), cell.z()), at.worldY(cell.y()), at.worldZ(cell.x(), cell.z()));
+    BlockState wanted = PlanBlocks.turned(states.get(cell.block()), at.turns());
+    for (PlanBlocks.Part part : PlanBlocks.parts(wanted)) { /* a door, bed or tall block has two */ }
+}
+```
+
+- `Plan`, `Placement`, `PlanCode` and `PlanLimits` are plain Java, so rules built on them can be unit-tested. `PlanBlocks`
+  is the side that knows blocks.
+- Limits: `PlanLimits.ROOM` is 32 x 32, 16 high and 1,024 blocks. `PlanLimits.LARGEST` is 48 a side. Pass your own.
+- `capture` reads loaded chunks only and answers `NOT_LOADED` otherwise. `leftOut()` counts the blocks it could not take:
+  air and fluids don't count, creative-only blocks, blocks without an item and half a door do. The last argument is your
+  own filter.
+- A copied block keeps the properties that say how it stands and what it costs (facing, half, shape, layers). If your
+  blocks have looks or colours as block state properties, name them once at init:
+  `PlanProperties.keep("mymod", "color", "look")`.
+- A block that must never be in a plan goes in the block tag `nerolandcore:never_in_plans`.
+- `PlanBlocks.stands(world, wanted)` says whether a block already stands as planned; `looksOf` gives the block in the world
+  the planned looks where that costs nothing.
+- `Plan.extra()` is a small map of texts for your own mod (at most 16). Read it as something a stranger wrote.
+- `PlanCode.pack` and `unpack` are the same as bytes, for files and data components.
+- Core places nothing. Asking `ClaimChecks`, taking the materials and never breaking a block are the caller's work.
 
 ## Deeds
 

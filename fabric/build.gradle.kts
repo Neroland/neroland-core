@@ -109,7 +109,7 @@ if (nerolandNode.mc == "26.4.1") {
         }
     }
 
-    // Plans (docs/BUILDING-PLANS.md) with the real blocks of the game, in a world of its own.
+    // Plans (USING-CORE.md, "Building plans") with the real blocks of the game, in a world of its own.
     //   ./gradlew :fabric:26.4.1:testPlans
     tasks.register("testPlans") {
         group = "verification"

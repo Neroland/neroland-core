@@ -107,6 +107,8 @@ major:
 - **Freight** (`za.co.neroland.nerolandcore.freight`, added in 1.39.0) — `Freight`, `FreightProvider`, `FreightPlace`,
   `FreightQuote`, `FreightTicket`, `FreightState`, `FreightStatus`, `FreightHold` (+ `Shipment`) and
   `FreightConformance` (+ `Carrier`). The saved forms of `FreightTicket` and `FreightHold` stay readable.
+- **Building plans** (`za.co.neroland.nerolandcore.plan`, added in 1.42.0) — `Plan`, `PlanLimits`, `PlanProblem`,
+  `PlanResult`, `PlanCode`, `Placement`, `PlanProperties` and `PlanBlocks`. Codes that start with `NP1-` stay readable.
 - **Deeds** (`za.co.neroland.nerolandcore.deed`, added in 1.42.0) — `Deeds`, `Deed`, `DeedListener`.
 - **Entity tags** (added in 1.39.0) — `entity.EntityTags.RAIDERS`, the entity type tag `neroland:raiders`.
 - **Map layer API** (`za.co.neroland.nerolandcore.map`, added in 1.19.0) — `MapLayerProvider`,
