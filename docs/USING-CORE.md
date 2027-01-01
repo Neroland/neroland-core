@@ -39,6 +39,7 @@ Every system is reached through a small facade; the per-loader wiring is Core's 
 | Publish/observe a threshold crossing | `event.ThresholdEvents` (`fire(sourceModId, crossing)`) | [ECONOMY-REPUTATION](ECONOMY-REPUTATION.md) |
 | Copy a small building or room, share it as a code, build it again | `plan.PlanBlocks`, `plan.PlanCode` | [../USING-CORE.md#building-plans](../USING-CORE.md#building-plans) |
 | Report what a player does again and again, or count it | `deed.Deeds` (`report`, `listen`) | [../USING-CORE.md#deeds](../USING-CORE.md#deeds) |
+| Pay a company instead of the player who owns a till | `economy.Businesses` (`next`, `payee`) | [../USING-CORE.md#businesses](../USING-CORE.md#businesses) |
 
 Put loader-agnostic logic in your `common` module and reach loader specifics through
 Core's seams (or your own), mirroring Core's structure.

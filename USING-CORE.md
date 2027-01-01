@@ -124,6 +124,7 @@ floor loads happily against a Core that is too old and then fails at runtime):
 | Heartsap and living wood, tags `neroland:heartsap`, `neroland:living_wood`, `neroland:living_logs` (`wood.LivingWoodTags`) | `1.41.0` |
 | Building plans (`za.co.neroland.nerolandcore.plan`), block tag `nerolandcore:never_in_plans` | `1.42.0` |
 | Deeds (`za.co.neroland.nerolandcore.deed`) | `1.42.0` |
+| Businesses (`economy.Businesses`, `economy.Business`, `economy.BusinessProvider`) | `1.42.0` |
 
 ## Map layers
 
@@ -606,6 +607,27 @@ Deeds.report(server, uuid, id, amount, Deed.UNTIMED);                           
 **To count deeds**, call `Deeds.listen((server, deed) -> ...)` at init. The listener runs inside the reporting mod's call,
 on the server thread. `deed.player()` is personal data: a store that keeps it needs erasure, export and a retention limit
 (see [`docs/COMPLIANCE.md`](docs/COMPLIANCE.md)). Core itself stores nothing.
+
+## Businesses
+
+Players can run a company together in NeroEconomy. Since **1.42.0** `economy.Businesses` lets a till of any mod pay that
+company instead of the player who owns the till:
+
+```java
+if (Businesses.available()) { /* show the choice, for the owner only */ }
+chosen = Businesses.next(owner, chosen);                      // one button: me, each of my companies, me again
+Businesses.chosen(owner, chosen).map(Business::name);         // what to show; empty means the owner is paid
+CurrencyApi.transfer(buyer, Businesses.payee(owner, chosen), currency, price, MOD_ID, "ride_ticket");
+```
+
+- Keep only the chosen account id, beside the owner. Clear it when the owner changes or is erased.
+- Ask `payee` at every payment. It falls back to the owner when the company has closed or the owner has left it.
+- Another mod may pay a company and can never charge it.
+- A company's name was written by a player: show it, and never log it or put it in telemetry, an alert, a push or a link payload.
+- The contract never says who owns a company or who works there. Core stores nothing.
+
+**To keep companies**, implement `BusinessProvider` and call `Businesses.setProvider` at init. Company ids must never be a
+player's id, and a closed company must not be found any more.
 
 ## Demo worlds
 

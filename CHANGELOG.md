@@ -14,6 +14,8 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
   share it as a text code. The first users are the Room Planner in NeroDecor and players' own buildings in NeroColonies.
 - For developers: deeds. A mod can report what a player did, every time they do it, and another mod can count it. Neroland
   Core passes it on and stores nothing. Trophy Seasons in NeroTrophies use it.
+- For developers: businesses. A till in any mod, such as a restaurant, a ferry or a ride, can pay a company of NeroEconomy
+  instead of the player who owns it. Without a mod that keeps companies nothing changes.
 
 ### Fixed
 

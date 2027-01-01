@@ -40,6 +40,7 @@ Every system is reached through a small facade; per-loader wiring is Core's job.
 | Send goods, or carry them for others | `Freight.quotes` / `Freight.ship`, or `Freight.register(provider)` | [Freight](Freight.md) | [USING-CORE](../USING-CORE.md#freight) |
 | Copy a small building or room, share it as a code, build it again | `PlanBlocks.capture`, `PlanCode.encode` / `decode` | [Building Plans](Building-Plans.md) | [USING-CORE](../USING-CORE.md#building-plans) |
 | Report what a player does again and again, or count it | `Deeds.report(player, id)`, or `Deeds.listen(listener)` | [Deeds](Deeds.md) | [USING-CORE](../USING-CORE.md#deeds) |
+| Pay a company instead of the player who owns a till | `Businesses.payee(owner, chosen)` | [Economy & Reputation](Economy-and-Reputation.md) | [USING-CORE](../USING-CORE.md#businesses) |
 | Ask whether a mob raids bases | `EntityTags.RAIDERS` (`neroland:raiders`) | [Tags & Datapacks](Tags-and-Datapacks.md) | [TAGS-AND-DATAPACKS](../docs/TAGS-AND-DATAPACKS.md) |
 | Ask "is this place off-Earth?" | `SpaceTags.isSpace(level)` / `SpaceTags.biomeIn(...)` | [Space Tags & Entity Registration](Space-Tags-and-Entities.md) | [SPACE-TAGS-AND-ENTITIES](../docs/SPACE-TAGS-AND-ENTITIES.md) |
 | Register mob attributes / spawn placement | `EntityRegistrationSupport.get(modId)` | [Space Tags & Entity Registration](Space-Tags-and-Entities.md) | [SPACE-TAGS-AND-ENTITIES](../docs/SPACE-TAGS-AND-ENTITIES.md) |

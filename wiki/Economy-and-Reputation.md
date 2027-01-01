@@ -27,6 +27,12 @@ A mod can also name itself and give a short reason code when it moves money
 of who paid what and why. The mod id and reason code only accept lowercase
 letters, digits and a few separators, so they never carry personal data.
 
+### Companies
+
+In NeroEconomy players can run a company together. Since 1.42.0 a till in another Nero mod, such as a restaurant, a ferry
+or a ride, can pay such a company instead of the player who owns the till. Only the owner of the till chooses, and when
+the company closes or the owner leaves it, the owner is paid again. Core only passes the question on and stores nothing.
+
 ## Reputation
 
 Reputation is an integer standing keyed by (player UUID, faction id). The scale

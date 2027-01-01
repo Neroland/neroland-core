@@ -98,6 +98,8 @@ for the world side: capture, turning, two-block pieces, materials): never the co
 loaded. A code comes from a stranger, so cap every size while reading. The format of `NP1-` codes only ever grows. Check it with
 `:fabric:26.4.1:testPlans`. It also adds **deeds** (`deed/`: the `Deeds` facade, `Deed`, `DeedListener`): a mod reports what a player did, every
 time, and another mod may count it. Core passes it on and stores nothing; `Deed.toString()` leaves the player out.
+And it adds **businesses** (`economy/Businesses`, `BusinessProvider`, `Business`): a till of any mod asks which companies its owner belongs
+to and pays one of them. NeroEconomy is the provider. The contract never names a player, and a company's name is never logged.
 
 Cross-cutting: ServiceLoader platform seams (`platform/`, `network/`), a unified `event/CoreEvents`
 bus facade, and Sentry telemetry (`telemetry/`, opt-out via `telemetryEnabled`). Commands live under
