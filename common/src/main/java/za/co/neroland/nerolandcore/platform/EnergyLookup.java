@@ -17,12 +17,13 @@ import za.co.neroland.nerolandcore.energy.NeroEnergyStorage;
  * machines across mods interoperate on one energy surface. Resolved via
  * {@link Services}.
  *
- * <p>Where the loader has a standard Forge-Energy-style capability (NeoForge
- * {@code Capabilities.Energy.BLOCK}, Forge {@code ForgeCapabilities.ENERGY}), the
- * implementation falls back to it when no Nero energy is found, adapting FE↔NE via
- * {@code EnergyConversions} — so cables, batteries and side-config auto-eject reach
- * third-party FE blocks (e.g. Energized Power) too. The Fabric implementation stays
- * Nero-only until the Team Reborn Energy API ports to 26.x.</p>
+ * <p>A block without Nero energy is asked for its loader's common energy next (NeoForge
+ * {@code Capabilities.Energy.BLOCK}, Forge {@code ForgeCapabilities.ENERGY}, Fabric's Team
+ * Reborn Energy API) and adapted through {@code EnergyBridge}, so pipes, batteries and
+ * side-config auto-eject reach other mods' blocks too. The other way round, every block a
+ * Nero mod registers here is offered on that common energy by Core, so other mods' cables
+ * and machines reach it; a mod has nothing to do for that, and its own registration on the
+ * common energy always wins.</p>
  */
 public interface EnergyLookup {
 

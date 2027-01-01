@@ -15,6 +15,8 @@ it stores energy but does no work of its own.
   hiccup doesn't black out your base.
 - Exposes Core's `nerolandcore:energy` capability, so any Nero machine, cable, or pipe (from
   any Neroland mod) can charge or draw from it.
+- Cables and machines of other mods can charge and draw from it too, and the Battery pushes power into their
+  blocks beside it. See [Energy with Other Mods](Energy-with-Other-Mods.md).
 
 A **Creative Battery** variant (creative tab only) is an endless source and sink of energy
 for testing grids — see [Creative Source Blocks](Creative-Source-Blocks.md).
@@ -27,6 +29,7 @@ for testing grids — see [Creative Source Blocks](Creative-Source-Blocks.md).
 ## See also
 
 - [Machines, Power & Upgrades](Machines-Power-and-Upgrades.md)
+- [Energy with Other Mods](Energy-with-Other-Mods.md)
 - [Fluid Tank](Fluid-Tank.md)
 - [Gas Tank](Gas-Tank.md)
 - [Item Store](Item-Store.md)

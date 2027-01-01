@@ -47,6 +47,11 @@ public final class SideGating {
             public long extract(long maxAmount, boolean simulate) {
                 return mode.get().canExtract() ? delegate.extract(maxAmount, simulate) : 0;
             }
+
+            @Override
+            public Object sharedBy() {
+                return delegate.sharedBy();
+            }
         };
     }
 

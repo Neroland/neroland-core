@@ -34,4 +34,13 @@ public interface NeroEnergyStorage {
     default boolean canExtract() {
         return extract(1, true) > 0;
     }
+
+    /**
+     * For a storage that several blocks share, such as a multiblock's: any object that is the same for all of them. It
+     * keeps another mod's cables from being promised the same energy twice when they touch more than one of the blocks.
+     * {@code null}, the default, means that this storage belongs to one block.
+     */
+    default Object sharedBy() {
+        return null;
+    }
 }

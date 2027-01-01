@@ -79,10 +79,8 @@ public final class NeoForgeCoreCapabilities {
                 ModBlockEntities.BATTERY.get(), (be, side) -> be.getEnergy());
         event.registerBlockEntity(NeoForgeEnergyLookup.ENERGY,
                 ModBlockEntities.CREATIVE_BATTERY.get(), (be, side) -> be.getEnergy());
-        // Also expose the Creative Battery on the STANDARD energy capability (Forge Energy) so
-        // third-party cables (e.g. Energized Power) connect to and draw from it directly. The regular
-        // Battery reaches third-party blocks the other way round — it pushes into them each tick via
-        // the EnergyLookup FE fallback (see BatteryBlockEntity#serverTick).
+        // The Creative Battery answers on the STANDARD energy capability (Forge Energy) itself, as an
+        // endless source. Every other block with Nero energy is offered there by NeoForgeCommonEnergy.
         //? if >=1.21.9 {
         event.registerBlockEntity(Capabilities.Energy.BLOCK,
                 ModBlockEntities.CREATIVE_BATTERY.get(), (be, side) -> InfiniteEnergyHandler.INSTANCE);

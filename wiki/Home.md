@@ -23,6 +23,7 @@ Built for **Minecraft 26.1.2 and 26.2** on **NeoForge, Forge, and Fabric**.
 - [Living Wood and Heartsap](Living-Wood-and-Heartsap.md) — glowing planks and the sap of living trees (1.41.0).
 - [Recipes](Recipes.md) — the compaction recipes Core ships.
 - [Machines, Power & Upgrades](Machines-Power-and-Upgrades.md) — the Nero Flux + machine framework.
+- [Energy with Other Mods](Energy-with-Other-Mods.md) — Nero power and other mods' cables and machines, both ways.
 - [Side Configuration](Side-Config.md) — the per-face input/output/power/disabled control every machine shares.
 - [Configurator](Configurator.md) — the one wrench every Nero mod's machines answer to (1.33.0).
 - [Upgrade Modules](Upgrade-Modules.md) — the Speed, Efficiency, Range and Capacity Modules every machine accepts (1.33.0).

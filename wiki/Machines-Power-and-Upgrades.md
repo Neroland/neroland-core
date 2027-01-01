@@ -99,8 +99,9 @@ Core owns the shared `nerolandcore:energy` capability/lookup on each loader
 through the `EnergyLookup` seam. Downstream machines register their block-entity
 against Core's capability, so any Nero machine (from any mod) can find any
 other. The same pattern applies to `nerolandcore:fluid` and `nerolandcore:gas`.
-Bridging to external Forge Energy or Fabric energy libraries is deferred until
-those libraries port to MC 26.x.
+
+Core also joins that energy to the one other mods use, in both directions, on every
+loader. A Nero mod does nothing for it. See [Energy with Other Mods](Energy-with-Other-Mods.md).
 
 ## For developers
 

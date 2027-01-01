@@ -6,6 +6,32 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
+## [1.44.0] - 2027-01-01
+
+### Added
+
+- Energy flows both ways between Nero mods and other mods, on Fabric, NeoForge and Forge. Cables and machines of mods such
+  as Energized Power fill and empty every Nero battery and machine, and Nero batteries, generators and pipes power
+  theirs. Nothing needs to be set up, and the other Nero mods need no update for it.
+  - On Fabric this is new in both directions. It uses the Team Reborn Energy API ("E"), the energy most Fabric mods share;
+    Core's Fabric jar contains it.
+  - On NeoForge and Forge, Nero blocks could already push power into blocks with Forge Energy ("FE"). Now other mods can
+    also reach Nero blocks.
+  - One NF is worth one FE or E. The setting `neroEnergyToForgeEnergyRatio` changes that, now on every loader.
+- A wiki page about it: Energy with Other Mods.
+- For mod developers: `NeroEnergyStorage.sharedBy()`, for a storage that several blocks share. A mod that registers its
+  energy with Core needs nothing else.
+
+### Changed
+
+- Updated NeoForge for Minecraft 26.4.1.
+
+### Fixed
+
+- At an energy ratio other than 1, moving power to another mod's block could make a little energy or lose more than a
+  fraction of it.
+- For contributors: `tools/launch.py`, which the Run, Debug and Server tasks use, also starts on Python 3.8.
+
 ## [1.43.0] - 2027-01-01
 
 ### Added
@@ -29,10 +55,6 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
   Core passes it on and stores nothing. Trophy Seasons in NeroTrophies use it.
 - For developers: businesses. A till in any mod, such as a restaurant, a ferry or a ride, can pay a company of NeroEconomy
   instead of the player who owns it. Without a mod that keeps companies nothing changes.
-
-### Fixed
-
-- For contributors: `tools/launch.py`, which the Run, Debug and Server tasks use, also starts on Python 3.8.
 
 ## [1.41.1] - 2026-12-30
 
