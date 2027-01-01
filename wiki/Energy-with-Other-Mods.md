@@ -1,5 +1,7 @@
 # Energy with Other Mods
 
+![A Nero Battery powering another mod's furnace through that mod's copper cable, and that mod's battery charging a second Nero Battery](https://raw.githubusercontent.com/Neroland/neroland-core/main/art/gallery/nerolandcore_energy_with_other_mods.png)
+
 Nero machines and other mods' machines can share one power grid, on **Fabric**, **NeoForge** and **Forge**. Neroland Core does
 this for every Nero mod, and there is nothing to set up.
 
