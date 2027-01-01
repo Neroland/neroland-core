@@ -50,7 +50,7 @@ The sync payload carries only config keys and values — never player identity.
 | `hudNotificationsMaxVisible` | Most notifications on screen at once, 1-5 (default `3`) |
 | `hudNotificationsCorner` | Where notifications stack: `TOP_LEFT` (default) or `TOP_RIGHT` |
 | `debugLogging` | Enables verbose debug logging |
-| `telemetryEnabled` | Anonymous Neroland-Core-only crash reports via Sentry (EU servers); default `true`, set `false` to opt out. Client-local, not synced (see Privacy and Data) |
+| `telemetryEnabled` | Anonymous Neroland-Core-only crash reports via Sentry (EU servers); default `true`, set `false` to opt out. Client-local, not synced. In the Neroland 2 modpack it also covers the reports about a game that does not start (see Privacy and Data) |
 | `dataRetentionDays` | Inactive-player retention; 0 = never |
 | `dataRetentionScheduledPurge` | Run the `dataRetentionDays` purge automatically at server start and daily (default `true`; no effect while `dataRetentionDays` is 0) |
 | `linkAlertsMaxPerPlayer` | Most NeroLink alerts kept per player (default 50); oldest acknowledged evicted first |

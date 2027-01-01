@@ -161,7 +161,7 @@ public final class CoreConfig {
             "Verbose Neroland Core debug logging (local only).");
     public static final ConfigValue<Boolean> TELEMETRY_ENABLED = SCHEMA.bool(
             "telemetryEnabled", true, false,
-            "Send anonymous, Neroland-Core-only crash reports (Sentry, EU servers): stack trace, mod/MC/loader/OS/Java versions, your other installed mods, this mod's config, and anonymous stability/timing data; no IP, username, UUID, world data or chat; file paths are scrubbed of your account name. Set false to opt out. See PRIVACY.md.");
+            "Send anonymous, Neroland-Core-only crash reports (Sentry, EU servers): stack trace, mod/MC/loader/OS/Java versions, your other installed mods, this mod's config, and anonymous stability/timing data; no IP, username, UUID, world data or chat; file paths are scrubbed of your account name. In the Neroland 2 modpack also problems of any mod that keep the game from starting. Set false to opt out. See PRIVACY.md.");
 
     private CoreConfig() {
     }

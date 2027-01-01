@@ -34,6 +34,32 @@ To measure overall stability and performance, the mod also sends:
 - **Performance samples:** the timing of a small, randomly-sampled fraction of internal mod
   operations — duration and operation name only, with no personal data.
 
+## In the Neroland 2 modpack
+
+This part only applies to the modpacks Neroland 2 and Neroland 2 (Fabric), from Neroland Core 1.43.0. They carry a small file,
+`config/neroland-2-pack.properties`, that names the edition and the version of the pack. Without that file nothing
+described here runs.
+
+A modpack can fail to start because of any mod in it. So in the pack Core also reports problems that **keep the game from
+starting**, whichever mod they come from: a missing or unfitting mod, a mod that fails while it loads, or a crash before you
+join a world. **Nothing that happens after you join a world is reported this way**, and no errors of other mods from your
+play are ever sent.
+
+- **How:** Core looks for new files in `logs`, `crash-reports` and the crash files of Java in the game folder, shortly after
+  the game starts and when it closes. A start that failed before Core was there is found at the next start. Files from
+  before the first start with this feature, or older than seven days, are not read.
+- **What is sent:** the kind of problem, its message and stack trace, the ids of the mods involved, the edition and version
+  of the pack, the versions of the loader, Minecraft and Java, the kind of operating system (such as "windows"), client or
+  server, and the ids and versions of the installed mods. Never a whole log or crash report.
+- **What is taken out first, on your computer:** file paths, account, computer and player names, UUIDs, IP and web
+  addresses, e-mail addresses, world names and positions.
+- **How often:** each problem once for each version of the pack, and at most five at a time.
+- **Where:** a Sentry project of its own in the EU, with the same 90 days of retention as below.
+- **What stays on your computer:** `config/neroland-2-reports-state.properties` keeps when the game last started, when a world
+  was last joined, and which problems were already sent. It names nobody and is never sent.
+
+To switch this off, see [How to opt out](#how-to-opt-out).
+
 ## What is NOT collected
 
 - **No IP address** is stored (`sendDefaultPii` is disabled; Sentry discards the sender IP).
@@ -41,7 +67,8 @@ To measure overall stability and performance, the mod also sends:
 - **No world data, chat, coordinates, inventories, or gameplay analytics** of any kind.
 - **No advertising or tracking identifiers** — there is no persistent ID linking reports
   from the same player or machine.
-- Errors caused by other mods or by Minecraft itself are filtered out and never sent.
+- Errors caused by other mods or by Minecraft itself are filtered out and never sent, except for the problems at the start of
+  the [Neroland 2 modpack](#in-the-neroland-2-modpack) described above.
 
 Reports are also de-duplicated and hard-capped at 10 events per game session.
 
@@ -106,6 +133,16 @@ telemetryEnabled=false
 This single switch covers **everything** the mod sends — error reports, release-health
 sessions, performance samples, breadcrumbs, and the loaded-mod list alike.
 
+In the Neroland 2 modpack you can also switch off only the reports about a game that does not start. Set the following in
+`config/neroland-2-reports.properties` (make the file if it is not there):
+
+```properties
+enabled=false
+```
+
+An update of the pack never changes that file. `telemetryEnabled=false` switches these reports off too, and Core then
+writes `enabled=false` there for you, so that they stay off after an update of the pack.
+
 The change takes effect on next launch and no data is sent while disabled. Server owners can
 opt out for the whole server the same way. Nothing is ever sent before the config — and
 therefore your choice — has been loaded.
@@ -169,3 +206,4 @@ required by CurseForge moderation policy:
 > (EU servers) so crashes can be fixed. On by default — opt out any time by setting
 > `telemetryEnabled = false` in `config/nerolandcore.properties`. Full details:
 > [PRIVACY.md](https://github.com/Neroland/neroland-core/blob/main/PRIVACY.md).
+> In the Neroland 2 modpack it also reports, just as anonymously, problems of any mod that keep the game from starting.
