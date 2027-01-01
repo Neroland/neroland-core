@@ -40,8 +40,11 @@ Built for **Minecraft 26.1.2 and 26.2** on **NeoForge, Forge, and Fabric**.
 - [Breathable Air](Breathable-Air.md) — how the Nero mods agree where you can breathe, and how colony oxygen keeps you alive (1.36.0).
 - [Radiation](Radiation.md) — how the Nero mods agree which places are radioactive (1.38.0).
 - [Freight](Freight.md) — how the Nero mods carry goods for each other (1.39.0).
+- [Building Plans](Building-Plans.md) — the codes players use to share rooms and buildings (1.42.0).
+- [Deeds](Deeds.md) — how the Nero mods tell each other what a player did (1.42.0).
 - [Holograms and Tethers](Holograms-and-Tethers.md) — the shared drawing and line rules behind hologram tables and tether lines (1.38.0).
 - [Configuration](Configuration.md) — the config file and reload command.
+- [Pack Server](Pack-Server.md) — how a modpack puts its own server in the Multiplayer list (1.42.0).
 - [Tags & Datapacks](Tags-and-Datapacks.md) — `c:`/`neroland:` tags and pack retuning.
 - [Decor Contracts](Decor-Contracts.md) — palette export, dashboard surfaces, and `neroland:decor/*` tags.
 - [Space Tags & Entity Registration](Space-Tags-and-Entities.md) — the `neroland:space/*` biome

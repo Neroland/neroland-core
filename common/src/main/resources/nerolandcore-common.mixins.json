@@ -12,7 +12,8 @@
     "StructureTemplateManagerMixin"
   ],
   "client": [
-    "AbstractContainerScreenMixin"
+    "AbstractContainerScreenMixin",
+    "ServerListMixin"
   ],
   "injectors": {
     "defaultRequire": 1
