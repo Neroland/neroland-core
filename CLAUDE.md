@@ -100,6 +100,8 @@ loaded. A code comes from a stranger, so cap every size while reading. The forma
 time, and another mod may count it. Core passes it on and stores nothing; `Deed.toString()` leaves the player out.
 And it adds **businesses** (`economy/Businesses`, `BusinessProvider`, `Business`): a till of any mod asks which companies its owner belongs
 to and pays one of them. NeroEconomy is the provider. The contract never names a player, and a company's name is never logged.
+And it adds the **pack server** (`client/servers/`, `ServerListMixin`): a pack that ships `config/nerolandcore/pack-server.json` gets its
+server in the Multiplayer list once. The rules are in the pure `PackServer`; off without the file. Check it with `:fabric:26.4.1:testPackServer`.
 
 In 1.43.0 Core adds **problem reports of the Neroland 2 modpack** (`telemetry/pack/`; no API). They run only with the pack's marker
 file `config/neroland-2-pack.properties` and go to the Sentry project `mc-neroland-2`. Owner's rule: errors of other mods are

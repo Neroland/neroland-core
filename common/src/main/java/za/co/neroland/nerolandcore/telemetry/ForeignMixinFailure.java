@@ -49,6 +49,7 @@ final class ForeignMixinFailure {
     static final Set<String> OWN_TARGETS = Set.of(
             "net.minecraft.client.gui.components.inventory.SlotWidget",
             "net.minecraft.client.gui.screens.inventory.AbstractContainerScreen",
+            "net.minecraft.client.multiplayer.ServerList",
             "net.minecraft.commands.Commands",
             "net.minecraft.core.MappedRegistry",
             "net.minecraft.server.level.ServerPlayerGameMode",

@@ -124,4 +124,20 @@ if (nerolandNode.mc == "26.4.1") {
             }
         }
     }
+
+    // The modpack's server in the Multiplayer list (wiki/Pack-Server.md), with the game's own list and files.
+    //   ./gradlew :fabric:26.4.1:testPackServer
+    tasks.register("testPackServer") {
+        group = "verification"
+        description = "Opens the game (Fabric 26.4.1) and adds, moves and deletes a pack server. Local only."
+        dependsOn(prepareGalleryRun, "runClientGameTest")
+    }
+    val testPackServerPath = "${project.path}:testPackServer"
+    gradle.taskGraph.whenReady {
+        if (hasTask(testPackServerPath)) {
+            tasks.named<JavaExec>("runClientGameTest").configure {
+                systemProperty("neroland.packserver.test", "true")
+            }
+        }
+    }
 }

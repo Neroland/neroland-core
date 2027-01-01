@@ -13,7 +13,8 @@
     "fabric-client-gametest": [
       "za.co.neroland.nerolandcore.gallery.GalleryCaptureClientGameTest",
       "za.co.neroland.nerolandcore.gallery.DemoWorldClientGameTest",
-      "za.co.neroland.nerolandcore.gallery.PlanClientGameTest"
+      "za.co.neroland.nerolandcore.gallery.PlanClientGameTest",
+      "za.co.neroland.nerolandcore.gallery.PackServerClientGameTest"
     ]
   },
   "depends": {

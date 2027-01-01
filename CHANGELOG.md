@@ -20,6 +20,9 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
 ### Added
 
+- For modpack makers: a pack can put its own server in the Multiplayer list by shipping
+  `config/nerolandcore/pack-server.json`. It is added once, a player who deletes it never gets it back, and it follows when
+  a pack update changes the address. Without that file nothing changes.
 - For developers: building plans. A mod can draw a small building or a room into a plan, turn it, list what it costs and
   share it as a text code. The first users are the Room Planner in NeroDecor and players' own buildings in NeroColonies.
 - For developers: deeds. A mod can report what a player did, every time they do it, and another mod can count it. Neroland
