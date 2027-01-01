@@ -44,6 +44,7 @@ Built for **Minecraft 26.1.2 and 26.2** on **NeoForge, Forge, and Fabric**.
 - [Deeds](Deeds.md) — how the Nero mods tell each other what a player did (1.42.0).
 - [Holograms and Tethers](Holograms-and-Tethers.md) — the shared drawing and line rules behind hologram tables and tether lines (1.38.0).
 - [Configuration](Configuration.md) — the config file and reload command.
+- [Pack Server](Pack-Server.md) — how a modpack puts its own server in the Multiplayer list (1.42.0).
 - [Tags & Datapacks](Tags-and-Datapacks.md) — `c:`/`neroland:` tags and pack retuning.
 - [Decor Contracts](Decor-Contracts.md) — palette export, dashboard surfaces, and `neroland:decor/*` tags.
 - [Space Tags & Entity Registration](Space-Tags-and-Entities.md) — the `neroland:space/*` biome

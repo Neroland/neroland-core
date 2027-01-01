@@ -100,6 +100,8 @@ loaded. A code comes from a stranger, so cap every size while reading. The forma
 time, and another mod may count it. Core passes it on and stores nothing; `Deed.toString()` leaves the player out.
 And it adds **businesses** (`economy/Businesses`, `BusinessProvider`, `Business`): a till of any mod asks which companies its owner belongs
 to and pays one of them. NeroEconomy is the provider. The contract never names a player, and a company's name is never logged.
+And it adds the **pack server** (`client/servers/`, `ServerListMixin`): a pack that ships `config/nerolandcore/pack-server.json` gets its
+server in the Multiplayer list once. The rules are in the pure `PackServer`; off without the file. Check it with `:fabric:26.4.1:testPackServer`.
 
 Cross-cutting: ServiceLoader platform seams (`platform/`, `network/`), a unified `event/CoreEvents`
 bus facade, and Sentry telemetry (`telemetry/`, opt-out via `telemetryEnabled`). Commands live under
