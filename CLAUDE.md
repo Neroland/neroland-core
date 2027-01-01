@@ -93,6 +93,22 @@ In 1.41.0 Core adds **Heartsap and living wood** (`wood/`: `LivingWoodTags`, the
 item `heartsap` and the blocks `living_planks`, `living_stairs` and `living_slab`. Core has no source for them. The item tag
 `neroland:living_logs` stays empty here; the mod that fills it ships the planks recipe, so Core never has a dead recipe.
 
+In 1.42.0 Core adds **building plans** (`plan/`: the pure `Plan`, `Placement` and `PlanCode`, share codes `NP1-`; `PlanBlocks`
+for the world side: capture, turning, two-block pieces, materials): never the contents of a block, never a player, never a chunk
+loaded. A code comes from a stranger, so cap every size while reading. The format of `NP1-` codes only ever grows. Check it with
+`:fabric:26.4.1:testPlans`. It also adds **deeds** (`deed/`: the `Deeds` facade, `Deed`, `DeedListener`): a mod reports what a player did, every
+time, and another mod may count it. Core passes it on and stores nothing; `Deed.toString()` leaves the player out.
+And it adds **businesses** (`economy/Businesses`, `BusinessProvider`, `Business`): a till of any mod asks which companies its owner belongs
+to and pays one of them. NeroEconomy is the provider. The contract never names a player, and a company's name is never logged.
+And it adds the **pack server** (`client/servers/`, `ServerListMixin`): a pack that ships `config/nerolandcore/pack-server.json` gets its
+server in the Multiplayer list once. The rules are in the pure `PackServer`; off without the file. Check it with `:fabric:26.4.1:testPackServer`.
+
+In 1.43.0 Core adds **problem reports of the Neroland 2 modpack** (`telemetry/pack/`; no API). They run only with the pack's marker
+file `config/neroland-2-pack.properties` and go to the Sentry project `mc-neroland-2`. Owner's rule: errors of other mods are
+sent only from before a player joins a world, never after. What the Nero mods report themselves is left out. Every text
+goes through `PackScrubber`; `PackReportReader` is pure and tested with real logs. Try it with
+`-Dnerolandcore.packReportsTo=http://key@127.0.0.1:<port>/1` (this computer only). Update `PRIVACY.md` before widening it.
+
 In 1.44.0 Core joins Nero energy to **other mods' energy**, both ways (`platform/*EnergyHandlers`, `NeoForgeCommonEnergy`,
 `ForgeCommonEnergy`, `FabricCommonEnergy` with Team Reborn's API in the jar, one `energy_api_version_<mc>` a line). It goes by
 what the mods register with Core, so never register the common energy in a Nero mod. Rounding never makes energy (pure

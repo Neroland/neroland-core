@@ -31,6 +31,7 @@ import io.sentry.protocol.SentryStackTrace;
 import za.co.neroland.nerolandcore.NerolandCoreCommon;
 import za.co.neroland.nerolandcore.config.CoreConfig;
 import za.co.neroland.nerolandcore.platform.Services;
+import za.co.neroland.nerolandcore.telemetry.pack.PackReports;
 
 /**
  * Crash/error reporting for Neroland Core via Sentry (EU ingest), built to satisfy both the CurseForge
@@ -97,6 +98,8 @@ public final class NerolandCoreTelemetry {
      * {@code telemetryEnabled=false} to silence everything (incl. dev).
      */
     public static void init() {
+        // The Neroland 2 modpack's start-up problems go to the pack's own project; does nothing outside the pack.
+        PackReports.init(CoreConfig.TELEMETRY_ENABLED.get());
         if (!CoreConfig.TELEMETRY_ENABLED.get()) {
             return;
         }

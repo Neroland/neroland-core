@@ -18,6 +18,7 @@ import za.co.neroland.nerolandcore.progression.ClientGates;
 import za.co.neroland.nerolandcore.progression.ClientMaterialMilestones;
 import za.co.neroland.nerolandcore.progression.MaterialMilestones;
 import za.co.neroland.nerolandcore.progression.ProgressionGates;
+import za.co.neroland.nerolandcore.telemetry.pack.PackReports;
 
 /**
  * Cross-loader networking registry. Subsystems declare their payloads here once
@@ -91,6 +92,7 @@ public final class CoreNetwork {
 
     /** Everything a joining player needs pushed to them: server-authoritative config + their open gates. */
     public static void onPlayerJoin(ServerPlayer player) {
+        PackReports.joinedWorld();
         sendConfigTo(player);
         ProgressionGates.syncTo(player);
         MaterialMilestones.syncTo(player);

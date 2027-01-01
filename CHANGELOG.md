@@ -6,8 +6,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
-## [Unreleased]
-
 ## [1.44.0] - 2027-01-01
 
 ### Added
@@ -33,6 +31,30 @@ See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 - At an energy ratio other than 1, moving power to another mod's block could make a little energy or lose more than a
   fraction of it.
 - For contributors: `tools/launch.py`, which the Run, Debug and Server tasks use, also starts on Python 3.8.
+
+## [1.43.0] - 2027-01-01
+
+### Added
+
+- In the Neroland 2 modpack, Neroland Core now tells the developers when the game does not start, also when another mod is
+  the cause, such as one with a missing library. Only problems from before you join a world are sent, never a crash of
+  another mod while you play. The reports are anonymous and go to servers in the EU. Outside the modpack nothing changes.
+  To switch them off, set `enabled=false` in `config/neroland-2-reports.properties`; `telemetryEnabled=false` in
+  `config/nerolandcore.properties` switches them off as well. See `PRIVACY.md`.
+
+## [1.42.0] - 2027-01-01
+
+### Added
+
+- For modpack makers: a pack can put its own server in the Multiplayer list by shipping
+  `config/nerolandcore/pack-server.json`. It is added once, a player who deletes it never gets it back, and it follows when
+  a pack update changes the address. Without that file nothing changes.
+- For developers: building plans. A mod can draw a small building or a room into a plan, turn it, list what it costs and
+  share it as a text code. The first users are the Room Planner in NeroDecor and players' own buildings in NeroColonies.
+- For developers: deeds. A mod can report what a player did, every time they do it, and another mod can count it. Neroland
+  Core passes it on and stores nothing. Trophy Seasons in NeroTrophies use it.
+- For developers: businesses. A till in any mod, such as a restaurant, a ferry or a ride, can pay a company of NeroEconomy
+  instead of the player who owns it. Without a mod that keeps companies nothing changes.
 
 ## [1.41.1] - 2026-12-30
 
