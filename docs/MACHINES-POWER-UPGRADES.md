@@ -130,9 +130,27 @@ Nero machines (in any mod) can find it:
 - **Fabric** — `FabricEnergyLookup.ENERGY.registerForBlockEntity((be, side) -> be.getEnergy(), MY_BE.get());`
 - **Forge** — attach a provider for `ForgeEnergyLookup.ENERGY` in `AttachCapabilitiesEvent`.
 
-Bridging to external Forge Energy / Fabric energy libraries is deferred until those
-libraries port to MC 26.x (Nerospace reached the same conclusion); `EnergyConversions`
-is ready for when they do.
+### Other mods' energy
+
+That one registration also shares the machine's energy with every other mod (since 1.44.0). Core offers each block that
+has Nero energy on the loader's common energy, and `EnergyLookup.find` falls back to it for a neighbour that has no Nero
+energy:
+
+| Loader | Common energy |
+| --- | --- |
+| NeoForge | `Capabilities.Energy.BLOCK` (`Capabilities.EnergyStorage.BLOCK` up to Minecraft 1.21.8) |
+| Forge | `ForgeCapabilities.ENERGY` |
+| Fabric | the Team Reborn Energy API (`teamreborn:energy`), which Core's jar contains |
+
+- **Don't register the common energy yourself.** A block that does keeps its own answer, and Core adds nothing to it.
+- On Forge, block entities are recognised by a registry namespace that starts with `nero`.
+- Amounts are converted with `neroEnergyToForgeEnergyRatio`. Rounding may lose a fraction of a unit, and never makes energy.
+- On Fabric and on NeoForge from Minecraft 1.21.9, other mods move energy in transactions. Your storage is called only once
+  a transaction is final, so `insert` and `extract` need no undo. They must keep what a simulated call promised in the same
+  tick.
+- If several blocks share one storage (a pooled battery bank, for example), return the shared object from
+  `NeroEnergyStorage.sharedBy()`, so that one transaction across several of them can't count the same energy twice.
+- Only blocks are shared, not items.
 
 ## Generic fluid and gas storage
 

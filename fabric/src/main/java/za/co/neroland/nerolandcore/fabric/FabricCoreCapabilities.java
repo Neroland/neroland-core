@@ -29,6 +29,8 @@ public final class FabricCoreCapabilities {
                 (be, side) -> be.getEnergy(), ModBlockEntities.BATTERY.get());
         FabricEnergyLookup.ENERGY.registerForBlockEntity(
                 (be, side) -> be.getEnergy(), ModBlockEntities.CREATIVE_BATTERY.get());
+        // Every Nero block's energy, for the cables and machines of other mods.
+        FabricEnergyLookup.offerNeroBlocks();
 
         // Fluid — Fluid Tank + Creative Fluid Tank.
         FabricFluidLookup.FLUID.registerForBlockEntity(

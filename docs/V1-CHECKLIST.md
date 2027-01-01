@@ -72,7 +72,7 @@
 
 - [x] Base machine block-entity downstream mods extend **(api)** — `AbstractMachineBlockEntity` (energy + upgrades + save/load + tick hook)
 - [x] Neroland energy unit power type **(api)** — `NeroEnergyStorage` contract + `EnergyBuffer` impl
-- [x] Bridges to common Forge/Fabric energy systems **(seam)** — `EnergyLookup` + Core-owned `nerolandcore:energy` capability/lookup per loader (NeoForge `BlockCapability`, Fabric `BlockApiLookup`, Forge `Capability`); external-FE-lib bridge deferred until those port to 26.x
+- [x] Bridges to common Forge/Fabric energy systems **(seam)** — `EnergyLookup` + Core-owned `nerolandcore:energy` capability/lookup per loader (NeoForge `BlockCapability`, Fabric `BlockApiLookup`, Forge `Capability`); other mods' energy since 1.44.0
 - [x] Config-driven energy conversion ratios (rough parity with FE) — `EnergyConversions` over `neroEnergyToForgeEnergyRatio`
 - [x] Upgrade-module system: typed slots, stackable modules, declared effects **(api)** — `UpgradeType` + `UpgradeContainer` (host-supplied classifier)
 - [x] Modifier resolution math with configurable caps — `UpgradeModifiers` (diminishing curve via `upgradeStackingDiminish`, slot cap via `upgradeModuleSlotCap`, per-effect caps)

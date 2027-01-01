@@ -41,7 +41,7 @@ The sync payload carries only config keys and values — never player identity.
 | `materialBlastResistanceMultiplier` | Scales material block blast resistance |
 | `upgradeModuleSlotCap` | Clamps upgrade module slot count |
 | `upgradeStackingDiminish` | Diminishing-returns curve for stacked upgrades |
-| `neroEnergyToForgeEnergyRatio` | NF <-> Forge Energy conversion ratio |
+| `neroEnergyToForgeEnergyRatio` | How much of other mods' energy (FE or E) one NF is worth, on every loader (default 1, from 0.01 to 100) |
 | `itemHighlightsEnabled` | Coloured slot borders on Nero items (see Item Highlights) |
 | `itemHighlightOpacity` | Highlight border opacity, 0-100 percent |
 | `itemHighlightThickness` | Highlight border thickness in pixels, 1-4 |

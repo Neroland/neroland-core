@@ -12,6 +12,21 @@ plugins {
 // 1.20.x: run the tests that cover the legacy network, trophy and saved-data code paths (the full suite runs on
 // NeoForge only, and NeoForge has no 1.20/1.20.1 node).
 val mc = nerolandNode.mc
+
+// The Team Reborn Energy API, the energy most Fabric mods share. It goes inside Core's jar like Sentry does, and like
+// in every other mod that uses it; Fabric loads the newest copy. Each Minecraft line has its own release.
+val energyApi = "teamreborn:energy:${property("energy_api_version_$mc")}"
+dependencies {
+    if (stonecutter.eval(mc, "<26.1")) {
+        "modCompileOnly"(energyApi)
+        "modLocalRuntime"(energyApi)
+    } else {
+        compileOnly(energyApi)
+        "localRuntime"(energyApi)
+    }
+    "include"(energyApi)
+}
+
 if (mc == "1.20" || mc.startsWith("1.20.")) {
     sourceSets.test.get().java {
         srcDir("${rootProject.projectDir}/common/src/test/java")
