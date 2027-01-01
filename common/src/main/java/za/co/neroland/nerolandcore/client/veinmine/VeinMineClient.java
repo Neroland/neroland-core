@@ -5,6 +5,7 @@ import net.minecraft.client.Minecraft;
 import za.co.neroland.nerolandcore.platform.Services;
 import za.co.neroland.nerolandcore.veinmine.VeinMineKeyPayload;
 import za.co.neroland.nerolandcore.veinmine.VeinMineSession;
+import za.co.neroland.nerolandcore.telemetry.pack.PackReports;
 
 /**
  * Client tick for vein mining: tells the server when the Vein Mine key goes down or up (only on a change, and
@@ -23,6 +24,9 @@ public final class VeinMineClient {
 
     public static void tick() {
         Minecraft mc = Minecraft.getInstance();
+        if (mc.player != null) {
+            PackReports.joinedWorld(); // also on a server without Neroland Core
+        }
         Object connection = mc.getConnection();
         if (connection != lastConnection) {
             lastConnection = connection;

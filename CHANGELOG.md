@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
+## [1.43.0] - 2027-01-01
+
+### Added
+
+- In the Neroland 2 modpack, Neroland Core now tells the developers when the game does not start, also when another mod is
+  the cause, such as one with a missing library. Only problems from before you join a world are sent, never a crash of
+  another mod while you play. The reports are anonymous and go to servers in the EU. Outside the modpack nothing changes.
+  To switch them off, set `enabled=false` in `config/neroland-2-reports.properties`; `telemetryEnabled=false` in
+  `config/nerolandcore.properties` switches them off as well. See `PRIVACY.md`.
+
 ## [1.42.0] - 2027-01-01
 
 ### Added

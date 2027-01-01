@@ -115,6 +115,16 @@ This one switch covers everything Core sends. It is a local setting — the serv
 does not sync it to clients — so each player and each server decides for itself.
 Questions or data requests: [info@neroland.co.za](mailto:info@neroland.co.za).
 
+### In the Neroland 2 modpack
+
+Since `1.43.0`, and only in the Neroland 2 modpacks, Core also reports problems that keep the game from starting, whichever
+mod causes them: a missing library, a mod that fails while it loads, or a crash before you join a world. Nothing from after
+you join a world is sent this way. File paths, names, addresses and positions are taken out on your computer first, and
+each problem is sent once for each version of the pack.
+
+To switch off only these reports, set `enabled=false` in `config/neroland-2-reports.properties` (make the file if it is not
+there). `telemetryEnabled=false` switches them off too.
+
 ## For downstream mods
 
 If your mod stores player data:

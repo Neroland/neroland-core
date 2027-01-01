@@ -12,7 +12,7 @@
   build on it. Add shared content under `common/` and wire it through each loader entry point.
 - Mod id: **`nerolandcore`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerolandcore`. Author: **Neroland**.
-- Version: **1.42.0** — the V1 foundation is complete and additive 1.x APIs continue to land. Treat the
+- Version: **1.43.0** — the V1 foundation is complete and additive 1.x APIs continue to land. Treat the
   public API as **frozen between majors**; see [`docs/API-STABILITY.md`](docs/API-STABILITY.md).
 - Targets **MC 1.20 through 26.4.1** (`mc_versions`) on **NeoForge, MinecraftForge/Forge, and Fabric** (NeoForge from 1.20.2;
   Forge without 1.20.5) → **60 cells**.
@@ -102,6 +102,12 @@ And it adds **businesses** (`economy/Businesses`, `BusinessProvider`, `Business`
 to and pays one of them. NeroEconomy is the provider. The contract never names a player, and a company's name is never logged.
 And it adds the **pack server** (`client/servers/`, `ServerListMixin`): a pack that ships `config/nerolandcore/pack-server.json` gets its
 server in the Multiplayer list once. The rules are in the pure `PackServer`; off without the file. Check it with `:fabric:26.4.1:testPackServer`.
+
+In 1.43.0 Core adds **problem reports of the Neroland 2 modpack** (`telemetry/pack/`; no API). They run only with the pack's marker
+file `config/neroland-2-pack.properties` and go to the Sentry project `mc-neroland-2`. Owner's rule: errors of other mods are
+sent only from before a player joins a world, never after. What the Nero mods report themselves is left out. Every text
+goes through `PackScrubber`; `PackReportReader` is pure and tested with real logs. Try it with
+`-Dnerolandcore.packReportsTo=http://key@127.0.0.1:<port>/1` (this computer only). Update `PRIVACY.md` before widening it.
 
 Cross-cutting: ServiceLoader platform seams (`platform/`, `network/`), a unified `event/CoreEvents`
 bus facade, and Sentry telemetry (`telemetry/`, opt-out via `telemetryEnabled`). Commands live under
