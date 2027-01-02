@@ -47,6 +47,7 @@ final class ForeignMixinFailure {
      * new mixin; {@code ForeignMixinFailureTest} checks the common ones.
      */
     static final Set<String> OWN_TARGETS = Set.of(
+            "com.sunekaer.sdrp.discord.State",
             "net.minecraft.client.gui.components.inventory.SlotWidget",
             "net.minecraft.client.gui.screens.inventory.AbstractContainerScreen",
             "net.minecraft.client.multiplayer.ServerList",

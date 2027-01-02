@@ -27,7 +27,20 @@ what it added.
 - A player who deletes the entry never gets it back, not even after a pack update.
 - If a pack update changes the address, the entry follows. A name the player gave it stays.
 
-The feature sends nothing anywhere and stores nothing about the player. Minecraft itself contacts each listed server when
+## Discord status
+
+If the pack also has [Simple Discord Rich Presence](https://www.curseforge.com/minecraft/mc-mods/simple-discord-rich-presence),
+the player's Discord status names your server while they are on it, such as "In Overworld on the My Pack server" (1.45.0).
+
+- Nothing needs to be set up beyond the file above and that mod.
+- Only this one server is named. On any other server, and in singleplayer, the status stays as that mod writes it.
+- The line can be changed in a resource pack: `nerolandcore.presence.server`, where `%1$s` is that mod's own line and
+  `%2$s` is your `name`.
+- Players who do not want a status turn it off in Discord or in that mod's settings.
+
+## Privacy
+
+The server list feature sends nothing anywhere and stores nothing about the player. Minecraft itself contacts each listed server when
 the Multiplayer screen is open, as it does for every server in the list.
 
 ## See also

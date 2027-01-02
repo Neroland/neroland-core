@@ -31,7 +31,25 @@ public final class PackServerList {
     /** An empty list is 19 bytes on disk; a larger file with nothing read from it could not be read. */
     private static final long EMPTY_LIST_BYTES = 64;
 
+    @Nullable
+    private static PackServer wanted;
+    private static boolean wantedRead;
+
     private PackServerList() {
+    }
+
+    /** The modpack's server, read once; null when the pack has none. */
+    @Nullable
+    static synchronized PackServer wanted() {
+        if (!wantedRead) {
+            wantedRead = true;
+            try {
+                wanted = read(Services.PLATFORM.getConfigDir().resolve(NerolandCoreCommon.MOD_ID).resolve(WANTED));
+            } catch (IOException unreadable) {
+                wanted = null; // afterLoad has already said so in the log.
+            }
+        }
+        return wanted;
     }
 
     /** Called when the game has read the player's list. {@code nothingRead}: it holds no entry, hidden ones included. */
