@@ -1,17 +1,23 @@
 package za.co.neroland.nerolandcore.command;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Arrays;
 import java.util.function.Predicate;
 
+import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
+
+import za.co.neroland.nerolandcore.telemetry.TelemetryProbe;
 
 import org.junit.jupiter.api.Test;
 
@@ -56,6 +62,40 @@ class CommandTreeAdapterTest {
 
         assertThrows(CommandSyntaxException.class, () -> dispatcher.execute("demo admin", "player"));
         assertThrows(CommandSyntaxException.class, () -> dispatcher.execute("demo admin 7", "player"));
+    }
+
+    private static Throwable thrownBy(Predicate<String> check, Command<String> command) {
+        CommandDispatcher<String> dispatcher = new CommandDispatcher<>();
+        dispatcher.register(LiteralArgumentBuilder.<String>literal("other").requires(check).executes(command));
+        CommandTreeAdapter.adapt(dispatcher.getRoot(), rules((ctx, b) -> b.buildFuture()));
+        return assertThrows(AbstractMethodError.class, () -> dispatcher.execute("other", "op"));
+    }
+
+    /** The stack as it looks in the game, where the other mod's classes are not in Core's package. */
+    private static Throwable fromAnotherMod(Throwable thrown) {
+        StackTraceElement[] frames = Arrays.stream(thrown.getStackTrace())
+                .filter(el -> !el.getClassName().startsWith(CommandTreeAdapterTest.class.getName()))
+                .toArray(StackTraceElement[]::new);
+        assertTrue(Arrays.stream(frames).anyMatch(el -> el.getClassName().equals(PassThrough.class.getName())));
+        StackTraceElement[] all = new StackTraceElement[frames.length + 1];
+        all[0] = new StackTraceElement("com.example.othermod.Permission", "test", "Permission.java", 1);
+        System.arraycopy(frames, 0, all, 1, frames.length);
+        thrown.setStackTrace(all);
+        return thrown;
+    }
+
+    @Test
+    void anotherModsFailingCommandIsNotReportedAsCores() {
+        Throwable inCheck = fromAnotherMod(thrownBy(s -> {
+            throw new AbstractMethodError("resolve");
+        }, ctx -> 1));
+        assertFalse(TelemetryProbe.touchesCore(inCheck));
+        Throwable inCommand = fromAnotherMod(thrownBy("op"::equals, ctx -> {
+            throw new AbstractMethodError("resolve");
+        }));
+        assertFalse(TelemetryProbe.touchesCore(inCommand));
+        inCommand.setStackTrace(Arrays.copyOfRange(inCommand.getStackTrace(), 1, inCommand.getStackTrace().length));
+        assertTrue(TelemetryProbe.touchesCore(inCommand), "a failure in the wrapper itself is Core's");
     }
 
     @Test

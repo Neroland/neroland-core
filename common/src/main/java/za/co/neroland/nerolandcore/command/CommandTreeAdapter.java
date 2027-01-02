@@ -8,8 +8,6 @@ import java.util.Map;
 import java.util.function.Predicate;
 import java.util.function.UnaryOperator;
 
-import com.mojang.brigadier.Command;
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.mojang.brigadier.tree.ArgumentCommandNode;
 import com.mojang.brigadier.tree.CommandNode;
@@ -69,7 +67,7 @@ public final class CommandTreeAdapter {
                 moved.count++;
             }
             if (!checks.isEmpty() && child.getCommand() != null) {
-                set(COMMAND, child, guarded(child.getCommand(), List.copyOf(checks)));
+                set(COMMAND, child, PassThrough.guarded(child.getCommand(), List.copyOf(checks)));
             }
             if (child instanceof ArgumentCommandNode<S, ?> argument && argument.getCustomSuggestions() != null) {
                 SuggestionProvider<S> replacement = rules.suggestions(argument.getCustomSuggestions());
@@ -79,17 +77,6 @@ public final class CommandTreeAdapter {
             }
             walk(child, checks, rules, moved, seen);
         }
-    }
-
-    private static <S> Command<S> guarded(Command<S> command, List<Predicate<S>> checks) {
-        return context -> {
-            for (Predicate<S> check : checks) {
-                if (!check.test(context.getSource())) {
-                    throw CommandSyntaxException.BUILT_IN_EXCEPTIONS.dispatcherUnknownCommand().create();
-                }
-            }
-            return command.run(context);
-        };
     }
 
     /** A {@link TreeRules} from its three parts. */

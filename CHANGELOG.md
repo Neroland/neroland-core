@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
+## [1.44.1] - 2027-01-02
+
+### Changed
+
+- Updated NeoForge for Minecraft 26.1.2, 26.2, 26.3 and 26.4.1.
+
+### Fixed
+
+- On Minecraft 26.4, when another mod's command or tab completion failed, the error was reported to us as Neroland
+  Core's, because Core hands those calls on. Only Core's own errors are reported now. Seen with Chunky 1.5.123, whose
+  permission check does not match NeoForge 26.4.1.4 and later; its commands need an update of Chunky.
+
 ## [1.44.0] - 2027-01-01
 
 ### Added
