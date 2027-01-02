@@ -111,6 +111,9 @@ major:
   `PlanResult`, `PlanCode`, `Placement`, `PlanProperties` and `PlanBlocks`. Codes that start with `NP1-` stay readable.
 - **Deeds** (`za.co.neroland.nerolandcore.deed`, added in 1.42.0) — `Deeds`, `Deed`, `DeedListener`.
 - **Businesses** (`za.co.neroland.nerolandcore.economy`, added in 1.42.0) — `Businesses`, `Business`, `BusinessProvider`.
+- **Weather** (`za.co.neroland.nerolandcore.weather`, added in 1.46.0) — `Weathers`, `WeatherProvider`.
+- **Parties** (`za.co.neroland.nerolandcore.party`, added in 1.46.0) — `Parties`, `PartyProvider`.
+- **Incapacity** (`za.co.neroland.nerolandcore.player`, added in 1.46.0) — `Incapacity`.
 - **Entity tags** (added in 1.39.0) — `entity.EntityTags.RAIDERS`, the entity type tag `neroland:raiders`.
 - **Map layer API** (`za.co.neroland.nerolandcore.map`, added in 1.19.0) — `MapLayerProvider`,
   `MapLayerRegistry`, `MapLayerInfo`, `MapScope`, `MapMarker` (+ `Builder`), `MapArea` (`Rect`, `Circle`,

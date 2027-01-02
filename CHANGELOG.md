@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
+## [1.46.0] - 2027-01-02
+
+### Added
+
+- For mod developers: `weather/Weathers` answers what the weather is at a place: wind, rain, how dangerous it is and when
+  a storm arrives. NeroSkies answers it with weather that travels; without it the answers come from Minecraft's own weather.
+- For mod developers: `party/Parties` answers who plays together, so that a turret, a beam or a challenge can treat a party
+  as one side. A mod that keeps parties, such as NeroParty, answers it. Core stores nothing about it.
+- For mod developers: `player/Incapacity` answers whether a player can't act right now, for example while downed and waiting
+  for help. Any mod can supply a reason, and any mod can ask before it lets a player do something special.
+
 ## [1.45.0] - 2027-01-02
 
 ### Added

@@ -41,6 +41,9 @@ Every system is reached through a small facade; per-loader wiring is Core's job.
 | Copy a small building or room, share it as a code, build it again | `PlanBlocks.capture`, `PlanCode.encode` / `decode` | [Building Plans](Building-Plans.md) | [USING-CORE](../USING-CORE.md#building-plans) |
 | Report what a player does again and again, or count it | `Deeds.report(player, id)`, or `Deeds.listen(listener)` | [Deeds](Deeds.md) | [USING-CORE](../USING-CORE.md#deeds) |
 | Pay a company instead of the player who owns a till | `Businesses.payee(owner, chosen)` | [Economy & Reputation](Economy-and-Reputation.md) | [USING-CORE](../USING-CORE.md#businesses) |
+| Ask what the weather is at a place, or make weather travel | `Weathers.storm(level, x, z)` / `Weathers.setProvider(provider)` | [Weather, Parties & Incapacity](Weather-Parties-and-Incapacity.md) | [USING-CORE](../USING-CORE.md#weather) |
+| Ask who plays together | `Parties.together(server, one, other)` | [Weather, Parties & Incapacity](Weather-Parties-and-Incapacity.md) | [USING-CORE](../USING-CORE.md#parties) |
+| Ask or say that a player can't act right now | `Incapacity.of(player)` / `Incapacity.supply(source, test)` | [Weather, Parties & Incapacity](Weather-Parties-and-Incapacity.md) | [USING-CORE](../USING-CORE.md#incapacity) |
 | Ask whether a mob raids bases | `EntityTags.RAIDERS` (`neroland:raiders`) | [Tags & Datapacks](Tags-and-Datapacks.md) | [TAGS-AND-DATAPACKS](../docs/TAGS-AND-DATAPACKS.md) |
 | Ask "is this place off-Earth?" | `SpaceTags.isSpace(level)` / `SpaceTags.biomeIn(...)` | [Space Tags & Entity Registration](Space-Tags-and-Entities.md) | [SPACE-TAGS-AND-ENTITIES](../docs/SPACE-TAGS-AND-ENTITIES.md) |
 | Register mob attributes / spawn placement | `EntityRegistrationSupport.get(modId)` | [Space Tags & Entity Registration](Space-Tags-and-Entities.md) | [SPACE-TAGS-AND-ENTITIES](../docs/SPACE-TAGS-AND-ENTITIES.md) |
