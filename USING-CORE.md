@@ -125,6 +125,7 @@ floor loads happily against a Core that is too old and then fails at runtime):
 | Building plans (`za.co.neroland.nerolandcore.plan`), block tag `nerolandcore:never_in_plans` | `1.42.0` |
 | Deeds (`za.co.neroland.nerolandcore.deed`) | `1.42.0` |
 | Businesses (`economy.Businesses`, `economy.Business`, `economy.BusinessProvider`) | `1.42.0` |
+| Weather (`weather.Weathers`), parties (`party.Parties`), incapacity (`player.Incapacity`) | `1.46.0` |
 
 ## Map layers
 
@@ -628,6 +629,47 @@ CurrencyApi.transfer(buyer, Businesses.payee(owner, chosen), currency, price, MO
 
 **To keep companies**, implement `BusinessProvider` and call `Businesses.setProvider` at init. Company ids must never be a
 player's id, and a closed company must not be found any more.
+
+## Weather
+
+Since **1.46.0** `weather.Weathers` says what the weather is at a place. With a mod that makes weather travel, such as
+NeroSkies, rain and storms have a place and a way. Without one the answers come from Minecraft's own weather, with no wind.
+So ask here, and never whether any mod is installed:
+
+```java
+if (Weathers.storm(level, x, z) > 0.5F) { /* dangerous here right now */ }
+int ticks = Weathers.stormIn(serverLevel, x, z);               // 0 = it is here, -1 = none is known to come
+double push = Weathers.windX(level, x, z);                     // 1 is a gale; below 0 it blows west
+```
+
+Nothing here loads a chunk or knows a player. Ask `stormIn` and `start` on the server thread; the rest works on either side.
+**To make weather travel**, implement `WeatherProvider` and call `Weathers.setProvider` at init.
+
+## Parties
+
+Since **1.46.0** `party.Parties` says who plays together, so that what one player owns can spare their friends:
+
+```java
+if (Parties.together(server, owner, target)) { return; }       // never shoot at a friend
+```
+
+- Without a mod that keeps parties nobody is in one. Ask on the server thread.
+- Who somebody plays with is personal data. Use an answer and forget it: never store, log or send it, and never show it to
+  anybody outside that party. Core stores nothing, and there are no names in it.
+
+**To keep parties**, implement `PartyProvider` and call `Parties.setProvider` at init.
+
+## Incapacity
+
+Since **1.46.0** `player.Incapacity` says whether a player can't act right now, for example while downed and waiting for help:
+
+```java
+if (Incapacity.of(player)) { return; }                         // before flying, dashing or firing
+Incapacity.supply("myparty:downed", player -> isDowned(player)); // at init
+```
+
+Ask on the server for every player, and on a client only for its own player. A test is asked every tick, so answer from
+memory. A test that fails counts as "can act".
 
 ## Demo worlds
 
