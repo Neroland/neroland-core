@@ -316,13 +316,17 @@ public final class NerolandCoreTelemetry {
         return active;
     }
 
+    /** Core's wrappers around commands that may be another mod's; the name is checked by a test. */
+    static final String PASS_THROUGH = "za.co.neroland.nerolandcore.command.PassThrough";
+
     /** Most throwables {@link #touchesNeroland} inspects; a cause/suppressed graph can be cyclic or very wide. */
     static final int MAX_THROWABLES = 64;
 
     /**
      * True if any frame of the throwable (or its causes/suppressed) is Neroland Core code. Walks the graph
      * iteratively with an identity set, so a cycle (an exception suppressed by its own cause, as log4j and
-     * some render mods produce) can never recurse without end.
+     * some render mods produce) can never recurse without end. A {@code PassThrough} frame counts only when the
+     * failure happened in it: below it runs another mod's command (MC-NEROLAND-CORE-19).
      */
     static boolean touchesNeroland(Throwable root) {
         if (root == null) {
@@ -336,8 +340,10 @@ public final class NerolandCoreTelemetry {
             if (!seen.add(t)) {
                 continue;
             }
-            for (StackTraceElement el : t.getStackTrace()) {
-                if (el.getClassName().startsWith(PACKAGE_MARKER)) {
+            StackTraceElement[] frames = t.getStackTrace();
+            for (int i = 0; i < frames.length; i++) {
+                String owner = frames[i].getClassName();
+                if (owner.startsWith(PACKAGE_MARKER) && (i == 0 || !owner.equals(PASS_THROUGH))) {
                     return true;
                 }
             }
@@ -458,8 +464,8 @@ public final class NerolandCoreTelemetry {
 
     private static boolean isNerolandRelated(SentryEvent event) {
         Throwable t = event.getThrowable();
-        if (t != null && touchesNeroland(t)) {
-            return true;
+        if (t != null) {
+            return touchesNeroland(t);
         }
         List<SentryException> exceptions = event.getExceptions();
         if (exceptions != null) {

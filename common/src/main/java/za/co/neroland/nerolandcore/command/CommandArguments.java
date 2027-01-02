@@ -122,12 +122,7 @@ public final class CommandArguments {
      * command source. Earlier lines get the provider unchanged.
      */
     public static SuggestionProvider<CommandSourceStack> suggest(SuggestionProvider<CommandSourceStack> provider) {
-        //? if >=26.4 {
-        return net.minecraft.commands.suggestions.SuggestionProviders.serverOnly(
-                (server, context, builder) -> provider.getSuggestions(withSourceStack(server, context), builder));
-        //?} else {
-        /*return provider;
-        *///?}
+        return PassThrough.suggest(provider);
     }
 
     //? if >=26.4 {
