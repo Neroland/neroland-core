@@ -13,6 +13,7 @@
   ],
   "client": [
     "AbstractContainerScreenMixin",
+    "SdrpStateMixin",
     "ServerListMixin"
   ],
   "injectors": {

@@ -12,7 +12,7 @@
   build on it. Add shared content under `common/` and wire it through each loader entry point.
 - Mod id: **`nerolandcore`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerolandcore`. Author: **Neroland**.
-- Version: **1.44.1** — the V1 foundation is complete and additive 1.x APIs continue to land. Treat the
+- Version: **1.45.0** — the V1 foundation is complete and additive 1.x APIs continue to land. Treat the
   public API as **frozen between majors**; see [`docs/API-STABILITY.md`](docs/API-STABILITY.md).
 - Targets **MC 1.20 through 26.4.1** (`mc_versions`) on **NeoForge, MinecraftForge/Forge, and Fabric** (NeoForge from 1.20.2;
   Forge without 1.20.5) → **60 cells**.
@@ -114,6 +114,9 @@ In 1.44.0 Core joins Nero energy to **other mods' energy**, both ways (`platform
 what the mods register with Core, so never register the common energy in a Nero mod. Rounding never makes energy (pure
 `energy/EnergyBridge`), and inside another mod's transaction nothing touches a Nero storage before the final commit
 (`energy/PendingEnergy`; storages that several blocks share answer `sharedBy()`).
+
+In 1.45.0 Core names the pack's server in the **Discord status** of Simple Discord Rich Presence (`client/servers/PackServerPresence`,
+`SdrpStateMixin`; no dependency, `require = 0`): only the server of `pack-server.json`, never another one.
 
 Cross-cutting: ServiceLoader platform seams (`platform/`, `network/`), a unified `event/CoreEvents`
 bus facade, and Sentry telemetry (`telemetry/`, opt-out via `telemetryEnabled`). Commands live under

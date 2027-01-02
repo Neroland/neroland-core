@@ -72,6 +72,12 @@ To switch this off, see [How to opt out](#how-to-opt-out).
 
 Reports are also de-duplicated and hard-capped at 10 events per game session.
 
+## Discord status
+
+If Simple Discord Rich Presence is installed and your modpack ships its own server, Core adds that server's name to the
+status line that mod shows on Discord while you play there. Core itself sends nothing to Discord, never names another
+server and stores nothing for this. To switch the status off, use that mod's settings or Discord's activity settings.
+
 ## Data stored in the world
 
 Core stores player-associated progression, activity timestamps and link alerts in the world

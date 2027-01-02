@@ -287,5 +287,6 @@
   "plan.nerolandcore.problem.too_large": "This is too large",
   "plan.nerolandcore.problem.too_many_blocks": "This has too many blocks",
   "plan.nerolandcore.problem.too_many_kinds": "This has too many different blocks",
-  "plan.nerolandcore.problem.not_loaded": "Part of this place is not loaded. Go closer"
+  "plan.nerolandcore.problem.not_loaded": "Part of this place is not loaded. Go closer",
+  "nerolandcore.presence.server": "%1$s on the %2$s server"
 }

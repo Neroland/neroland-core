@@ -20,6 +20,8 @@ record PackServer(String name, String address) {
 
     private static final int MAX_NAME = 64;
     private static final int MAX_ADDRESS = 255;
+    /** The longest status line Discord takes. */
+    private static final int MAX_PRESENCE = 128;
 
     /** The player's server list, as far as the rules need it. */
     interface Listing {
@@ -97,6 +99,16 @@ record PackServer(String name, String address) {
         PackServer entry = list.get(old);
         list.set(old, new PackServer(entry.name.equals(handled.name) ? this.name : entry.name, this.address));
         return true;
+    }
+
+    /** True when {@code other} is this server's address, however the player typed it. */
+    boolean isAt(@Nullable String other) {
+        return other != null && normalise(other).equals(normalise(this.address));
+    }
+
+    /** The line with the server's name, or the original one when Discord would refuse the longer line. */
+    static String fitPresence(String named, String original) {
+        return named.length() > MAX_PRESENCE ? original : named;
     }
 
     private static int find(Listing list, String address) {

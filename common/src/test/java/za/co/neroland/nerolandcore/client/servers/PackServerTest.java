@@ -98,4 +98,19 @@ class PackServerTest {
             assertNull(PackServer.parse(bad), bad);
         }
     }
+
+    @Test
+    void knowsItsOwnAddressHoweverItWasTyped() {
+        assertTrue(PACK.isAt("play.example.com"));
+        assertTrue(PACK.isAt(" Play.Example.com:25565"));
+        assertFalse(PACK.isAt("play.example.com:25570"));
+        assertFalse(PACK.isAt("play.example.com.evil.test"));
+        assertFalse(PACK.isAt(null));
+    }
+
+    @Test
+    void aStatusTooLongForDiscordStaysAsItWas() {
+        assertEquals("y".repeat(128), PackServer.fitPresence("y".repeat(128), "x"));
+        assertEquals("x", PackServer.fitPresence("y".repeat(129), "x"));
+    }
 }

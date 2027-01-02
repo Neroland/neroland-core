@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 See [`docs/API-STABILITY.md`](docs/API-STABILITY.md) for the versioning policy.
 
+## [1.45.0] - 2027-01-02
+
+### Added
+
+- While you play on your modpack's own server, the Discord status of Simple Discord Rich Presence says so, for example
+  "In Overworld on the Neroland 2 server". It works in packs that ship a server file (`config/nerolandcore/pack-server.json`).
+  No other server is ever named.
+
+### Changed
+
+- Updated NeoForge for Minecraft 26.4.1.
+
 ## [1.44.1] - 2027-01-02
 
 ### Changed
